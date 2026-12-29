@@ -1,0 +1,1101 @@
+/* javis-default-mode: light */
+/* ==========================================================================
+   NOVA CLOUD — Desktop Top-Nav SaaS + Native iOS Mobile App Shell (v5)
+   ========================================================================== */
+
+/* 1. Soft Graphite Dark Mode */
+:root {
+  color-scheme: dark;
+  --rail-w: 0px !important;
+  --rail-w-collapsed: 0px !important;
+  --topbar-h: 64px !important;
+
+  --bg: #141821;
+  --bg2: #1C2230;
+  --bg3: #262E40;
+  --rail-bg: #1A202E;
+  --glass: rgba(28, 34, 48, 0.94);
+  --glass-brd: #334155;
+  --border: #334155;
+  --hairline: rgba(148, 163, 184, 0.18);
+  --surface-1: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(59, 130, 246, 0.12);
+  --surface-3: rgba(59, 130, 246, 0.20);
+  --sunken: #0F131B;
+
+  --accent: #3B82F6;
+  --accent-solid: #2563EB;
+  --on-accent: #FFFFFF;
+  --accent-ink: #93C5FD;
+
+  --accent2: #0EA5E9;
+  --accent2-solid: #0284C7;
+  --on-accent2: #FFFFFF;
+  --accent2-ink: #7DD3FC;
+
+  --text: #F8FAFC;
+  --text-hi: #FFFFFF;
+  --text2: #CBD5E1;
+  --text3: #94A3B8;
+  --link-ink: #60A5FA;
+
+  --accent-wash: rgba(59, 130, 246, 0.12);
+  --accent-wash-2: rgba(37, 99, 235, 0.22);
+  --accent-line: rgba(59, 130, 246, 0.45);
+  --accent-ring: 0 0 0 3px rgba(59, 130, 246, 0.24);
+
+  --accent2-wash: rgba(14, 165, 233, 0.12);
+  --accent2-wash-2: rgba(14, 165, 233, 0.22);
+  --accent2-line: rgba(14, 165, 233, 0.42);
+
+  --field-bg: #151A25;
+  --panel-bg: #1C2230;
+  --panel-solid: #181D29;
+  --code-bg: #0E121A;
+
+  --btn-line: #475569;
+  --btn-fill: #242C3D;
+  --btn-fill-hover: #2E384D;
+}
+
+/* 2. Daylight Studio Mode (Default — Ultra-crisp 16:1 legibility) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F6FB;
+  --bg2: #FFFFFF;
+  --bg3: #EAF0F7;
+  --rail-bg: #FFFFFF;
+  --glass: #FFFFFF;
+  --glass-brd: #DCE4F0;
+  --border: #CBD5E1;
+  --hairline: #E2E8F0;
+  --surface-1: #F8FAFC;
+  --surface-2: #EFF4FB;
+  --surface-3: #E2EBF8;
+  --sunken: #F8FAFC;
+
+  --accent: #2563EB;
+  --accent-solid: #2563EB;
+  --on-accent: #FFFFFF;
+  --accent-ink: #1D4ED8;
+
+  --accent2: #0284C7;
+  --accent2-solid: #0284C7;
+  --on-accent2: #FFFFFF;
+  --accent2-ink: #0369A1;
+
+  --text: #0F172A;
+  --text-hi: #020617;
+  --text2: #334155;
+  --text3: #64748B;
+  --link-ink: #2563EB;
+
+  --accent-wash: rgba(37, 99, 235, 0.07);
+  --accent-wash-2: rgba(37, 99, 235, 0.13);
+  --accent-line: rgba(37, 99, 235, 0.35);
+  --accent-ring: 0 0 0 3px rgba(37, 99, 235, 0.16);
+
+  --accent2-wash: rgba(2, 132, 199, 0.08);
+  --accent2-wash-2: rgba(2, 132, 199, 0.14);
+  --accent2-line: rgba(2, 132, 199, 0.32);
+
+  --field-bg: #FFFFFF;
+  --panel-bg: #FFFFFF;
+  --panel-solid: #FFFFFF;
+  --code-bg: #F1F5F9;
+
+  --btn-line: #CBD5E1;
+  --btn-fill: #F8FAFC;
+  --btn-fill-hover: #EFF6FF;
+}
+
+/* Remove legacy Javis mascot & legacy rail everywhere */
+#javisPet,
+.javis-pet {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Hide mobile-only shell elements on Desktop */
+@media (min-width: 861px) {
+  .nv-mob-brand,
+  .nv-mob-tabbar,
+  .nv-mob-sheet,
+  .nv-mob-scrim {
+    display: none !important;
+  }
+
+  body.has-rail,
+  body.rail-collapsed {
+    --rail-w: 0px !important;
+  }
+
+  nav.rail {
+    transform: translateX(-120%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+  }
+
+  body.has-rail .hud {
+    margin-left: 0 !important;
+    width: 100% !important;
+    grid-template-rows: 64px 1fr auto auto auto !important;
+  }
+
+  body.has-rail .hud-top .brand,
+  .hud-top .brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .hud-top {
+    height: 64px !important;
+    padding: 0 24px !important;
+    background: var(--bg2) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  .cview {
+    top: 64px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: var(--bg) !important;
+  }
+
+  .cview-head {
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 32px 14px !important;
+    border-bottom: 0 !important;
+  }
+
+  .cview-body {
+    padding: 8px 32px 32px !important;
+  }
+
+  .cview-body > * {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cview-body > .chatpage {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .cview-body:has(> .chatpage) {
+    padding: 0 !important;
+  }
+
+  .chatpage-side {
+    width: 288px !important;
+    background: var(--bg2) !important;
+    border-right: 1px solid var(--border) !important;
+    padding: 18px 14px !important;
+  }
+}
+
+/* ===== Brand Emblem & Wordmark ===== */
+.brand .brand-icon img,
+.rail-brand .brand-mark img {
+  background: transparent !important;
+  padding: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+}
+
+.brand .brand-text,
+.rail-brand-text {
+  font-family: var(--font) !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-hi) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.brand .brand-text i,
+.rail-brand-text i {
+  font-style: normal !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  background: var(--accent-wash-2) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-line) !important;
+}
+
+/* ===== Desktop Top Horizontal Pill Navigation & Mega-Grid App Launcher ===== */
+.vx-top-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg3);
+  border: 1px solid var(--hairline);
+}
+
+.vx-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text2);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.vx-tab-btn:hover {
+  color: var(--text-hi);
+  background: var(--bg2);
+}
+
+.vx-tab-btn.active {
+  color: #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+
+.vx-launcher-trigger.open {
+  background: var(--bg2);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+@media (max-width: 1120px) {
+  .vx-top-tabs .vx-tab-btn[data-vx-tab="skills"],
+  .vx-top-tabs .vx-tab-btn[data-vx-tab="channels"] {
+    display: none;
+  }
+}
+
+.vx-launcher-pop {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+}
+
+.vx-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.vx-launcher-hd {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text3);
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.vx-launcher-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vx-launcher-item:hover {
+  background: var(--bg3);
+  color: var(--accent);
+}
+
+.vx-launcher-item.active {
+  background: var(--accent-wash-2);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.vx-li-ico {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  color: var(--text3);
+}
+
+.vx-li-ico svg {
+  width: 17px;
+  height: 17px;
+}
+
+.vx-launcher-item:hover .vx-li-ico,
+.vx-launcher-item.active .vx-li-ico {
+  color: var(--accent);
+}
+
+/* Navbar Brain Pill & Controls */
+.navbar-brain .graph-select {
+  border-radius: 10px !important;
+  background: var(--bg3) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  padding: 6px 12px !important;
+  font-weight: 600 !important;
+}
+
+.hud-icon-btn,
+.notification-trigger {
+  border-radius: 10px !important;
+  background: var(--bg2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text2) !important;
+}
+
+.hud-icon-btn:hover,
+.notification-trigger:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* ===== Chat Workspace & Hero Empty State ===== */
+.chatpage {
+  background: var(--bg) !important;
+}
+
+#cpMinBtn,
+.chatpage-bar .cp-sep {
+  display: none !important;
+}
+
+.chatpage-side button.cside-new,
+.cside-new {
+  background: var(--accent-solid) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--accent-solid) !important;
+  border-radius: 11px !important;
+  font-weight: 700 !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22) !important;
+}
+
+.chatpage-main {
+  max-width: 920px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 18px 28px 22px !important;
+}
+
+.hud-right .vx-hero {
+  display: none !important;
+}
+
+#chatArea:has(#vxHeroCard)::before,
+#chatArea:has(#vxHeroCard)::after {
+  display: none !important;
+  content: none !important;
+}
+
+.vx-hero {
+  max-width: 740px;
+  margin: auto;
+  padding: 28px 16px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vx-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.vx-hero-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.vx-hero-title {
+  font-size: clamp(24px, 3vw, 33px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-hi);
+  margin: 0 0 8px;
+}
+
+.vx-hero-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 540px;
+  line-height: 1.6;
+  margin: 0 0 26px;
+}
+
+.vx-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.vx-bento-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vx-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.11);
+}
+
+.vx-card-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-wash-2);
+  color: var(--accent);
+}
+
+.vx-bento-card strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-hi);
+}
+
+.vx-bento-card span:last-child {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.45;
+}
+
+.msg-user .bubble {
+  background: var(--accent-solid) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--accent-solid) !important;
+  border-radius: 18px 18px 4px 18px !important;
+  padding: 11px 16px !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.18) !important;
+}
+
+.msg-javis .bubble {
+  background: var(--bg2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px 18px 18px 4px !important;
+  padding: 16px 20px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+#hudVoice {
+  border-radius: 20px !important;
+  background: var(--bg2) !important;
+  border: 1.5px solid var(--border) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+#hudVoice:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 10px 32px rgba(37, 99, 235, 0.14), 0 0 0 3px var(--accent-wash-2) !important;
+}
+
+#sendBtn {
+  border-radius: 999px !important;
+  background: var(--accent-solid) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30) !important;
+}
+
+.gcard,
+.prov-card {
+  border-radius: 16px !important;
+  background: var(--bg2) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+.gcard-btn {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   3. NATIVE iOS MOBILE APP REDESIGN (<= 860px)
+   Eliminates legacy left accordion drawer; adds iOS 5-Tab Bar + Bottom Sheet
+   ========================================================================== */
+@media (max-width: 860px) {
+  :root {
+    --topbar-h: 58px !important;
+    --nv-tabbar-h: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .vx-nav-wrap,
+  .vx-top-tabs {
+    display: none !important;
+  }
+
+  /* Completely disable legacy Javis left slide-out drawer on mobile! */
+  nav.rail,
+  #navBackdrop {
+    display: none !important;
+    transform: translateX(-120%) !important;
+    pointer-events: none !important;
+  }
+
+  /* Signature Royal Sapphire -> Sky Gradient Mobile App Bar */
+  .hud-top,
+  :root[data-theme="light"] .hud-top {
+    height: 58px !important;
+    padding: 0 12px !important;
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 58%, #0284C7 100%) !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 4px 18px rgba(30, 58, 138, 0.28) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .hud-top-left {
+    display: none !important;
+  }
+
+  #navToggle,
+  #notificationTrigger {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #FFFFFF !important;
+    backdrop-filter: blur(10px) !important;
+    flex: 0 0 auto !important;
+  }
+
+  #notificationTrigger .notification-trigger-label {
+    display: none !important;
+  }
+
+  /* Center Nova Brand Pill in Sapphire Mobile Header */
+  .hud-center-title {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+  }
+
+  .nv-mob-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 13px 5px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  .nv-mob-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  .nv-mob-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nv-mob-title i {
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #1D4ED8;
+  }
+
+  /* Crisp Pure-White "+" New Chat Button in Sapphire Header */
+  #newChatBtn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 999px !important;
+    background: #FFFFFF !important;
+    color: #1D4ED8 !important;
+    border: 0 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Sky-Tinted Mobile Chat Canvas & Active Conversation Polish */
+  :root[data-theme="light"] .chatpage,
+  :root[data-theme="light"] .cview {
+    background: linear-gradient(180deg, #EBF2FC 0%, #F4F7FC 100%) !important;
+  }
+
+  .chatpage-bar .cp-ico-btn {
+    border-radius: 999px !important;
+    background: var(--bg2) !important;
+    border: 1px solid var(--border) !important;
+    padding: 5px 11px !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  :root[data-theme="light"] .msg-javis .bubble,
+  .msg-javis .bubble {
+    border-radius: 20px 20px 20px 6px !important;
+    border-top: 2.5px solid var(--accent) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  :root[data-theme="light"] .msg-user .bubble,
+  .msg-user .bubble {
+    background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 20px 20px 6px 20px !important;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25) !important;
+  }
+
+  /* Leave room at bottom for Floating iOS 18 Capsule Dock */
+  body:not(.kb-open) .cview {
+    top: 58px !important;
+    bottom: var(--nv-tabbar-h) !important;
+  }
+
+  body:not(.kb-open):not(.in-console) .hud {
+    padding-bottom: var(--nv-tabbar-h) !important;
+  }
+
+  .chatpage-main {
+    padding: 10px 12px 8px !important;
+  }
+
+  /* Compact Mobile Hero */
+  .vx-hero {
+    padding: 14px 4px 10px !important;
+  }
+
+  .vx-hero-badge {
+    font-size: 10px !important;
+    padding: 4px 11px 4px 5px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .vx-hero-title {
+    font-size: 22px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .vx-hero-sub {
+    font-size: 13px !important;
+    margin-bottom: 14px !important;
+    line-height: 1.45 !important;
+  }
+
+  .vx-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  .vx-bento-card {
+    padding: 12px 12px !important;
+    border-radius: 14px !important;
+    gap: 4px !important;
+  }
+
+  .vx-card-tag {
+    font-size: 9.5px !important;
+    padding: 2px 7px !important;
+  }
+
+  .vx-bento-card strong {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .vx-bento-card span:last-child {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  #hudVoice {
+    border-radius: 22px !important;
+    margin: 0 4px 4px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09) !important;
+  }
+
+  /* ===== Floating iOS 18 Glass Capsule 5-Tab Island ===== */
+  .nv-mob-tabbar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    z-index: 95;
+    height: 60px;
+    padding: 5px 6px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--bg2) 94%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+  }
+
+  body.kb-open .nv-mob-tabbar,
+  body:has(#authOverlay.open) .nv-mob-tabbar {
+    display: none !important;
+  }
+
+  .nv-mtab {
+    border: 0;
+    background: transparent;
+    color: var(--text3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-family: var(--font);
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.16s ease;
+  }
+
+  .nv-mtab-ico {
+    width: 26px;
+    height: 22px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nv-mtab-ico svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .nv-mtab-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .nv-mtab.active,
+  .nv-mtab.sheet-open {
+    background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
+  }
+
+  .nv-mtab.active .nv-mtab-ico,
+  .nv-mtab.sheet-open .nv-mtab-ico {
+    background: transparent;
+    color: #FFFFFF !important;
+    width: auto;
+  }
+
+  .nv-mtab.active .nv-mtab-lbl {
+    font-weight: 700;
+    color: #FFFFFF !important;
+  }
+
+  /* ===== iOS Rounded Control Center Bottom Sheet ===== */
+  .nv-mob-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .nv-mob-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 125;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    border-radius: 26px 26px 0 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -16px 50px rgba(15, 23, 42, 0.22);
+    animation: nvSheetUp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  @keyframes nvSheetUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .nv-sheet-handle {
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--border);
+    margin: 2px auto 14px;
+  }
+
+  .nv-sheet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .nv-sheet-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nv-sheet-brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .nv-sheet-brand strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-hi);
+  }
+
+  .nv-sheet-brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .nv-sheet-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nv-sheet-controls {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nv-ctrl-box label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text3);
+    margin-bottom: 5px;
+  }
+
+  .nv-ctrl-box select {
+    width: 100%;
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 12px;
+  }
+
+  .nv-ctrl-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nv-ctrl-pill {
+    height: 40px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nv-sheet-grp {
+    margin-bottom: 14px;
+  }
+
+  .nv-sheet-grp-hd {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+    margin: 0 0 8px 4px;
+  }
+
+  .nv-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .nv-sheet-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .nv-sheet-tile.active {
+    background: var(--accent-wash-2);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nv-tile-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--bg3);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .nv-tile-ico svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .nv-tile-lbl {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Lift install-nudge toast above the 5-Tab Bottom Bar */
+  .inud-wrap {
+    bottom: calc(var(--nv-tabbar-h) + 10px) !important;
+  }
+
+  /* Polish Mobile Chat History Slide-Over Drawer (.chatpage.side-open) */
+  .chatpage-side {
+    border-radius: 0 22px 22px 0 !important;
+    background: var(--bg2) !important;
+    box-shadow: 16px 0 44px rgba(15, 23, 42, 0.18) !important;
+  }
+}

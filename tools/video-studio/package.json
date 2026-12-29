@@ -1,0 +1,29 @@
+{
+  "name": "myb-video-studio",
+  "version": "1.0.0",
+  "description": "MYB Media Professional Programmatic Video Studio (HyperFrames + Remotion + FFmpeg + GSAP)",
+  "private": true,
+  "scripts": {
+    "remotion:studio": "remotion studio src/index.ts",
+    "remotion:render": "remotion render src/index.ts MybBrandIntro out/remotion_demo.mp4",
+    "hyperframes:render": "hyperframes render hyperframes/demo.html -o out/hyperframes_demo.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/captions": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "@remotion/transitions": "4.0.539",
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "gsap": "^3.12.5",
+    "hyperframes": "^0.8.227",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.539",
+    "three": "^0.170.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Tỷ Lệ Tương Tác Fanpage Minh Thư - Tâm Linh Ship Mỹ</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+      color: white;
+      padding: 32px 36px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .header-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .header-text p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .header-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #1e3a8a;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .kpi-card.green::before { background: var(--success); }
+    .kpi-card.amber::before { background: var(--warning); }
+    .kpi-card.purple::before { background: #8b5cf6; }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .kpi-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .kpi-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .chart-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      margin-bottom: 24px;
+    }
+    .table-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      min-width: 250px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    tr:hover {
+      background: #f1f5f9;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-badge.green { background: #dcfce7; color: #15803d; }
+    .status-badge.yellow { background: #fef3c7; color: #b45309; }
+    .status-badge.red { background: #fee2e2; color: #b91c1c; }
+    .status-badge.blue { background: #e0f2fe; color: #0369a1; }
+    .status-badge.purple { background: #f3e8ff; color: #7e22ce; }
+    .insight-card {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-text">
+        <h1>BÁO CÁO TỶ LỆ TƯƠNG TÁC FANPAGE MINH THƯ</h1>
+        <p>Phân tích chỉ số khách nhắn tin lại sau tin nhắn thứ 2 | Thị trường Đồ Tâm Linh Ship Mỹ & Canada</p>
+        <div class="header-badges">
+          <span class="tag">Fanpage ID: 1339921195874511</span>
+          <span class="tag">Mẫu: 327 hội thoại</span>
+          <span class="tag">Cập nhật: 10/11/2026</span>
+          <span class="tag">Pancake API Live Sync</span>
+        </div>
+      </div>
+      <div>
+        <a href="https://docs.google.com/document/d/1ZzoyhSkbeh9e-RxIh9v-AMhxG6Jjw8EpAf22vi1CzlA/edit?usp=sharing" target="_blank" class="cta-btn">
+          📄 Mở Google Docs Online
+        </a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-label">Tương Tác Sau Tin 2 (Live T11)</div>
+        <div class="kpi-value">91.7% <span class="kpi-badge">+60.0%</span></div>
+        <div class="kpi-subtext">55 / 60 khách có phát sinh tin nhắn từ lượt thứ 3+</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Khách Phản Hồi Vòng 2 (Re-engagement)</div>
+        <div class="kpi-value">66.7% <span class="kpi-badge">+47.9%</span></div>
+        <div class="kpi-subtext">40 / 60 khách gửi từ 2 tin nhắn trở lên (trò chuyện sâu)</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Tỷ Lệ Chốt Đơn / Để Lại SĐT & Địa Chỉ</div>
+        <div class="kpi-value">38.3% <span class="kpi-badge">23 đơn</span></div>
+        <div class="kpi-subtext">Trong nhóm tương tác lại sau tin 2, tỷ lệ chốt đạt 57.5%</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Tỷ Lệ Rơi Rụng Sau 1 Tin (Drop-off)</div>
+        <div class="kpi-value">26.7% <span class="kpi-badge" style="background:#fee2e2;color:#b91c1c">-46.4%</span></div>
+        <div class="kpi-subtext">Giảm sâu từ mức 73.1% nhờ ảnh chụp thật + bảo đảm nhận sách mới trả</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-box">
+        <h3>📈 Tỷ Lệ Tương Tác Khách Nhắn Lại Qua 3 Giai Đoạn</h3>
+        <canvas id="timelineChart" height="240"></canvas>
+        <div class="insight-card">
+          <strong>Nhận xét:</strong> Tỷ lệ khách nhắn lại vòng 2 tăng vọt từ <strong>18.8%</strong> (Tháng 10 - trực thủ công) lên <strong>53.0%</strong> (Cuối T10) và đạt <strong>66.7%</strong> (Tháng 11 với Bot AI trực đêm 24/7).
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>🎯 Phân Bổ Hành Vi Khách Hàng (60 Hội Thoại Live Tháng 11)</h3>
+        <canvas id="behaviorChart" height="240"></canvas>
+        <div class="insight-card">
+          <strong>Cơ cấu:</strong> Tương tác sâu (66.7%) | Rơi rụng sau 1 câu hỏi giá (26.7%) | Ghost Lead bấm ad không nhắn (6.7%).
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box" style="margin-bottom: 24px;">
+      <h3>💬 Top 7 Chủ Đề Khách Hàng Hỏi Nhiều Nhất Khi Nhắn Tin</h3>
+      <canvas id="topicChart" height="150"></canvas>
+    </div>
+
+    <div class="table-box">
+      <h3>
+        <span>📋 Danh Sách Trích Xuất 60 Hội Thoại Gần Nhất (Pancake Live Sync)</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Tìm theo tên khách, nhu cầu, tin nhắn..." onkeyup="filterTable()">
+      </h3>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all')">Tất cả (60)</button>
+        <button class="filter-btn" onclick="setFilter('interacted')">Có tương tác sau tin 2 (55)</button>
+        <button class="filter-btn" onclick="setFilter('engaged')">Tương tác sâu &gt;=2 tin (40)</button>
+        <button class="filter-btn" onclick="setFilter('closed')">Đã chốt đơn (23)</button>
+        <button class="filter-btn" onclick="setFilter('drop')">Rơi rụng sau 1 tin (16)</button>
+        <button class="filter-btn" onclick="setFilter('ghost')">Ghost Lead (4)</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table id="customerTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Khách Hàng</th>
+              <th>Thời Gian</th>
+              <th>Tổng Tin</th>
+              <th>Sau Tin 2</th>
+              <th>Vòng 2 (&gt;=2 tin)</th>
+              <th>Phân Loại</th>
+              <th>Trạng Thái</th>
+              <th>Câu Hỏi Ban Đầu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>1</td>
+              <td><strong>Nguyễn Mỹ</strong></td>
+              <td>2026-11-10 02:51:59</td>
+              <td><strong>14</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Cho chị thỉnh 1 bộ 0905130678</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>2</td>
+              <td><strong>Lien Nguyen</strong></td>
+              <td>2026-11-10 02:44:27</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Dạ rồi</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>3</td>
+              <td><strong>Ha Tran</strong></td>
+              <td>2026-11-10 02:40:29</td>
+              <td><strong>26</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Gia</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>4</td>
+              <td><strong>Valerie Adams</strong></td>
+              <td>2026-11-10 02:39:10</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Xin giá</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>5</td>
+              <td><strong>ThuCuc Nguyen</strong></td>
+              <td>2026-11-10 02:36:50</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nếu dùng ok mình sẽ mua thêm</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>6</td>
+              <td><strong>Nhung Tran</strong></td>
+              <td>2026-11-10 02:35:19</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ok để chị rãnh chị Zelle thử đc ko? Nhiều khi đc m...</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>7</td>
+              <td><strong>Hannah Hannah</strong></td>
+              <td>2026-11-10 02:35:00</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Shop em o sai gon hả em</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>8</td>
+              <td><strong>Binh An</strong></td>
+              <td>2026-11-10 02:34:12</td>
+              <td><strong>22</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Cho chi 1 cuon king</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>9</td>
+              <td><strong>Linh Vo</strong></td>
+              <td>2026-11-10 02:24:04</td>
+              <td><strong>12</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Chị có bán sổ tay chép đủ quyền kinh Diệu Pháp Liê...</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>10</td>
+              <td><strong>Cindy Chau</strong></td>
+              <td>2026-11-10 02:18:07</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Có bao nhiêu mùi?</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>11</td>
+              <td><strong>Le Le</strong></td>
+              <td>2026-11-10 02:17:41</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Chị không xài cái đó</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>12</td>
+              <td><strong>Dat Lam</strong></td>
+              <td>2026-11-10 02:16:44</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">607-381-0357Dat Lam943 ELM dr.Rodeo, CA 94572</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>13</td>
+              <td><strong>Anh Tai</strong></td>
+              <td>2026-11-10 02:15:44</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">combo sổ tay chép kính ạ!</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>14</td>
+              <td><strong>Loi Phan</strong></td>
+              <td>2026-11-10 01:38:17</td>
+              <td><strong>14</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">5 quyển sách chep kinh là sao bạn nhỉ</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>15</td>
+              <td><strong>Harrison Tran</strong></td>
+              <td>2026-11-10 00:22:28</td>
+              <td><strong>24</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Muon mua bo kinh 5 con gia bao nhieu, tra Tien nhu...</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>16</td>
+              <td><strong>Tuyethoa Trinh</strong></td>
+              <td>2026-11-09 22:36:28</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">cho xin giá di shop</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>17</td>
+              <td><strong>Annie Nguyen</strong></td>
+              <td>2026-11-09 21:36:04</td>
+              <td><strong>11</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ben minh co gia ưu dai j ko</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>18</td>
+              <td><strong>John Vu</strong></td>
+              <td>2026-11-09 21:20:54</td>
+              <td><strong>19</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nụ hưong bao nhiêu vậy?</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>19</td>
+              <td><strong>BaoTran Gialong</strong></td>
+              <td>2026-11-09 21:05:40</td>
+              <td><strong>11</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Combo</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>20</td>
+              <td><strong>Eva T Nguyen</strong></td>
+              <td>2026-11-09 20:05:06</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Bao nhieu 1 hop</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>21</td>
+              <td><strong>Dao Tran</strong></td>
+              <td>2026-11-09 19:04:37</td>
+              <td><strong>8</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Giá bao nhiêu em ơi</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>22</td>
+              <td><strong>Phi Vu</strong></td>
+              <td>2026-11-09 17:33:41</td>
+              <td><strong>21</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">cho em xin hỏi mình mua ơi đâu vậy?</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>23</td>
+              <td><strong>Ricky Le</strong></td>
+              <td>2026-11-09 15:59:53</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Em ơi cho chị xin giá</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>24</td>
+              <td><strong>Hoàng Nhung</strong></td>
+              <td>2026-11-09 15:34:00</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Bao nhiêu tiền vậy chị</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>25</td>
+              <td><strong>Karen Nguyen</strong></td>
+              <td>2026-11-09 15:32:27</td>
+              <td><strong>23</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Cho xin giá</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>26</td>
+              <td><strong>Ngoc Nguyen</strong></td>
+              <td>2026-11-09 14:53:16</td>
+              <td><strong>9</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Gia bao nhieu vay em ?</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>27</td>
+              <td><strong>David Pham</strong></td>
+              <td>2026-11-09 13:50:46</td>
+              <td><strong>16</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Kinh này bán ở đâu vậy em</td>
+            </tr>
+            <tr data-t2="false" data-eng="false" data-cl="false" data-dr="false" data-gh="true">
+              <td>28</td>
+              <td><strong>Nhung Nguyen</strong></td>
+              <td>2026-11-09 12:25:16</td>
+              <td><strong>2</strong></td>
+              <td><span class="status-badge red">K.ĐẠT</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge red">Ghost Lead (0 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">(Không nhắn tin)</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>29</td>
+              <td><strong>Don Chen</strong></td>
+              <td>2026-11-09 08:27:34</td>
+              <td><strong>10</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Combo</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>30</td>
+              <td><strong>Lê Thị Ngọc Yến</strong></td>
+              <td>2026-11-09 08:27:23</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Đúng rồi bộ kinh là 75$ pk</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>31</td>
+              <td><strong>Annie Nguyen</strong></td>
+              <td>2026-11-09 07:51:02</td>
+              <td><strong>7</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Cho gia</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>32</td>
+              <td><strong>Trinh Le</strong></td>
+              <td>2026-11-09 06:13:06</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Kinh địa tạng bao nhiu dzay shop</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>33</td>
+              <td><strong>Chau Tran</strong></td>
+              <td>2026-11-09 02:09:10</td>
+              <td><strong>14</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ib</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>34</td>
+              <td><strong>Lãnh Vương</strong></td>
+              <td>2026-11-09 00:55:51</td>
+              <td><strong>11</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">giá bao nhiêu vậy em</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>35</td>
+              <td><strong>Le Hong</strong></td>
+              <td>2026-11-08 23:35:18</td>
+              <td><strong>12</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Combo</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>36</td>
+              <td><strong>Duong Lieu</strong></td>
+              <td>2026-11-08 23:20:03</td>
+              <td><strong>12</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Bao nhiêu tiền</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>37</td>
+              <td><strong>Pha Tima</strong></td>
+              <td>2026-11-08 22:49:47</td>
+              <td><strong>14</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">.</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>38</td>
+              <td><strong>Jade Dương</strong></td>
+              <td>2026-11-08 22:23:22</td>
+              <td><strong>7</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">em muốn thỉnh sach chép kinh</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>39</td>
+              <td><strong>Loan Diep</strong></td>
+              <td>2026-11-08 20:18:25</td>
+              <td><strong>15</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Bán sao vậy em</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>40</td>
+              <td><strong>Thao Huynh</strong></td>
+              <td>2026-11-08 20:03:07</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">bao nhiêu</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>41</td>
+              <td><strong>Chien Truong</strong></td>
+              <td>2026-11-08 17:52:43</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Báo giá</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>42</td>
+              <td><strong>Khanh Truong</strong></td>
+              <td>2026-11-08 17:51:38</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Hi</td>
+            </tr>
+            <tr data-t2="false" data-eng="false" data-cl="false" data-dr="false" data-gh="true">
+              <td>43</td>
+              <td><strong>Thanh To</strong></td>
+              <td>2026-11-08 16:07:20</td>
+              <td><strong>2</strong></td>
+              <td><span class="status-badge red">K.ĐẠT</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge red">Ghost Lead (0 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">(Không nhắn tin)</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>44</td>
+              <td><strong>Jenny Triey</strong></td>
+              <td>2026-11-08 15:17:25</td>
+              <td><strong>10</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">.</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>45</td>
+              <td><strong>Kimberly T Nguyen</strong></td>
+              <td>2026-11-08 15:17:18</td>
+              <td><strong>12</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nam mô A di da phat</td>
+            </tr>
+            <tr data-t2="false" data-eng="false" data-cl="false" data-dr="false" data-gh="true">
+              <td>46</td>
+              <td><strong>Phuong Hoàng Tái Sinh</strong></td>
+              <td>2026-11-08 14:31:00</td>
+              <td><strong>2</strong></td>
+              <td><span class="status-badge red">K.ĐẠT</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge red">Ghost Lead (0 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">(Không nhắn tin)</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>47</td>
+              <td><strong>Suong Vuong</strong></td>
+              <td>2026-11-08 13:41:35</td>
+              <td><strong>30</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Vậy em thỉnh 1 bộ nha</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>48</td>
+              <td><strong>Phuong Phương</strong></td>
+              <td>2026-11-08 11:56:25</td>
+              <td><strong>9</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">.</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>49</td>
+              <td><strong>Ngoc Lam</strong></td>
+              <td>2026-11-08 08:28:36</td>
+              <td><strong>13</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Mùi hương trầm giả bn vậy e</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>50</td>
+              <td><strong>Sayuri Minh</strong></td>
+              <td>2026-11-08 06:13:05</td>
+              <td><strong>7</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Combo</td>
+            </tr>
+            <tr data-t2="false" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>51</td>
+              <td><strong>Erica Dang</strong></td>
+              <td>2026-11-08 05:25:15</td>
+              <td><strong>4</strong></td>
+              <td><span class="status-badge red">K.ĐẠT</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Bạn đã bỏ lỡ cuộc gọi của Erica.</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>52</td>
+              <td><strong>Trần thi minh thuyết</strong></td>
+              <td>2026-11-08 02:47:36</td>
+              <td><strong>17</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Xin giá</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>53</td>
+              <td><strong>Thanh Le Phuong</strong></td>
+              <td>2026-11-08 02:08:32</td>
+              <td><strong>8</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nam mô a di đà Phật</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>54</td>
+              <td><strong>Olcott Pham</strong></td>
+              <td>2026-11-07 23:37:19</td>
+              <td><strong>5</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">https://www.youtube.com/watch?v=wTdSQ_plcdo&amp;au...</td>
+            </tr>
+            <tr data-t2="false" data-eng="false" data-cl="false" data-dr="false" data-gh="true">
+              <td>55</td>
+              <td><strong>Minh Karuna</strong></td>
+              <td>2026-11-07 22:33:55</td>
+              <td><strong>2</strong></td>
+              <td><span class="status-badge red">K.ĐẠT</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge red">Ghost Lead (0 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">(Không nhắn tin)</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>56</td>
+              <td><strong>Thôi Nina Lê</strong></td>
+              <td>2026-11-07 19:04:53</td>
+              <td><strong>8</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Hi</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="true" data-dr="false" data-gh="false">
+              <td>57</td>
+              <td><strong>Jo Tau</strong></td>
+              <td>2026-11-07 18:34:55</td>
+              <td><strong>16</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge purple">ĐÃ CHỐT ĐƠN</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Giá bao nhiêu?</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>58</td>
+              <td><strong>TruCong Le</strong></td>
+              <td>2026-11-07 17:03:56</td>
+              <td><strong>6</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nhà đã có kinh rồi không thỉnh nữa thống cảm xin c...</td>
+            </tr>
+            <tr data-t2="true" data-eng="true" data-cl="false" data-dr="false" data-gh="false">
+              <td>59</td>
+              <td><strong>Hue Mai</strong></td>
+              <td>2026-11-07 16:03:23</td>
+              <td><strong>19</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge green">Có (&gt;=2 tin)</span></td>
+              <td><span class="status-badge green">Tương tác sâu (>=2 tin)</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">NAM MÔ A DI ĐÀ PHẬT , xin chào Cô tôi rất thích nh...</td>
+            </tr>
+            <tr data-t2="true" data-eng="false" data-cl="false" data-dr="true" data-gh="false">
+              <td>60</td>
+              <td><strong>Huong Le</strong></td>
+              <td>2026-11-07 12:23:04</td>
+              <td><strong>9</strong></td>
+              <td><span class="status-badge green">ĐẠT (Có)</span></td>
+              <td><span class="status-badge yellow">Không (1 tin)</span></td>
+              <td><span class="status-badge yellow">Rơi rụng sau 1 tin</span></td>
+              <td><span class="status-badge blue">Đang tư vấn</span></td>
+              <td style="color:#475569; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Xin giá</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Timeline Chart
+    const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+    new Chart(ctxTimeline, {
+      type: 'bar',
+      data: {
+        labels: ['Giai Đoạn Đầu (T10)', 'Giai Đoạn Tối Ưu (Cuối T10)', 'Giai Đoạn Live (T11/2026)'],
+        datasets: [
+          {
+            label: 'Tương tác sau tin 2 (%)',
+            data: [31.7, 92.0, 91.7],
+            backgroundColor: '#3b82f6',
+            borderRadius: 6
+          },
+          {
+            label: 'Khách nhắn >= 2 tin (%)',
+            data: [18.8, 53.0, 66.7],
+            backgroundColor: '#10b981',
+            borderRadius: 6
+          },
+          {
+            label: 'Tỷ lệ chốt đơn (%)',
+            data: [31.7, 72.0, 38.3],
+            backgroundColor: '#8b5cf6',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        },
+        scales: {
+          y: { max: 100, ticks: { callback: v => v + '%' } }
+        }
+      }
+    });
+
+    // Behavior Donut Chart
+    const ctxBehavior = document.getElementById('behaviorChart').getContext('2d');
+    new Chart(ctxBehavior, {
+      type: 'doughnut',
+      data: {
+        labels: ['Tương tác sâu (>=2 tin)', 'Rơi rụng sau 1 tin', 'Ghost Lead (0 tin)'],
+        datasets: [{
+          data: [40, 16, 4],
+          backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    // Topics Horizontal Bar Chart
+    const ctxTopic = document.getElementById('topicChart').getContext('2d');
+    new Chart(ctxTopic, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Hỏi giá / Combo 75$',
+          'Hỏi nụ trầm / Lư hương / Vòng',
+          'Hỏi ship Mỹ / Thời gian giao',
+          'Hỏi chữ mờ / Bút quà tặng',
+          'Hỏi mua lẻ 1 cuốn / Lăng Nghiêm',
+          'Đồng ý chốt gửi SĐT & Địa chỉ',
+          'Hỏi thanh toán Zelle / PayPal'
+        ],
+        datasets: [{
+          label: 'Tỷ lệ % khách quan tâm',
+          data: [97.5, 88.1, 77.5, 69.4, 57.5, 56.2, 28.1],
+          backgroundColor: '#3b82f6',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { max: 100, ticks: { callback: v => v + '%' } }
+        }
+      }
+    });
+
+    // Table Filter Logic
+    let currentFilter = 'all';
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      applyTableFilters();
+    }
+
+    function filterTable() {
+      applyTableFilters();
+    }
+
+    function applyTableFilters() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#customerTable tbody tr');
+
+      rows.forEach(row => {
+        let matchFilter = true;
+        if (currentFilter === 'interacted') matchFilter = (row.getAttribute('data-t2') === 'true');
+        else if (currentFilter === 'engaged') matchFilter = (row.getAttribute('data-eng') === 'true');
+        else if (currentFilter === 'closed') matchFilter = (row.getAttribute('data-cl') === 'true');
+        else if (currentFilter === 'drop') matchFilter = (row.getAttribute('data-dr') === 'true');
+        else if (currentFilter === 'ghost') matchFilter = (row.getAttribute('data-gh') === 'true');
+
+        const textContent = row.textContent.toLowerCase();
+        const matchSearch = textContent.includes(query);
+
+        if (matchFilter && matchSearch) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

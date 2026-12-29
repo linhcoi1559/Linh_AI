@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Tính Online - Khách Hàng Chưa Gắn Tag [Mua Hàng] (Page Minh Thư)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --sheet-green: #0F9D58;
+            --sheet-navy: #1E3A8A;
+            --sheet-border: #E2E8F0;
+            --sheet-header-bg: #F8FAFC;
+            --sheet-selected: #E8F0FE;
+        }
+        body {
+            background-color: #F1F5F9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1E293B;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Google Sheet Style Bar */
+        .sheet-app-bar {
+            background: #FFFFFF;
+            border-bottom: 1px solid #CBD5E1;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .sheet-title-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .sheet-icon {
+            font-size: 28px;
+            color: #0F9D58;
+        }
+        .sheet-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+        .sheet-sub {
+            font-size: 12px;
+            color: #64748B;
+            margin: 0;
+        }
+        /* Toolbar */
+        .sheet-toolbar {
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .formula-bar-container {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+        .cell-address-box {
+            font-weight: 700;
+            color: #1E3A8A;
+            min-width: 45px;
+            background: #F1F5F9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #CBD5E1;
+        }
+        .formula-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #0F172A;
+            background: transparent;
+        }
+        /* KPI Chips */
+        .kpi-chip {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+        .kpi-chip.active {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+            transform: translateY(-1px);
+        }
+        .kpi-chip-all { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+        .kpi-chip-full { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+        .kpi-chip-phone { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+        .kpi-chip-addr { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+        
+        /* Spreadsheet Grid */
+        .sheet-grid-container {
+            flex: 1;
+            overflow: auto;
+            background: #FFFFFF;
+            position: relative;
+        }
+        .sheet-table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 1100px;
+            font-size: 13px;
+        }
+        .sheet-table th, .sheet-table td {
+            border: 1px solid #CBD5E1;
+            padding: 8px 12px;
+            vertical-align: middle;
+        }
+        .sheet-col-header {
+            background: #1E3A8A !important;
+            color: #FFFFFF !important;
+            font-weight: 700;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+        .sheet-row-header {
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 700;
+            text-align: center;
+            width: 48px;
+            min-width: 48px;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+        }
+        .sheet-table tr:hover td:not(.sheet-row-header) {
+            background-color: #F8FAFC;
+        }
+        .sheet-table td.selected {
+            background-color: var(--sheet-selected) !important;
+            outline: 2px solid #1E3A8A;
+        }
+        .row-highlight-full {
+            background-color: #F0FDF4;
+        }
+        .row-highlight-phone {
+            background-color: #F8FAFC;
+        }
+        .row-highlight-addr {
+            background-color: #FFFDF0;
+        }
+        .cell-editable {
+            cursor: cell;
+        }
+        .cell-phone {
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-weight: 700;
+            color: #DC2626;
+            text-align: center;
+        }
+        .btn-pancake {
+            background: #0284C7;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-pancake:hover {
+            background: #0369A1;
+            color: white;
+            transform: translateY(-1px);
+        }
+        /* Bottom Tab Bar (Google Sheets style) */
+        .sheet-bottom-bar {
+            background: #F8FAFC;
+            border-top: 1px solid #CBD5E1;
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .sheet-tabs {
+            display: flex;
+            gap: 4px;
+        }
+        .sheet-tab {
+            padding: 6px 14px;
+            background: #E2E8F0;
+            border-radius: 6px 6px 0 0;
+            color: #475569;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #CBD5E1;
+            border-bottom: none;
+        }
+        .sheet-tab.active {
+            background: #FFFFFF;
+            color: #1E3A8A;
+            border-top: 3px solid #1E3A8A;
+            padding-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Google Sheets App Header -->
+    <div class="sheet-app-bar">
+        <div class="sheet-title-area">
+            <i class="bi bi-file-earmark-spreadsheet-fill sheet-icon"></i>
+            <div>
+                <h1 class="sheet-name">DS_KHACH_MINH_THU_CHUA_GAN_TAG.xlsx (Bảng Tính Online)</h1>
+                <p class="sheet-sub">
+                    <span class="badge bg-success me-1">Live Sync</span>
+                    Fanpage: <strong>Minh Thư Mỹ & Canada - Ấn Phẩm Phật Giáo</strong> (ID: <code>1339921195874511</code>) • 8 Khách Hàng Đã Gửi Thông Tin
+                </p>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a href="https://docs.google.com/spreadsheets/d/1uoE8UyOzVJfe0K60MZumKoRwcSrdjOZyeCGhRyAN1_4/edit?usp=sharing" target="_blank" class="btn btn-sm btn-success fw-bold">
+                <i class="bi bi-google me-1"></i> Mở Google Sheet Online
+            </a>
+            <a href="/static/DS_KHACH_MINH_THU_CHUA_GAN_TAG.xlsx" download class="btn btn-sm btn-outline-success fw-bold">
+                <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Tải Excel (.xlsx)
+            </a>
+            <button onclick="copyTableToClipboard()" class="btn btn-sm btn-outline-primary fw-bold">
+                <i class="bi bi-clipboard-check-fill me-1"></i> Sao Chép Bảng
+            </button>
+            <a href="https://pages.fm/1339921195874511" target="_blank" class="btn btn-sm btn-primary fw-bold">
+                <i class="bi bi-chat-dots-fill me-1"></i> Mở Pancake Page
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. Toolbar & Quick Filters -->
+    <div class="sheet-toolbar">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="text-muted small fw-bold"><i class="bi bi-funnel me-1"></i>Bộ Lọc Tab:</span>
+            <div class="kpi-chip kpi-chip-all active" onclick="filterByGroup('all', this)">
+                <i class="bi bi-people-fill"></i> Tất Cả (8)
+            </div>
+            <div class="kpi-chip kpi-chip-full" onclick="filterByGroup('full', this)">
+                <i class="bi bi-check-circle-fill text-success"></i> Đủ SĐT & Đ/c (3)
+            </div>
+            <div class="kpi-chip kpi-chip-phone" onclick="filterByGroup('phone', this)">
+                <i class="bi bi-telephone-fill text-primary"></i> Đã Có SĐT (3)
+            </div>
+            <div class="kpi-chip kpi-chip-addr" onclick="filterByGroup('addr', this)">
+                <i class="bi bi-geo-alt-fill text-warning"></i> Đã Có Đ/c (2)
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <div class="input-group input-group-sm" style="width: 260px;">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" id="globalSearch" class="form-control" placeholder="Tìm tên, SĐT, địa chỉ..." onkeyup="searchTable()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Formula Bar -->
+    <div class="formula-bar-container">
+        <div class="cell-address-box" id="cellAddress">A1</div>
+        <i class="bi bi-arrow-right-short text-muted"></i>
+        <span class="text-muted fw-bold">fx</span>
+        <input type="text" class="formula-input" id="formulaInput" placeholder="Chọn ô để xem nội dung hoặc chỉnh sửa..." readonly>
+    </div>
+
+    <!-- 4. Interactive Spreadsheet Table -->
+    <div class="sheet-grid-container">
+        <table class="sheet-table" id="mainSheet">
+            <thead>
+                <tr>
+                    <th class="sheet-row-header" style="background:#0F172A; color:#FFF;">#</th>
+                    <th class="sheet-col-header" style="width: 50px;">A<br><span style="font-size:10px; font-weight:normal;">STT</span></th>
+                    <th class="sheet-col-header" style="width: 180px;">B<br><span style="font-size:10px; font-weight:normal;">Họ Tên Khách Hàng</span></th>
+                    <th class="sheet-col-header" style="width: 140px;">C<br><span style="font-size:10px; font-weight:normal;">Số Điện Thoại</span></th>
+                    <th class="sheet-col-header" style="width: 320px;">D<br><span style="font-size:10px; font-weight:normal;">Địa Chỉ Giao Hàng</span></th>
+                    <th class="sheet-col-header" style="width: 160px;">E<br><span style="font-size:10px; font-weight:normal;">Sản Phẩm Quan Tâm</span></th>
+                    <th class="sheet-col-header" style="width: 130px;">F<br><span style="font-size:10px; font-weight:normal;">Thẻ Pancake</span></th>
+                    <th class="sheet-col-header" style="width: 150px;">G<br><span style="font-size:10px; font-weight:normal;">Tình Trạng Thông Tin</span></th>
+                    <th class="sheet-col-header" style="width: 250px;">H<br><span style="font-size:10px; font-weight:normal;">Tin Nhắn Gần Nhất</span></th>
+                    <th class="sheet-col-header" style="width: 130px;">I<br><span style="font-size:10px; font-weight:normal;">Cập Nhật</span></th>
+                    <th class="sheet-col-header" style="width: 130px;">J<br><span style="font-size:10px; font-weight:normal;">Mở Pancake</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1: Huyền Trangg -->
+                <tr data-group="full" class="row-highlight-full">
+                    <td class="sheet-row-header">1</td>
+                    <td class="text-center fw-bold">1</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B1')">Huyền Trangg</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C1')">7328873718</td>
+                    <td class="cell-editable" onclick="selectCell(this, 'D1')">42 Beechwood Park, Poughkeepsie, NY 12601</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E1')"><span class="badge bg-info text-dark">Sổ Chép Kinh</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F1')"><span class="badge bg-secondary">Chăm lại</span></td>
+                    <td class="text-center"><span class="badge bg-success">Đủ SĐT & Địa chỉ</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H1')">Phí ship 20k ạ</td>
+                    <td class="small text-center text-muted">2026-11-10 10:11</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_29095631370086594" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 2: Tony V Bui -->
+                <tr data-group="full" class="row-highlight-full">
+                    <td class="sheet-row-header">2</td>
+                    <td class="text-center fw-bold">2</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B2')">Tony V Bui</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C2')">4126380585</td>
+                    <td class="cell-editable" onclick="selectCell(this, 'D2')">Hung Bui, 3323 saddle wood cir, Myrtle Beach, SC 29579</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E2')"><span class="badge bg-warning text-dark">Trầm Hương / Nụ Xông</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F2')"><span class="badge bg-secondary">Chăm lại</span></td>
+                    <td class="text-center"><span class="badge bg-success">Đủ SĐT & Địa chỉ</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H2')">Giá bao nhiêu kèm lư xông ?</td>
+                    <td class="small text-center text-muted">2026-11-06 13:18</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_28262040930141091" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 3: Selina Suong -->
+                <tr data-group="full" class="row-highlight-full">
+                    <td class="sheet-row-header">3</td>
+                    <td class="text-center fw-bold">3</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B3')">Selina Suong</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C3')">8645931869</td>
+                    <td class="cell-editable" onclick="selectCell(this, 'D3')">Suong Nguyễn, 22 Adams manor ct, Mauldin, SC 29662</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E3')"><span class="badge bg-warning text-dark">Trầm Hương / Nụ Xông</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F3')"><span class="badge bg-danger">Không QT (Gắn nhầm)</span></td>
+                    <td class="text-center"><span class="badge bg-success">Đủ SĐT & Địa chỉ</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H3')">E ơi chị cancel mấy cuốn sách nhé. Chị kg cần nữa</td>
+                    <td class="small text-center text-muted">2026-10-23 01:51</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_28739430969070424" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 4: Nguyễn Mỹ -->
+                <tr data-group="phone" class="row-highlight-phone">
+                    <td class="sheet-row-header">4</td>
+                    <td class="text-center fw-bold">4</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B4')">Nguyễn Mỹ</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C4')">0905130678</td>
+                    <td class="cell-editable text-muted fst-italic" onclick="selectCell(this, 'D4')">Chưa có địa chỉ (Khách nhận tại VN)</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E4')"><span class="badge bg-info text-dark">Sổ Chép Kinh</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F4')"><span class="badge bg-secondary">Không QT</span></td>
+                    <td class="text-center"><span class="badge bg-primary">Đã Có SĐT</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H4')">Thôi em, chị không thỉnh nữa.</td>
+                    <td class="small text-center text-muted">2026-11-10 10:47</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_29238012069217157" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 5: Christine Pham -->
+                <tr data-group="phone" class="row-highlight-phone">
+                    <td class="sheet-row-header">5</td>
+                    <td class="text-center fw-bold">5</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B5')">Christine Pham</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C5')">(408)533-5308</td>
+                    <td class="cell-editable text-muted fst-italic" onclick="selectCell(this, 'D5')">Chưa có địa chỉ (Hẹn mai cho địa chỉ và trả check)</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E5')"><span class="badge bg-warning text-dark">Trầm Hương / Nụ Xông</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F5')"><span class="badge bg-secondary">Chăm lại</span></td>
+                    <td class="text-center"><span class="badge bg-primary">Đã Có SĐT</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H5')">Sang mai toi sẽ gọi cho ten đia chỉ và trả check</td>
+                    <td class="small text-center text-muted">2026-11-06 14:17</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_29607433538841106" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 6: Tina Nguyen -->
+                <tr data-group="phone" class="row-highlight-phone">
+                    <td class="sheet-row-header">6</td>
+                    <td class="text-center fw-bold">6</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B6')">Tina Nguyen</td>
+                    <td class="cell-editable cell-phone" onclick="selectCell(this, 'C6')">832 699 9386</td>
+                    <td class="cell-editable text-muted fst-italic" onclick="selectCell(this, 'D6')">Chưa có địa chỉ (Hỏi mua combo)</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E6')"><span class="badge bg-primary">Combo 5 Sổ Chép Kinh</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F6')"><span class="badge bg-light text-dark border">Chưa gắn thẻ</span></td>
+                    <td class="text-center"><span class="badge bg-primary">Đã Có SĐT</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H6')">De chi suy nghĩ coi có nên mua combo luôn k ?</td>
+                    <td class="small text-center text-muted">2026-10-28 15:20</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_29224864177126009" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 7: Lindsey Tran -->
+                <tr data-group="addr" class="row-highlight-addr">
+                    <td class="sheet-row-header">7</td>
+                    <td class="text-center fw-bold">7</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B7')">Lindsey Tran</td>
+                    <td class="cell-editable text-muted fst-italic text-center" onclick="selectCell(this, 'C7')">Chưa có SĐT</td>
+                    <td class="cell-editable" onclick="selectCell(this, 'D7')">Phương Linh Trần, 6523 Peacock Blvd. Morrow, GA 30260</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E7')"><span class="badge bg-primary">Combo 5 Sổ Chép Kinh</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F7')"><span class="badge bg-secondary">Chăm lại</span></td>
+                    <td class="text-center"><span class="badge bg-warning text-dark">Đã Có Địa Chỉ</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H7')">Bộ 5 cuốn 75 USD bao ship</td>
+                    <td class="small text-center text-muted">2026-11-06 15:02</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_29057545660576652" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Row 8: Viet Le -->
+                <tr data-group="addr" class="row-highlight-addr">
+                    <td class="sheet-row-header">8</td>
+                    <td class="text-center fw-bold">8</td>
+                    <td class="cell-editable fw-bold text-navy" onclick="selectCell(this, 'B8')">Viet Le</td>
+                    <td class="cell-editable text-muted fst-italic text-center" onclick="selectCell(this, 'C8')">Chưa có SĐT</td>
+                    <td class="cell-editable" onclick="selectCell(this, 'D8')">Số 1 phong bắc 20, phường Cẩm Lệ, TP Đà Nẵng (giao chị Tiêm)</td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'E8')"><span class="badge bg-info text-dark">Sổ Chép Kinh</span></td>
+                    <td class="cell-editable text-center" onclick="selectCell(this, 'F8')"><span class="badge bg-secondary">Chăm lại</span></td>
+                    <td class="text-center"><span class="badge bg-warning text-dark">Đã Có Địa Chỉ</span></td>
+                    <td class="cell-editable small text-muted" onclick="selectCell(this, 'H8')">Ko có so dt, em đen quan an Men hoi nha chị Tiêm</td>
+                    <td class="small text-center text-muted">2026-10-31 06:44</td>
+                    <td class="text-center">
+                        <a href="https://pages.fm/1339921195874511?conversation_id=1339921195874511_28613216168373302" target="_blank" class="btn-pancake">
+                            <i class="bi bi-box-arrow-up-right"></i> Mở Chat
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5. Google Sheets Bottom Tab Bar -->
+    <div class="sheet-bottom-bar">
+        <div class="sheet-tabs">
+            <div class="sheet-tab active" onclick="switchSheetTab('all', this)">
+                <i class="bi bi-table me-1"></i> Trang 1: Tất Cả Khách (8)
+            </div>
+            <div class="sheet-tab" onclick="switchSheetTab('full', this)">
+                <i class="bi bi-star-fill text-success me-1"></i> Ưu Tiên: Đủ SĐT & Đ/C (3)
+            </div>
+            <div class="sheet-tab" onclick="switchSheetTab('phone', this)">
+                <i class="bi bi-telephone-fill text-primary me-1"></i> Thiếu Địa Chỉ (3)
+            </div>
+            <div class="sheet-tab" onclick="switchSheetTab('addr', this)">
+                <i class="bi bi-geo-alt-fill text-warning me-1"></i> Thiếu SĐT (2)
+            </div>
+        </div>
+        <div class="text-muted small">
+            Đã đồng bộ Pancake API v2 • Chế độ xem: <strong>Trực tuyến</strong>
+        </div>
+    </div>
+
+    <script>
+        let currentSelectedCell = null;
+
+        function selectCell(element, address) {
+            if (currentSelectedCell) {
+                currentSelectedCell.classList.remove('selected');
+            }
+            element.classList.add('selected');
+            currentSelectedCell = element;
+            document.getElementById('cellAddress').innerText = address;
+            document.getElementById('formulaInput').value = element.innerText.trim();
+        }
+
+        function filterByGroup(group, chipEl) {
+            document.querySelectorAll('.kpi-chip').forEach(c => c.classList.remove('active'));
+            if (chipEl) chipEl.classList.add('active');
+
+            let rows = document.querySelectorAll('#mainSheet tbody tr');
+            rows.forEach(r => {
+                if (group === 'all' || r.getAttribute('data-group') === group) {
+                    r.style.display = '';
+                } else {
+                    r.style.display = 'none';
+                }
+            });
+        }
+
+        function switchSheetTab(group, tabEl) {
+            document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+            filterByGroup(group, null);
+        }
+
+        function searchTable() {
+            let filter = document.getElementById('globalSearch').value.toLowerCase();
+            let rows = document.querySelectorAll('#mainSheet tbody tr');
+            rows.forEach(r => {
+                let text = r.innerText.toLowerCase();
+                r.style.display = text.includes(filter) ? '' : 'none';
+            });
+        }
+
+        function copyTableToClipboard() {
+            let table = document.getElementById('mainSheet');
+            let text = "";
+            for (let row of table.rows) {
+                let rowData = [];
+                for (let cell of row.cells) {
+                    if (cell.classList.contains('sheet-row-header')) continue;
+                    let cellText = cell.innerText.replace(/\n/g, " ").trim();
+                    rowData.push(cellText);
+                }
+                text += rowData.join("\t") + "\n";
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Đã sao chép toàn bộ bảng dữ liệu vào Clipboard! Bạn có thể nhấn Ctrl+V để dán trực tiếp vào Google Sheets hoặc Excel.");
+            }).catch(err => {
+                alert("Không thể sao chép: " + err);
+            });
+        }
+    </script>
+</body>
+</html>

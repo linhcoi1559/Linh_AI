@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Đạo Diễn Trực Quan — Tập 58: Sâm Group</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 32px;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .header h1 { font-size: 26px; color: #f8fafc; }
+    .header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
+    .badge {
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.45);
+      color: #38bdf8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .timeline-bar {
+      display: flex;
+      gap: 6px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+    .tl-seg {
+      flex: 1;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      border-left: 4px solid #38bdf8;
+      font-size: 12px;
+    }
+    .tl-seg.outro { border-left-color: #f59e0b; flex: 0.7; }
+    .tl-seg strong { display: block; color: #f8fafc; font-size: 13px; }
+    .tl-seg span { color: #94a3b8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+    }
+    .thumb {
+      width: 112px;
+      height: 198px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      flex-shrink: 0;
+    }
+    .meta h3 { font-size: 16px; color: #38bdf8; margin-bottom: 6px; }
+    .meta .char { font-size: 13px; color: #f59e0b; font-weight: 700; margin-bottom: 8px; }
+    .dialogue {
+      background: #020617;
+      border-left: 3px solid #10b981;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+    .director-box {
+      background: rgba(56,189,248,0.08);
+      border-top: 1px solid #1e293b;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .director-box strong { color: #7dd3fc; display: block; margin-bottom: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .note-clean {
+      margin-top: 24px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🎬 Bảng Đạo Diễn Trực Quan — Tập 58: Bắt Đầu Từ Gian Khó (Sâm Group)</h1>
+      <p>Góc nhìn Đạo diễn AI: Phân rã từng đoạn cần làm gì, góc máy, nhịp chuyển cảnh &amp; âm thanh trước khi xuất phim sạch</p>
+    </div>
+    <div class="badge">9:16 • 30/60fps • Clean Export</div>
+  </div>
+
+  <div class="timeline-bar">
+    <div class="tl-seg"><strong>Cảnh 1 (0–6.5s)</strong><span>Hook bất ngờ • Sâm Vy</span></div>
+    <div class="tl-seg"><strong>Cảnh 2 (6.5–13.1s)</strong><span>Khích lệ • Sâm Khang</span></div>
+    <div class="tl-seg"><strong>Cảnh 3 (13.1–19.6s)</strong><span>Đồng lòng • Sâm Linh</span></div>
+    <div class="tl-seg"><strong>Cảnh 4 (19.6–25.2s)</strong><span>Cao trào đỡ thùng</span></div>
+    <div class="tl-seg"><strong>Cảnh 5 (25.2–31.2s)</strong><span>Hài hước • Vy &amp; Anh</span></div>
+    <div class="tl-seg"><strong>Cảnh 6 (31.2–38.2s)</strong><span>Quyết tâm • 4 người</span></div>
+    <div class="tl-seg outro"><strong>Outro (38.2–45.3s)</strong><span>Sếp Nam CTA</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_01.jpg" alt="Cảnh 1" />
+        <div class="meta">
+          <h3>Cảnh 1 • Hook Mở Màn</h3>
+          <div class="char">Nhân vật: Sâm Vy (Kính cận)</div>
+          <div class="dialogue">"Trời ơi, văn phòng tầng lửng cũ kỹ phủ đầy bụi thế này mà ban giám đốc bắt chúng ta làm việc sao?"</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Đoạn này cần tạo sốc thị giác ngay 2 giây đầu: đẩy camera zoom-in chậm vào gương mặt hốt hoảng của Sâm Vy, ánh sáng hơi xám bụi để đối lập với cảnh cuối sáng rực. Chèn âm thanh nhẹ mở cảnh + phụ đề trắng viền đen sát đáy.
+        <div class="tags"><span class="tag">Zoom-In 1.0 → 1.09</span><span class="tag">Nữ trẻ nhanh</span><span class="tag">Cross-fade 0.4s</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_02.jpg" alt="Cảnh 2" />
+        <div class="meta">
+          <h3>Cảnh 2 • Xốc Lại Tinh Thần</h3>
+          <div class="char">Nhân vật: Sâm Khang (Nam chính)</div>
+          <div class="dialogue">"Khó khăn này chỉ là tạm thời thôi. Quan trọng là bốn người chúng ta vẫn đồng lòng ở đây."</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Chuyển sang tông trầm ấm, vững chãi. Camera pan ngang nhẹ sang trái theo ánh mắt Sâm Khang nhìn đồng đội để tạo cảm giác tin cậy, làm điểm tựa cho cả nhóm.
+        <div class="tags"><span class="tag">Pan Trái + Zoom</span><span class="tag">Giọng Nam trầm</span><span class="tag">Nhạc nền ấm</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_03.jpg" alt="Cảnh 3" />
+        <div class="meta">
+          <h3>Cảnh 3 • Cùng Nhau Dọn Dẹp</h3>
+          <div class="char">Nhân vật: Sâm Linh &amp; Sâm Anh</div>
+          <div class="dialogue">"Chỉ cần chúng ta cùng nhau dọn dẹp, nơi này sẽ trở thành khởi đầu mới rực rỡ nhất của dự án."</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Đưa tia nắng vàng qua khung cửa sổ vào làm điểm sáng hy vọng. Camera lướt chậm từ trên xuống (tilt/pan nhẹ) để khoe không gian tầng lửng bắt đầu gọn gàng.
+        <div class="tags"><span class="tag">Nắng vàng</span><span class="tag">Giọng Nữ dịu</span><span class="tag">Dissolve mượt</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_04.jpg" alt="Cảnh 4" />
+        <div class="meta">
+          <h3>Cảnh 4 • Cao Trào Lãng Mạn</h3>
+          <div class="char">Nhân vật: Sâm Khang đỡ thùng cho Sâm Linh</div>
+          <div class="dialogue">"Cẩn thận! Đừng với cao quá, cứ để việc nặng này cho anh."</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Điểm nhấn giữ chân người xem: giật zoom nhẹ tiến thẳng vào khoảng cách gần giữa Khang và Linh lúc đỡ thùng hồ sơ. Nhạc nền dịu xuống nhường chỗ cho giọng nói bảo vệ ấm áp.
+        <div class="tags"><span class="tag">Push-In Mạnh</span><span class="tag">Ngọt ngào</span><span class="tag">Nhịp chậm lại</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_05.jpg" alt="Cảnh 5" />
+        <div class="meta">
+          <h3>Cảnh 5 • Nhìn Trộm Tinh Nghịch</h3>
+          <div class="char">Nhân vật: Sâm Vy &amp; Sâm Anh</div>
+          <div class="dialogue">"Nhìn kìa, hai người họ ngại ngùng trông đáng yêu chưa kìa!"</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Đổi nhịp sang hài hước nhẹ nhàng: cắt nhanh sang cảnh Vy và Anh núp sau cánh cửa gỗ cười khúc khích, giữ khung trung cận và lia nhẹ sang phải.
+        <div class="tags"><span class="tag">Pan Phải</span><span class="tag">Nhịp vui tươi</span><span class="tag">Comedy Beat</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <img class="thumb" src="../video-studio/public/sam_tap58/scene_06.jpg" alt="Cảnh 6" />
+        <div class="meta">
+          <h3>Cảnh 6 • Đồng Lòng Chiến Thắng + Outro</h3>
+          <div class="char">Cả 4 nhân vật Sâm Group → Outro Sếp Nam</div>
+          <div class="dialogue">"Văn phòng đã sáng bóng rồi! Bắt đầu từ gian khó này, chúng ta nhất định sẽ thành công!"</div>
+        </div>
+      </div>
+      <div class="director-box">
+        <strong>🎬 Đạo diễn chỉ đạo:</strong>
+        Mở rộng khung hình (zoom-out nhẹ từ bàn tay đặt chồng lên nhau ra toàn cảnh phòng sáng bừng nắng vàng), nâng cao trào nhạc nền rồi nối mượt sang Outro Sếp Nam (7.14s) chốt CTA.
+        <div class="tags"><span class="tag">Zoom-Out Toàn Cảnh</span><span class="tag">Outro Sếp Nam</span><span class="tag">Clean MP4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-clean">
+    ✅ <strong>Cam kết xuất phim sạch:</strong> Toàn bộ bảng chỉ đạo, thẻ cảnh và nhãn trên trang này chỉ dùng để anh xem và duyệt trước. File video MP4 xuất ra hoàn toàn sạch 100%, chỉ gồm hình ảnh phim, phụ đề tiếng Việt sát đáy và Outro Sếp Nam.
+  </div>
+</body>
+</html>

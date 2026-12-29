@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "page_id": "1492839623905509",
+  "page_name": "Thư Viện Prompt",
+  "daily_kpi_min": 4,
+  "daily_kpi_max": 8,
+  "min_interval_minutes": 90,
+  "telegram_chat_id": "446161379",
+  "auto_publish": true,
+  "auto_seed": true,
+  "enable_reels": true
+}

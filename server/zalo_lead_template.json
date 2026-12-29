@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "friend_request_message": "Dạ em chào {customer_name} nha, em là Mỹ Linh bên {page_name} đây ạ 😊",
+  "consulting_message": "Dạ em chào {customer_name} nha. Em là Mỹ Linh bên {page_name} ạ 😊\n\nEm thấy mình có để lại số điện thoại quan tâm đến giải pháp bên em trên Fanpage nên em nhắn tin qua Zalo để tiện gửi thông tin chi tiết và hỗ trợ mình nhanh nhất nè.\n\nKhông biết hiện tại mình đang quan tâm đến mô hình kinh doanh hay cần bên em hỗ trợ giải pháp cụ thể nào vậy ạ?",
+  "auto_add_friend": false,
+  "auto_send_message": false,
+  "telegram_chat_ids": [
+    "1864243614"
+  ],
+  "notify_zalo_target": "7481845242703791062",
+  "notify_zalo_thread_id": "7481845242703791062",
+  "notify_zalo_name": "Nguyễn Hải Nam",
+  "notify_zalo_phone": "0964380206",
+  "notify_zalo_is_group": false,
+  "voice_code": "n_hanoi_female_giangpodcast20260701065424653_book_vc"
+}

@@ -1,0 +1,881 @@
+{
+  "processed_ids": {
+    "debate_f50fc63e51": {
+      "published_at": "2026-10-25T16:17:17.704619",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_be83c1f04c",
+      "fb_post_id": null,
+      "debate_score": 15.0
+    },
+    "debate_d9e135a6e1": {
+      "published_at": "2026-10-26T19:55:43.407706",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_0f26997e75",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_d294cc72d0": {
+      "published_at": "2026-10-26T22:58:32.526826",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_f5e9500dc2",
+      "fb_post_id": null,
+      "debate_score": 6.64
+    },
+    "debate_7205d830d2": {
+      "published_at": "2026-10-27T07:14:25.500908",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_b8a7eec815",
+      "fb_post_id": null,
+      "debate_score": 6.55
+    },
+    "debate_a198562827": {
+      "published_at": "2026-10-27T11:53:23.379439",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_4a683ec2d6",
+      "fb_post_id": null,
+      "debate_score": 8.77
+    },
+    "debate_8a71f8be47": {
+      "published_at": "2026-10-27T17:54:38.838448",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_f615e2f234",
+      "fb_post_id": null,
+      "debate_score": 9.79
+    },
+    "debate_8a1e5961d1": {
+      "published_at": "2026-10-28T13:44:01.464230",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_1f576c6e32",
+      "fb_post_id": null,
+      "debate_score": 6.7
+    },
+    "debate_e0a7c8b476": {
+      "published_at": "2026-10-28T16:50:26.955628",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_58a937bde6",
+      "fb_post_id": null,
+      "debate_score": 7.46
+    },
+    "debate_9d5db8cb31": {
+      "published_at": "2026-10-29T12:38:11.339424",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_d45e3596e7",
+      "fb_post_id": null,
+      "debate_score": 10.58
+    },
+    "debate_b80be827ef": {
+      "published_at": "2026-10-29T19:55:23.619186",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_46355481b0",
+      "fb_post_id": null,
+      "debate_score": 7.9
+    },
+    "debate_ff953fa4a3": {
+      "published_at": "2026-10-29T20:01:40.586009",
+      "target_page": "myb_tv",
+      "post_id": "debate_7d45c9d9a7",
+      "fb_post_id": null,
+      "debate_score": 10.0
+    },
+    "debate_6230419801": {
+      "published_at": "2026-10-29T20:12:49.558283",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_24a9d565ce",
+      "fb_post_id": null,
+      "debate_score": 7.77
+    },
+    "debate_8625b31937": {
+      "published_at": "2026-10-29T21:04:33.939943",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_f9f8ae3b69",
+      "fb_post_id": null,
+      "debate_score": 6.64
+    },
+    "debate_38482d4429": {
+      "published_at": "2026-10-29T21:50:53.419116",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_8193431e68",
+      "fb_post_id": null,
+      "debate_score": 6.55
+    },
+    "debate_20fb8cf36e": {
+      "published_at": "2026-10-30T07:37:22.595190",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_958c2cf01f",
+      "fb_post_id": null,
+      "debate_score": 7.64
+    },
+    "debate_945f4025cb": {
+      "published_at": "2026-10-30T08:23:15.628184",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_de96364140",
+      "fb_post_id": null,
+      "debate_score": 6.58
+    },
+    "debate_1310cc1023": {
+      "published_at": "2026-10-30T09:13:11.293028",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_7c4154ddb8",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_9b74f4ad6b": {
+      "published_at": "2026-10-30T10:44:26.516005",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_a0d5a7ab57",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_d5db48e6b7": {
+      "published_at": "2026-10-30T12:16:07.469516",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_d0dc97e4e7",
+      "fb_post_id": null,
+      "debate_score": 8.37
+    },
+    "debate_5d2f8299af": {
+      "published_at": "2026-10-30T16:03:44.863748",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_24c20f35f8",
+      "fb_post_id": null,
+      "debate_score": 8.77
+    },
+    "debate_791bf0e9aa": {
+      "published_at": "2026-10-30T16:14:58.287967",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_52bdee6165",
+      "fb_post_id": null,
+      "debate_score": 7.77
+    },
+    "debate_0c9d5c9de6": {
+      "published_at": "2026-10-30T19:22:45.498920",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_15b2eb9dfc",
+      "fb_post_id": null,
+      "debate_score": 7.6
+    },
+    "debate_e5c7477e36": {
+      "published_at": "2026-10-31T07:24:59.124951",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_16a087c70c",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_f9609c07d4": {
+      "published_at": "2026-10-31T11:14:51.515343",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_9e150c8dc2",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_b4ae2432bf": {
+      "published_at": "2026-10-31T12:00:33.059474",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_b8326736f5",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_6c7d3d0c36": {
+      "published_at": "2026-10-31T15:31:25.002494",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_c19ecd76e7",
+      "fb_post_id": null,
+      "debate_score": 8.35
+    },
+    "debate_a822efe05d": {
+      "published_at": "2026-10-31T18:32:19.995275",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_4bf3e06d6e",
+      "fb_post_id": null,
+      "debate_score": 7.02
+    },
+    "debate_f3ccb05677": {
+      "published_at": "2026-10-31T19:18:28.351531",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_8f2eaed7e5",
+      "fb_post_id": null,
+      "debate_score": 6.55
+    },
+    "debate_b7d47a8e8a": {
+      "published_at": "2026-11-01T11:06:44.283517",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_94bd755b4c",
+      "fb_post_id": null,
+      "debate_score": 6.55
+    },
+    "debate_352e2673f7": {
+      "published_at": "2026-11-01T11:54:22.028601",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_819fe7b7a0",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_d86d897736": {
+      "published_at": "2026-11-01T13:11:29.058658",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_b2ebf30105",
+      "fb_post_id": null,
+      "debate_score": 6.57
+    },
+    "debate_0f62167bac": {
+      "published_at": "2026-11-01T19:33:22.229516",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_18a15af7ae",
+      "fb_post_id": null,
+      "debate_score": 6.46
+    },
+    "debate_1d1bbbdc0d": {
+      "published_at": "2026-11-01T22:16:01.933911",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_21d4f699b0",
+      "fb_post_id": null,
+      "debate_score": 10.01
+    },
+    "debate_5a601cd905": {
+      "published_at": "2026-11-02T07:18:02.964629",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_f46eb03e58",
+      "fb_post_id": null,
+      "debate_score": 11.59
+    },
+    "debate_5ae74dfc30": {
+      "published_at": "2026-11-02T08:03:55.119919",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_b9262f765c",
+      "fb_post_id": null,
+      "debate_score": 7.46
+    },
+    "debate_dee79965ff": {
+      "published_at": "2026-11-02T09:36:08.749072",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_5730af4bfe",
+      "fb_post_id": null,
+      "debate_score": 7.61
+    },
+    "debate_9acfbfbc5e": {
+      "published_at": "2026-11-02T10:22:00.333188",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_1eb15250d6",
+      "fb_post_id": null,
+      "debate_score": 10.01
+    },
+    "debate_56cfec9582": {
+      "status": "published",
+      "published_at": "2026-11-04T12:14:38.080854",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_9b709613c9",
+      "fb_post_id": null,
+      "original_title": "Giá vàng giảm mạnh, có lặp lại chuyện 9 năm mới vượt đỉnh cũ?",
+      "hook_text": "GIÁ VÀNG GIẢM MẠNH, CÓ LẶP LẠI CHUYỆN",
+      "rewritten_caption": "🚨 GIÁ VÀNG THẾ GIỚI LAO DỐC MẠNH: KỊCH BẢN CHỜ ĐỢI 9 NĂM VƯỢT ĐỈNH LẶP LẠI HAY CHỈ LÀ BƯỚC ĐIỀU CHỈNH NGẮN HẠN?\n\n📌 Đà giảm mạnh của giá vàng thế giới gần đây đang khiến dư luận đặc biệt chú ý khi xuất hiện nhiều nét tương đồng với chu kỳ suy giảm sau đỉnh năm 2011. Lịch sử ghi nhận sau khi lập đỉnh vào năm 2011, thị trường đã phải mất tới khoảng 9 năm mới có thể quay lại và vượt qua mốc đỉnh cũ, đặt ra câu hỏi lớn về tính chu kỳ của kim loại quý này.\n\n🔸 Tranh luận trên thị trường hiện chia thành hai luồng quan điểm rõ nét. Một bên lo ngại đợt giảm sâu lần này có thể mở ra một chu kỳ đi ngang h",
+      "debate_score": 7.46
+    },
+    "debate_c8d9f06574": {
+      "status": "published",
+      "published_at": "2026-11-04T12:46:10.529676",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_4a5211cc8b",
+      "fb_post_id": null,
+      "original_title": "Bỏ chồng lúc trắng tay, tôi muốn tái hôn khi thấy anh có nhà, xe tiền tỷ",
+      "hook_text": "BỎ CHỒNG LÚC NGHÈO, GIÀU ĐÒI QUAY",
+      "rewritten_caption": "🔥 RỜI BỎ KHI NỢ NẦN TAY TRẮNG, ĐÒI QUAY LẠI LÚC XE NHÀ TIỀN TỶ\n\n📌 Câu chuyện từ Dân trí đang làm dậy sóng cộng đồng: Người phụ nữ quyết định ly hôn cách đây 5 năm khi chồng rơi vào cảnh kinh doanh thất bại và nợ nần bủa vây. Đến nay, khi chứng kiến người cũ vực dậy ngoạn mục, tậu nhà, sắm xe bạc tỷ và lo cho con học trường quốc tế, chị lại nung nấu ý định nối lại tình xưa dù hiện tại cả hai bên đều đã có người mới.\n\n🔸 Trên các diễn đàn, dư luận lập tức chia thành hai luồng tranh cãi nảy lửa. Một bên gay gắt lên án sự toan tính và thực dụng, cho rằng hôn nhân là sự đồng cam cộng khổ; khi hoạn n",
+      "debate_score": 6.55
+    },
+    "debate_4c8be2142b": {
+      "status": "published",
+      "published_at": "2026-11-04T15:19:06.913139",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_ff3b910af4",
+      "fb_post_id": null,
+      "original_title": "Đà Nẵng phá đường dây lừa đầu tư chứng khoán ảo hơn 100 tỷ đồng",
+      "hook_text": "THỦ ĐOẠN TINH VI HAY LÒNG THAM DẪN LỐI?",
+      "rewritten_caption": "🚨 BỎ TRĂM TỶ VÀO MỘT ỨNG DỤNG MA: VÌ THỦ ĐOẠN QUÁ TINH VI HAY VÌ LÒNG THAM BẤT CHẤP THỰC TẾ\n\n📌 Công an TP Đà Nẵng vừa chính thức khởi tố nhóm đối tượng lập công ty ma, kêu gọi góp vốn đầu tư chứng khoán ảo qua ứng dụng giả mạo mang tên LB-Pro. Bằng chiêu bài vẽ ra mức sinh lời hấp dẫn, đường dây này đã chiếm đoạt trót lọt hơn 100 tỷ đồng của các nhà đầu tư rồi nhanh chóng tẩu tán toàn bộ dòng tiền ra nước ngoài.\n\n🔸 Vụ việc đang châm ngòi cho hai luồng tranh luận nảy lửa trong cộng đồng đầu tư. Một bộ phận cho rằng nạn nhân đáng thương khi tội phạm công nghệ cao ngày càng tổ chức bài bản, lập c",
+      "debate_score": 6.33
+    },
+    "debate_a6c43e4ff3": {
+      "status": "published",
+      "published_at": "2026-11-04T17:51:59.468673",
+      "target_page": "myb_tv",
+      "post_id": "debate_9363fc2600",
+      "fb_post_id": null,
+      "original_title": "Đảng Dân chủ nắm quyền kiểm soát Quốc hội, điều gì xảy ra tiếp theo?",
+      "hook_text": "HẠ NHIỆT VẬT GIÁ HAY ĐIỀU TRA ÔNG TRUMP?",
+      "rewritten_caption": "⚡ ĐẢNG DÂN CHỦ NẮM QUYỀN KIỂM SOÁT QUỐC HỘI: TẬP TRUNG HẠ NHIỆT CHI PHÍ SINH HOẠT HAY DỒN LỰC ĐIỀU TRA CHÍNH QUYỀN ÔNG TRUMP?\n\n📌 Cán cân quyền lực tại Đồi Capitol chính thức đảo chiều khi Đảng Dân chủ giành quyền kiểm soát Quốc hội. Ngay sau thắng lợi này, hai mũi nhọn trọng tâm được đặt lên bàn nghị sự: một mặt chuẩn bị mở các cuộc điều tra nhắm vào chính quyền cựu Tổng thống Donald Trump, mặt khác cam kết thúc đẩy mạnh mẽ các chính sách kiểm soát chi phí sinh hoạt cho người dân. Động thái trên báo hiệu một giai đoạn đối đầu chính trị gay gắt, tác động trực tiếp đến chính sách kinh tế và đời ",
+      "debate_score": 6.12
+    },
+    "debate_9fd9787a43": {
+      "status": "published",
+      "published_at": "2026-11-04T18:23:37.590621",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_674f2645b1",
+      "fb_post_id": null,
+      "original_title": "Bộ Tài chính đề xuất xóa nợ lệ phí môn bài, gỡ vướng đóng mã số thuế",
+      "hook_text": "XÓA NỢ MÔN BÀI: CỞI TRÓI HAY DUNG TÚNG?",
+      "rewritten_caption": "⚡ ĐỀ XUẤT XÓA NỢ MÔN BÀI ĐỂ ĐÓNG MÃ SỐ THUẾ: CỞI TRÓI DOANH NGHIỆP CHẾT LÂM SÀNG HAY TẠO TIỀN LỆ CHO SỰ CHÂY Ỳ?\n\n📌 Bộ Tài chính vừa đưa ra đề xuất mang tính bước ngoặt: xóa nợ lệ phí môn bài phát sinh đến hết năm 2025 cùng toàn bộ tiền chậm nộp liên quan cho những người nộp thuế đã ngừng kinh doanh thực tế nhưng chưa hoàn tất thủ tục đóng mã số thuế. Đi kèm với chiếc phao cứu sinh này là điều kiện then chốt: các khoản thuế khác vẫn phải thanh toán đủ nợ gốc và người nộp thuế phải hoàn tất toàn bộ hồ sơ đóng mã trước ngày 30/6/2028.\n\n🔸 Động thái này lập tức thổi bùng hai luồng ý kiến trái chiều",
+      "debate_score": 6.7
+    },
+    "debate_30c0108929": {
+      "status": "published",
+      "published_at": "2026-11-04T18:56:02.428359",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_963d056b1a",
+      "fb_post_id": null,
+      "original_title": "Công an TP.HCM triệt phá hộ kinh doanh đa cấp trái phép",
+      "hook_text": "XỬ NGHIÊM ĐA CẤP TRÁI PHÉP, BẢO VỆ DÂN",
+      "rewritten_caption": "🚨 LỜI HỨA LỢI NHUẬN, RỦI RO HIỆN HỮU: HOẠT ĐỘNG ĐA CẤP TRÁI PHÉP BỊ TRIỆT PHÁ\n\n📌 Văn phòng Cơ quan Cảnh sát điều tra Công an TP.HCM vừa khởi tố bị can, bắt tạm giam chủ hộ kinh doanh Đại Lộc Pro cùng ba người khác để điều tra về hành vi kinh doanh đa cấp trái phép. Theo thông tin ban đầu, số tiền thu lợi bất chính được xác định là hơn 1,7 tỉ đồng. Đây là bước tố tụng phục vụ quá trình điều tra. Trách nhiệm cụ thể của từng người sẽ được xác định theo quy định pháp luật.\n\n🔸 Có ý kiến cho rằng cần xử lý nghiêm để ngăn các mô hình trái phép tiếp tục lan rộng, bảo vệ người dân trước những lời mời g",
+      "debate_score": 6.33
+    },
+    "debate_605ce9a6b8": {
+      "status": "published",
+      "published_at": "2026-11-04T21:28:50.012864",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_00234fdb47",
+      "fb_post_id": null,
+      "original_title": "Khởi tố đối tượng dùng dao chém vợ chồng anh trai và cháu gái",
+      "hook_text": "RƯỢU LÀM MẤT KIỂM SOÁT, KHÔNG XÓA TRÁCH NHIỆM",
+      "rewritten_caption": "🚨 RƯỢU CÓ THỂ LÀM MẤT KHẢ NĂNG KIỂM SOÁT, NHƯNG NGƯỜI GÂY BẠO LỰC VẪN PHẢI CHỊU TRÁCH NHIỆM\n\n📌 Theo Dân trí, sau khi đến nhà anh trai ăn cơm, uống rượu, Lềnh trở về nhà rồi mang dao quay lại chém vợ chồng anh trai cùng cháu gái, khiến cả ba người bị thương nặng. Người này sau đó đã bị khởi tố. Một bữa cơm gia đình kết thúc bằng vụ bạo lực nghiêm trọng, để lại câu hỏi nhức nhối: Vì sao mâu thuẫn giữa những người ruột thịt có thể vượt khỏi mọi giới hạn chỉ trong chốc lát?\n\n🔸 Có ý kiến cho rằng rượu làm suy giảm khả năng kiểm soát hành vi. Vì vậy, các gia đình cần đặc biệt cảnh giác khi cuộc nhậu",
+      "debate_score": 6.38
+    },
+    "debate_3d81ee1e3c": {
+      "status": "published",
+      "published_at": "2026-11-05T07:06:46.148188",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_205d240e18",
+      "fb_post_id": null,
+      "original_title": "Một phường ở TP.HCM công khai dự thảo bồi thường metro số 2, cao nhất hơn 77 triệu/m²",
+      "hook_text": "BỒI THƯỜNG 77,144 TRIỆU/M²: MỪNG HAY LO?",
+      "rewritten_caption": "🔥 GIÁ BỒI THƯỜNG CAO NHẤT 77,144 TRIỆU ĐỒNG/M², NGƯỜI DÂN MỪNG HAY VẪN LO BỊ THIỆT?\n\n📌 Phường Tam Bình đang lấy ý kiến người dân về dự thảo phương án bồi thường phục vụ dự án tuyến metro số 2 nối Thủ Dầu Một với TP.HCM. Theo thông tin được công bố, giá đất ở cao nhất trong dự thảo là 77,144 triệu đồng/m². Đây mới là mức đề xuất để lấy ý kiến, chưa phải phương án bồi thường cuối cùng. Dù vậy, con số này nhanh chóng thu hút sự chú ý vì ảnh hưởng trực tiếp đến quyền lợi, chỗ ở và tài sản của các hộ dân có đất bị thu hồi.\n\n🔸 Nhiều ý kiến cho rằng việc công khai dự thảo cùng mức giá cụ thể là tín h",
+      "debate_score": 6.78
+    },
+    "debate_50ef0cd672": {
+      "status": "published",
+      "published_at": "2026-11-05T07:38:56.055748",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_fd6f2476e9",
+      "fb_post_id": null,
+      "original_title": "Thuế TP.HCM tiến gần mục tiêu thu 1 triệu tỉ đồng, một cơ sở đã cán đích",
+      "hook_text": "THU LỚN NHỜ KINH TẾ HAY QUẢN LÝ?",
+      "rewritten_caption": "🔥 THU NGÂN SÁCH TIẾN SÁT 1 TRIỆU TỈ ĐỒNG, THÀNH TÍCH LỚN NHƯNG ÁP LỰC NUÔI DƯỠNG NGUỒN THU CÀNG CAO\n\n📌 Ngành Thuế TP.HCM đang tiến gần mục tiêu thu 1 triệu tỉ đồng. Đáng chú ý, Thuế cơ sở 12 TP.HCM đã thu hơn 7.800 tỉ đồng, hoàn thành dự toán pháp lệnh sớm hai tháng. Kết quả này cho thấy tiến độ thu ngân sách khả quan, đồng thời đặt ra một câu hỏi quan trọng: Thành tích ấy phản ánh sức khỏe bền vững của kinh tế địa phương hay chủ yếu đến từ hiệu quả quản lý, khai thác nguồn thu?\n\n🔸 Một luồng ý kiến cho rằng việc hoàn thành dự toán sớm là kết quả đáng ghi nhận. Điều này thể hiện năng lực tổ chứ",
+      "debate_score": 6.46
+    },
+    "debate_129c43a859": {
+      "status": "published",
+      "published_at": "2026-11-05T10:30:26.066940",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_4324edd0c1",
+      "fb_post_id": null,
+      "original_title": "Chung cư 63 năm tuổi chằng chịt cột sắt chống đỡ ở TP HCM",
+      "hook_text": "CHUNG CƯ SẮP SẬP: ĐI HAY BÁM TRỤ?",
+      "rewritten_caption": "🚨 NGUY CƠ SẬP ĐỔ TREO TRÊN ĐẦU NHƯNG 141 HỘ DÂN VẪN ĐÁNH CƯỢC TÍNH MẠNG BÁM TRỤ\n\n📌 Đã qua 63 năm tồn tại, chung cư Vĩnh Hội tại Quận 4 cũ bước vào giai đoạn xuống cấp nghiêm trọng với kết cấu rệu rã đến mức báo động. Hàng loạt dầm, cột chịu lực hiện phải gánh tạm bằng hệ thống cột sắt gia cố chằng chịt để đề phòng đổ sập bất cứ lúc nào. Bất chấp những cảnh báo nguy hiểm hiện hữu, 141 hộ dân vẫn ngày đêm sinh sống bên trong công trình rủi ro cao này, tạo nên bài toán di dời nan giải kéo dài nhiều năm qua tại đô thị lớn nhất nước.\n\n🔸 Hiện thực này đang làm bùng nổ hai luồng quan điểm gay gắt tro",
+      "debate_score": 6.37
+    },
+    "debate_69c895af7b": {
+      "status": "published",
+      "published_at": "2026-11-05T11:02:19.000699",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_d4bfeec8be",
+      "fb_post_id": null,
+      "original_title": "Đón mẹ chồng cũ về nuôi sau 12 năm ly hôn",
+      "hook_text": "NGHĨA TÌNH CAO ĐẸP HAY TỰ RƯỚC NỢ?",
+      "rewritten_caption": "🔥 LY HÔN 12 NĂM VẪN ĐÓN MẸ CHỒNG CŨ VỀ NUÔI: NGHĨA TÌNH CAO ĐẸP HAY TỰ MANG GÁNH NẶNG VÀO THÂN?\n\n📌 Một câu chuyện hy hữu vừa khiến mạng xã hội dậy sóng khi người phụ nữ ở tỉnh Hà Nam quyết định vượt hơn 1.000 km đến Quảng Đông để đón mẹ chồng cũ ngoài 70 tuổi về phụng dưỡng, dù cuộc hôn nhân đã kết thúc tròn 12 năm trước. Hành động xóa bỏ mọi rào cản về danh phận và khoảng cách địa lý này ngay lập tức thổi bùng lên làn sóng tranh luận dữ dội về chuẩn mực hiếu đạo và giới hạn trách nhiệm hậu ly hôn.\n\n🔸 Trên các diễn đàn, dư luận lập tức chia thành hai luồng ý kiến trái chiều gay gắt:\n- Một bên ",
+      "debate_score": 7.9
+    },
+    "debate_b68108b37f": {
+      "status": "published",
+      "published_at": "2026-11-05T12:04:35.022100",
+      "target_page": "myb_tv",
+      "post_id": "debate_76ef7d441f",
+      "fb_post_id": null,
+      "original_title": "Úc tính phương án mạng xã hội riêng cho trẻ em",
+      "hook_text": "CẤM HAY TẠO MẠNG XÃ HỘI RIÊNG CHO TRẺ?",
+      "rewritten_caption": "🚨 ÚC CẤM TRẺ DƯỚI 16 TUỔI DÙNG MẠNG XÃ HỘI, NHƯNG CÂN NHẮC XÂY DỰNG SÂN CHƠI RIÊNG\n\n📌 Chính phủ Úc đang bảo vệ lệnh cấm người dưới 16 tuổi sử dụng mạng xã hội trước vụ kiện do Reddit khởi xướng. Bên cạnh biện pháp hạn chế, nước này cũng đề xuất xây dựng một môi trường mạng xã hội riêng cho trẻ em. Tranh luận hiện xoay quanh câu hỏi: nên tách trẻ khỏi mạng xã hội hay tạo ra một không gian số phù hợp, an toàn hơn?\n\n🔸 Một luồng ý kiến cho rằng lệnh cấm là cần thiết để giảm rủi ro cho trẻ em trên mạng, đồng thời buộc các nền tảng chịu trách nhiệm rõ ràng hơn. Ở chiều ngược lại, nhiều người lo ngại",
+      "debate_score": 6.64
+    },
+    "debate_456fd9d275": {
+      "status": "published",
+      "published_at": "2026-11-05T13:36:07.047390",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_d951141fa7",
+      "fb_post_id": null,
+      "original_title": "Bóc gỡ đường dây livestream khiêu dâm với dòng tiền hơn 4.000 tỷ đồng",
+      "hook_text": "ĐẠO ĐỨC SUY ĐỒI HAY LỖ HỔNG QUẢN LÝ?",
+      "rewritten_caption": "🚨 DÒNG TIỀN GẦN 4.200 TỶ QUA MÀN HÌNH LIVESTREAM: NỖI LO KIẾM TIỀN BẤT CHẤP VÀ KHOẢNG TRỐNG KIỂM SOÁT\n\n📌 Vụ việc Công an tỉnh Lào Cai vừa khởi tố 4 đối tượng trong đường dây livestream khiêu dâm với dòng tiền luân chuyển qua các tài khoản lên tới 4.189 tỷ đồng đang tạo cú sốc lớn trong dư luận. Con số khổng lồ này phản ánh quy mô giao dịch phi pháp trên không gian mạng đã vượt xa những hình thức tệ nạn truyền thống, đặt ra yêu cầu cấp bách về an ninh mạng và giám sát dòng tiền.\n\n🔸 Sự việc lập tức làm bùng nổ hai luồng ý kiến trái chiều. Một bên cho rằng gốc rễ nằm ở sự suy thoái đạo đức và lòn",
+      "debate_score": 6.33
+    },
+    "debate_aab60ef96d": {
+      "status": "published",
+      "published_at": "2026-11-05T14:07:31.977574",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_5af61778e0",
+      "fb_post_id": null,
+      "original_title": "Biết chồng ngoại tình, tôi vẫn nhẫn nhục vì không dám ly hôn",
+      "hook_text": "BỊ PHẢN BỘI: DỨT ÁO HAY TIẾP TỤC CHỊU ĐỰNG?",
+      "rewritten_caption": "🔥 ĐAU ĐỚN TỘT CÙNG KHI BỊ PHẢN BỘI NHƯNG KHÔNG DÁM BƯỚC RA VÌ NỖI SỢ TƯƠNG LAI BẮP BÊNH\n\n📌 Câu chuyện người phụ nữ phát hiện chồng ngoại tình, thức trắng từng đêm trong giằng xé nhưng vẫn chọn im lặng chịu đựng đang chạm trúng vết thương ngầm của rất nhiều tổ ấm hiện đại. Nỗi đau thể xác có thể chữa lành, nhưng sự vỡ vụn niềm tin từ người đầu ấp tay gối lại trở thành gánh nặng tâm lý đè nặng mỗi ngày. Không phải ai cũng đủ dũng khí buông bỏ ngay lập tức khi phía sau cánh cửa hôn nhân còn là vô vàn ràng buộc vô hình.\n\n🔸 Thực tế đang chia dư luận thành hai luồng suy nghĩ trái ngược. Một bên gay ",
+      "debate_score": 6.79,
+      "url": "https://dantri.com.vn/tinh-yeu-gioi-tinh/biet-chong-ngoai-tinh-toi-van-nhan-nhuc-vi-khong-dam-ly-hon-20261105090741373.htm"
+    },
+    "debate_e3cc095f15": {
+      "status": "published",
+      "published_at": "2026-11-05T14:52:48.758468",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_8fbbb80061",
+      "fb_post_id": null,
+      "original_title": "Chiến dịch kích cầu cuối năm của TPHCM có gì để kéo thêm 11.000 tỷ đồng?",
+      "hook_text": "CỔNG SỐ KÍCH CẦU LIỆU CÓ MỞ VÍ NGƯỜI DÙNG?",
+      "rewritten_caption": "🔥 KỲ VỌNG HÚT THÊM 11.000 TỶ ĐỒNG KÍCH CẦU NHƯNG LIỆU HAI CỔNG THÔNG TIN SỐ CÓ THỰC SỰ THUYẾT PHỤC TÚI TIỀN NGƯỜI TIÊU DÙNG?\n\n📌 Ngày 5/11, TPHCM chính thức khởi động chiến dịch kích cầu tiêu dùng cuối năm 2026 và Tết Nguyên đán 2027 mang tên Vibrant HCMC, đặt mục tiêu kéo thêm 11.000 tỷ đồng vào dòng chảy bán lẻ thông qua việc vận hành hai cổng thông tin trực tuyến songdong.hochiminhcity.gov.vn và hello.hochiminhcity.gov.vn. Động thái số hóa kênh thông tin mua sắm, du lịch và ưu đãi dịch vụ quy mô lớn này lập tức thu hút sự chú ý đặc biệt của cộng đồng doanh nghiệp lẫn người tiêu dùng toàn thà",
+      "debate_score": 6.2,
+      "url": "https://vietnamnet.vn/chien-dich-kich-cau-cuoi-nam-cua-tphcm-co-gi-de-keo-them-11-000-ty-dong-2571784.html"
+    },
+    "debate_85d5cfb422": {
+      "status": "published",
+      "published_at": "2026-11-05T16:39:16.071468",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_ba8b9ac225",
+      "fb_post_id": null,
+      "original_title": "Trao Huy hiệu 80 năm tuổi Đảng cho đảng viên Nguyễn Thị Bình ở Cà Mau",
+      "hook_text": "VINH DANH CÁ NHÂN HAY CẢ MỘT THẾ HỆ?",
+      "rewritten_caption": "🔥 MỘT TẤM HUY HIỆU, HAI GÓC NHÌN: VINH DANH CÁ NHÂN HAY NHẮC NHỚ CẢ MỘT THẾ HỆ?\n\n📌 Ông Trần Đức Thắng, Ủy viên Bộ Chính trị, Bí thư Thành ủy, Trưởng đoàn đại biểu Quốc hội thành phố Hà Nội, đã đến thăm hỏi và trân trọng trao Huy hiệu 80 năm tuổi Đảng tặng đảng viên cao niên Nguyễn Thị Bình tại Cà Mau. Mốc son này ghi dấu tám thập kỷ đứng trong hàng ngũ của Đảng, đồng thời gợi nhớ một hành trình bền bỉ qua nhiều giai đoạn lịch sử.\n\n🔸 Có ý kiến cho rằng đây trước hết là sự ghi nhận trang trọng dành cho một đảng viên có 80 năm tuổi Đảng. Ở góc nhìn rộng hơn, tấm huy hiệu còn gợi lên ký ức lịch sử",
+      "debate_score": 7.77,
+      "url": "https://thanhnien.vn/trao-huy-hieu-80-nam-tuoi-dang-cho-dang-vien-nguyen-thi-binh-o-ca-mau-185261105145436791.htm"
+    },
+    "debate_d5469da6c5": {
+      "status": "published",
+      "published_at": "2026-11-05T16:53:03.746104",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_aa8181eb6b",
+      "fb_post_id": null,
+      "original_title": "Cháy lớn tại khu nhà tạm Trường THCS Kim Liên (Đống Đa, Hà Nội) giờ tan học trưa 05/11, huy động 8 xe chữa cháy và nhiều xe cứu thương",
+      "hook_text": "TRƯỜNG ĐANG SỬA, AI CHỊU TRÁCH NHIỆM AN TOÀN?",
+      "rewritten_caption": "🚨 SƠ TÁN HỌC SINH KỊP THỜI, MỘT NGƯỜI TỬ VONG: CẢNH BÁO AN TOÀN TẠI TRƯỜNG HỌC ĐANG SỬA CHỮA\n\n📌 Lưu ý: Sự việc được nêu là xảy ra vào ngày 05/11/2026, một thời điểm trong tương lai, nên các chi tiết hiện chưa thể được kiểm chứng độc lập. Theo nội dung được cung cấp, khoảng 12 giờ 18 đến 12 giờ 30, hỏa hoạn bùng phát tại dãy phòng học tạm cấp 4 trong khuôn viên Trường THCS Kim Liên, số 1 phố Hoàng Tích Trí, khi học sinh vừa kết thúc buổi học. Khoảng 7 đến 8 xe chữa cháy, xe chỉ huy cùng hơn 60 cán bộ, chiến sĩ và nhiều xe cứu thương được điều động đến hiện trường. Học sinh và giáo viên đã được ",
+      "debate_score": 12.5,
+      "url": "https://www.facebook.com/share/p/1HXxinmRVU/?mibextid=wwXIfr"
+    },
+    "debate_6277eeabf9": {
+      "status": "published",
+      "published_at": "2026-11-05T17:55:30.816663",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_850bf7732e",
+      "fb_post_id": null,
+      "original_title": "Nhập khẩu của Mỹ lên cao kỷ lục",
+      "hook_text": "THUẾ CAO, NHẬP KHẨU MỸ KỶ LỤC: DO ĐÂU?",
+      "rewritten_caption": "🔥 THUẾ QUAN TĂNG MẠNH, NHẬP KHẨU CỦA MỸ VẪN LẬP KỶ LỤC: CHÍNH SÁCH BẢO HỘ CHƯA HIỆU QUẢ HAY SỨC CẦU QUÁ LỚN?\n\n📌 Bất chấp chính sách thuế quan cứng rắn của Tổng thống Donald Trump, Mỹ vẫn chi hơn 426 tỷ USD để nhập khẩu hàng hóa và dịch vụ trong tháng 9, mức cao kỷ lục. Con số này đặt ra một câu hỏi: Thuế quan có thực sự giúp giảm nhập khẩu, hay nền kinh tế lớn nhất thế giới vẫn phụ thuộc nhiều vào chuỗi cung ứng toàn cầu?\n\n🔸 Một luồng ý kiến cho rằng mức nhập khẩu kỷ lục đã cho thấy giới hạn của chính sách bảo hộ. Doanh nghiệp và người tiêu dùng Mỹ vẫn cần nguyên liệu, linh kiện cùng nhiều sản",
+      "debate_score": 6.46,
+      "url": "https://vnexpress.net/nhap-khau-cua-my-len-cao-ky-luc-5141248.html"
+    },
+    "debate_0438732607": {
+      "status": "published",
+      "published_at": "2026-11-05T19:57:12.713321",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_09d23e40d2",
+      "fb_post_id": null,
+      "original_title": "Bán xe rồi vẫn nhận phạt nguội, chủ cũ cần làm gì?",
+      "hook_text": "BÁN XE KHÔNG SANG TÊN GÁNH PHẠT NGUỘI",
+      "rewritten_caption": "🚨 XE ĐÃ BÁN TIỀN ĐÃ TRAO TAY NHƯNG GIẤY PHẠT NGUỘI VẪN TÌM VỀ ĐÚNG TÊN CHỦ CŨ\n\n📌 Nghịch lý xe đã bán từ lâu nhưng thông báo phạt nguội do người mua gây ra vẫn gửi về địa chỉ chủ cũ đang trở thành tâm điểm chú ý của dư luận. Theo khuyến cáo mới nhất từ Phòng Cảnh sát giao thông TP.HCM, nếu việc mua bán xe chưa hoàn tất đầy đủ quy trình thủ tục thu hồi đăng ký, biển số và sang tên đổi chủ, người đứng tên trên giấy chứng nhận đăng ký xe vẫn là đối tượng chịu trách nhiệm pháp lý đầu tiên trước cơ quan chức năng khi phương tiện phát sinh lỗi vi phạm trật tự an toàn giao thông.\n\n🔸 Hiện thực này đang",
+      "debate_score": 6.26,
+      "url": "https://tuoitre.vn/ban-xe-roi-van-nhan-phat-nguoi-chu-cu-can-lam-gi-100261105173808082.htm"
+    },
+    "debate_6e92cded76": {
+      "status": "published",
+      "published_at": "2026-11-05T21:12:08.355771",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_bf889a17df",
+      "fb_post_id": null,
+      "original_title": "Grab giảm phí, bồi hoàn 3,9 tỷ đồng cho tài xế sau rà soát của cơ quan quản lý",
+      "hook_text": "GRAB GIẢM PHÍ: CÔNG BẰNG HAY MUỘN MÀNG?",
+      "rewritten_caption": "🔥 GRAB ĐỀ XUẤT GIẢM PHÍ, HOÀN TRẢ 3,9 TỶ ĐỒNG: BƯỚC TIẾN TỚI CÔNG BẰNG HAY SỰ ĐIỀU CHỈNH MUỘN MÀNG?\n\n📌 Sau khi Ủy ban Cạnh tranh Quốc gia rà soát chính sách giá và phí, Grab đề xuất giảm mức phí thu của tài xế, hoàn trả khoảng 3,9 tỷ đồng đối với những chuyến xe bị khấu trừ ở mức cao. Doanh nghiệp cũng dự kiến dành gần 3.000 tỷ đồng để triển khai các chương trình hỗ trợ và khuyến mại. Các con số này lập tức đặt ra câu hỏi: Tài xế thực sự được hưởng lợi bao nhiêu và cách tính phí sẽ thay đổi ra sao trong dài hạn?\n\n🔸 Có ý kiến cho rằng đây là tín hiệu tích cực, cho thấy sự giám sát của cơ quan q",
+      "debate_score": 6.64,
+      "url": "https://vietnamnet.vn/grab-giam-phi-boi-hoan-3-9-ty-dong-cho-tai-xe-sau-ra-soat-cua-co-quan-quan-ly-2571062.html"
+    },
+    "debate_1da3528468": {
+      "status": "published",
+      "published_at": "2026-11-05T23:56:24.949340",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_61577f6d42",
+      "fb_post_id": null,
+      "original_title": "Phút hoảng loạn của học sinh trong vụ trường cháy",
+      "hook_text": "SƠ TÁN KHẨN CẤP, TRƯỜNG HỌC SẴN SÀNG?",
+      "rewritten_caption": "🚨 TIẾNG HÔ SƠ TÁN, PHÚT HOẢNG LOẠN VÀ CÂU HỎI VỀ AN TOÀN HỌC ĐƯỜNG\n\n📌 Vy đang ôn môn Ngữ văn để chuẩn bị kiểm tra giữa học kỳ thì ngửi thấy mùi khét. Ngay sau đó, tiếng hô: “Cháy rồi, tất cả sơ tán!” của cô giáo và nhân viên bảo vệ khiến em giật mình, hoảng loạn. Khoảnh khắc ấy cho thấy khi nguy hiểm bất ngờ xuất hiện trong giờ học, học sinh chỉ có vài giây để chuyển từ trạng thái bình thường sang phản ứng tự vệ.\n\n🔸 Có ý kiến cho rằng hoảng sợ là phản ứng tự nhiên. Điều quan trọng nhất là giáo viên và nhân viên bảo vệ đã kịp thời phát hiện nguy hiểm, yêu cầu mọi người sơ tán. Tuy nhiên, nhiều ",
+      "debate_score": 6.61,
+      "url": "https://vnexpress.net/phut-hoang-loan-cua-hoc-sinh-trong-vu-truong-chay-5141200.html"
+    },
+    "debate_5e2de721f2": {
+      "status": "published",
+      "published_at": "2026-11-06T07:28:02.257855",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_91e3ca3cc4",
+      "fb_post_id": null,
+      "original_title": "Bán nhà duy nhất giá 14 tỷ, nộp 306 triệu tiền thuế rồi thắng kiện",
+      "hook_text": "KHAI SAI BAN ĐẦU, CÓ MẤT QUYỀN MIỄN THUẾ?",
+      "rewritten_caption": "🔥 BÁN CĂN NHÀ DUY NHẤT VẪN NỘP 306 TRIỆU ĐỒNG TIỀN THUẾ, THẮNG KIỆN NHƯNG TRANH CÃI CHƯA KHÉP LẠI\n\n📌 Một phụ nữ tại Đà Nẵng bán căn nhà duy nhất với giá 14 tỷ đồng và đã nộp hơn 306 triệu đồng thuế thu nhập cá nhân. Sau đó, bà đề nghị điều chỉnh hồ sơ để được miễn thuế nhưng không được cơ quan thuế chấp nhận. Bà khởi kiện và được tòa án chấp nhận yêu cầu. Vụ việc đặt ra câu hỏi: Người dân có mất quyền miễn thuế chỉ vì chưa kê khai đúng ngay từ đầu?\n\n🔸 Một luồng ý kiến cho rằng chính sách miễn thuế khi chuyển nhượng nhà ở, đất ở duy nhất phải được áp dụng dựa trên bản chất giao dịch. Nếu người ",
+      "debate_score": 6.46,
+      "url": "https://vietnamnet.vn/mot-phu-nu-thang-kien-co-quan-thue-sau-khi-ban-can-nha-duy-nhat-gia-14-ty-2571576.html"
+    },
+    "debate_cc92150467": {
+      "status": "published",
+      "published_at": "2026-11-06T07:59:40.230188",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_22784dda30",
+      "fb_post_id": null,
+      "original_title": "Cặp vợ chồng giữ quầy hàng suốt 40 năm, chờ con trai mất tích trở về",
+      "hook_text": "40 NĂM CHỜ CON: HY VỌNG HAY MẮC KẸT?",
+      "rewritten_caption": "🔥 40 NĂM GIỮ QUẦY CHỜ CON: HY VỌNG NÂNG ĐỠ BỐ MẸ HAY KHIẾN HỌ MẮC KẸT?\n\n📌 Tại Trung Quốc, một cặp vợ chồng đã bám trụ bên quầy sửa giày, làm chìa khóa suốt 40 năm để chờ người con trai mất tích trở về. Họ không dám rời đi vì sợ một ngày con tìm về chốn cũ mà không còn thấy bố mẹ. Quầy hàng vừa là kế sinh nhai, vừa là nơi họ gửi gắm hy vọng cùng lời nhắn không thành tiếng: “Bố mẹ vẫn ở đây”.\n\n🔸 Có người xem sự chờ đợi ấy là biểu hiện lay động nhất của tình cha mẹ. Khi chưa biết con đang ở đâu, họ rất khó cho phép mình từ bỏ. Nhưng nhiều người cũng day dứt: Liệu việc bám trụ ở một nơi suốt 40 nă",
+      "debate_score": 6.46,
+      "url": "https://vietnamnet.vn/cap-vo-chong-giu-quay-hang-suot-40-nam-cho-con-trai-mat-tich-tro-ve-2571547.html"
+    },
+    "debate_bcfc458a27": {
+      "status": "published",
+      "published_at": "2026-11-06T08:31:58.470350",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_5a4a68ea31",
+      "fb_post_id": null,
+      "original_title": "Số tài sản khổng lồ của Mr Pips và Mr Hunter bị đề nghị xử lý như thế nào?",
+      "hook_text": "XỬ LÝ TÀI SẢN, BỒI THƯỜNG RA SAO?",
+      "rewritten_caption": "🚨 KHỐI TÀI SẢN KHỔNG LỒ BỊ ĐỀ NGHỊ TIẾP TỤC TẠM GIỮ, 904 BỊ HẠI VẪN CHỜ HƠN 1.536 TỶ ĐỒNG BỒI THƯỜNG\n\n📌 Trong vụ án liên quan đến Mr Pips và Mr Hunter, Viện kiểm sát đề nghị buộc Phó Đức Nam và Lê Khắc Ngọ bồi thường hơn 1.536 tỷ đồng cho 904 bị hại. Cơ quan công tố cũng đề nghị tiếp tục tạm giữ hàng trăm tỷ đồng, nhiều khoản ngoại tệ, 37 ô tô cùng nhiều tài sản có giá trị khác. Vấn đề được dư luận quan tâm là khối tài sản này sẽ được xử lý như thế nào để vừa đúng quy định pháp luật, vừa bảo đảm tốt nhất quyền lợi của những người bị thiệt hại.\n\n🔸 Có ý kiến cho rằng cần nhanh chóng xử lý tài sả",
+      "debate_score": 6.2,
+      "url": "https://dantri.com.vn/phap-luat/so-tai-san-khong-lo-cua-mr-pips-va-mr-hunter-bi-de-nghi-xu-ly-nhu-the-nao-20261106000849949.htm"
+    },
+    "debate_fc436d3bca": {
+      "status": "published",
+      "published_at": "2026-11-06T11:41:44.959656",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_83e38652e2",
+      "fb_post_id": null,
+      "original_title": "Quản lý siêu thị bị khởi tố vì trốn thuế trên 534 triệu đồng",
+      "hook_text": "GIẢM GIÁ CHO KHÁCH HAY CỐ Ý TRỐN THUẾ?",
+      "rewritten_caption": "🚨 KHÔNG XUẤT HÓA ĐƠN ĐỂ GIẢM GIÁ BÁN HAY CỐ TÌNH TRỐN THUẾ TRÊN 534 TRIỆU ĐỒNG\n\n📌 Vụ việc bà Nguyễn Thị Hiển, quản lý siêu thị, vừa bị cơ quan chức năng khởi tố về hành vi trốn thuế trên 534 triệu đồng đang thu hút sự chú ý đặc biệt của dư luận. Theo cơ quan điều tra, trong quá trình vận hành, người quản lý này đã trực tiếp bán hàng hóa cho một số cá nhân là chủ hộ kinh doanh trên địa bàn nhưng không xuất hóa đơn giá trị gia tăng, đồng thời bỏ ngoài sổ sách kế toán toàn bộ các giao dịch phát sinh nhằm che giấu doanh thu thực tế.\n\n🔸 Vụ án làm bùng lên hai luồng ý kiến trái chiều giữa các bên ki",
+      "debate_score": 7.58,
+      "url": "https://dantri.com.vn/phap-luat/quan-ly-sieu-thi-bi-khoi-to-vi-tron-thue-tren-534-trieu-dong-20261106095956500.htm"
+    },
+    "debate_5d7910b1a8": {
+      "status": "published",
+      "published_at": "2026-11-06T11:59:25.880789",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_44b35a9c37",
+      "fb_post_id": null,
+      "original_title": "Nguyên nhân giá xăng giảm hơn 5.000 đồng/lít chỉ trong 5 ngày",
+      "hook_text": "NGUYÊN NHÂN GIÁ XĂNG GIẢM HƠN 5.000 ĐỒNG/LÍT",
+      "rewritten_caption": "🔥 GIÁ XĂNG GIẢM KỶ LỤC HƠN 5.000 ĐỒNG: DOANH NGHIỆP THỞ PHÀO HAY NỖI LO MẶT BẰNG GIÁ CẢ CHƯA CHỊU HẠ NHIỆT?\n\n📌 Cú quay đầu ngoạn mục của thị trường năng lượng vừa được xác lập trong kỳ điều hành ngày 5/11. Sau 3 kỳ điều chỉnh giảm liên tiếp, giá xăng E5 RON 92 và E10 RON 95-III đã giảm sâu tới hơn 5.100 đồng/lít. Mức hạ nhiệt hiếm thấy này là kết quả cộng hưởng trực tiếp từ chính sách điều chỉnh giảm thuế của Nhà nước cùng xu hướng lao dốc của giá năng lượng trên thị trường thế giới.\n\n🔸 Thực tế này đang tạo ra hai luồng quan điểm trái chiều sâu sắc trong cộng đồng kinh doanh và người tiêu dùng",
+      "debate_score": 6.46,
+      "url": "https://dantri.com.vn/kinh-doanh/nguyen-nhan-gia-xang-giam-hon-5000-donglit-chi-trong-5-ngay-20261106093716107.htm"
+    },
+    "debate_7c9ea1f97d": {
+      "status": "published",
+      "published_at": "2026-11-06T15:20:43.242685",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_ab6ba6ecc7",
+      "fb_post_id": null,
+      "original_title": "Khởi tố 7 đối tượng mang dao, gậy ba khúc đi đòi nợ 800 triệu đồng",
+      "hook_text": "CHỦ NỢ HÓA BỊ CAN: ĐÁNG THƯƠNG HAY ĐÁNG TRÁCH?",
+      "rewritten_caption": "🚨 ĐÒI KHOẢN NỢ 800 TRIỆU ĐỒNG BẰNG DAO VÀ GẬY BA KHÚC: TỪ CHỦ NỢ HỢP PHÁP HÓA THÀNH BỊ CAN VÒNG LAO LÝ\n\n📌 Vụ việc Công an tỉnh Vĩnh Long vừa khởi tố 7 bị can, bắt tạm giam 6 người vì mang theo dao tự chế và gậy ba khúc đến tận nhà dân đe dọa, đập phá tài sản nhằm thu hồi khoản nợ 800 triệu đồng đang dấy lên hồi chuông cảnh báo gay gắt. Hành vi vượt qua ranh giới giải quyết tranh chấp dân sự để chuyển thành các dấu hiệu hình sự về hủy hoại tài sản hoặc cưỡng đoạt tài sản đã đẩy người đi đòi quyền lợi chính đáng vào vòng xoáy pháp luật.\n\n🔸 Vụ việc lập tức làm bùng nổ hai luồng dư luận trái chiều",
+      "debate_score": 6.33,
+      "url": "https://dantri.com.vn/phap-luat/khoi-to-7-doi-tuong-mang-dao-gay-ba-khuc-di-doi-no-800-trieu-dong-20261106093749603.htm"
+    },
+    "debate_1ae9e3399c": {
+      "status": "published",
+      "published_at": "2026-11-06T15:52:27.312633",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_8c0800f864",
+      "fb_post_id": null,
+      "original_title": "Australia tặng 3 giờ điện 0 đồng mỗi ngày: Người dân có thực sự tiết kiệm?",
+      "hook_text": "ĐIỆN 0 ĐỒNG: MÓN HỜI HAY BẪY CHI PHÍ?",
+      "rewritten_caption": "⚡ AUSTRALIA CHO DÙNG ĐIỆN 0 ĐỒNG GIỮA TRƯA: ĐẶC QUYỀN TIẾT KIỆM HAY BẪY CHI PHÍ NGẦM?\n\n📌 Cơn sốt điện mặt trời áp mái tại Australia đang tạo ra câu chuyện chưa từng thấy: hàng triệu hộ gia đình được xài điện miễn phí từ 11 giờ trưa đến 2 giờ chiều mỗi ngày. Nghe qua tưởng món hời từ làn sóng năng lượng sạch, nhưng gói \"3 giờ điện 0 đồng\" này thực ra bắt nguồn từ áp lực kỹ thuật. Nguồn phát ban ngày dư thừa quá lớn, ép các đơn vị vận hành phải kích thích người dân dùng điện ngay lập tức để tránh làm nghẽn lưới truyền tải.\n\n🔸 Người tiêu dùng lập tức chia làm hai phe rõ rệt. Một bên tranh thủ từn",
+      "debate_score": 6.2,
+      "url": "https://dantri.com.vn/kinh-doanh/australia-tang-3-gio-dien-0-dong-moi-ngay-nguoi-dan-co-thuc-su-tiet-kiem-20261106104542207.htm"
+    },
+    "debate_9e78f008ec": {
+      "status": "published",
+      "published_at": "2026-11-06T19:22:05.910023",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_12fa799002",
+      "fb_post_id": null,
+      "original_title": "Ngành thủy sản tự tin cán mốc 12 tỷ USD dù xuất khẩu tôm gặp khó",
+      "hook_text": "THỦY SẢN TĂNG TRƯỞNG, DOANH NGHIỆP TÔM VẪN KHÓ",
+      "rewritten_caption": "🔥 THỦY SẢN HƯỚNG TỚI MỐC 12 TỶ USD, DOANH NGHIỆP TÔM VẪN CHẬT VẬT TRƯỚC RÀO CẢN THUẾ\n\n📌 Xuất khẩu thủy sản có triển vọng tăng trưởng, nhưng doanh nghiệp tôm vẫn đối mặt với nhiều khó khăn. Theo Dân trí, ngành thủy sản hướng tới kim ngạch xuất khẩu 12 tỷ USD trong năm 2026, với động lực từ sự bứt phá của cá tra và tôm hùm. Trong khi đó, tôm xuất khẩu sang Mỹ chịu sức ép từ thuế chống bán phá giá. Kim ngạch toàn ngành tăng không có nghĩa là mọi doanh nghiệp, mọi người nuôi đều làm ăn thuận lợi.\n\n🔸 Có hai góc nhìn đáng cân nhắc. Cá tra và tôm hùm tăng trưởng có thể bù đắp phần nào khó khăn của ng",
+      "debate_score": 6.46,
+      "url": "https://dantri.com.vn/kinh-doanh/nganh-thuy-san-tu-tin-can-moc-12-ty-usd-du-xuat-khau-tom-gap-kho-20261106152317572.htm"
+    },
+    "debate_c217c28f72": {
+      "status": "published",
+      "published_at": "2026-11-06T19:54:31.368259",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_48a331d23f",
+      "fb_post_id": null,
+      "original_title": "Khởi tố bị can hiếp dâm bé gái 14 tuổi, giả vờ quay phim để đe dọa",
+      "hook_text": "GIÁM SÁT HAY LÀM CHỖ DỰA CHO CON?",
+      "rewritten_caption": "🚨 TRẺ BỊ ĐE DỌA ĐỂ GIỮ IM LẶNG, NGƯỜI LỚN NÊN TĂNG GIÁM SÁT HAY LÀM CHỖ DỰA CHO CON?\n\n📌 Bùi Tuấn Trung bị khởi tố về hành vi bị cáo buộc là hiếp dâm bé gái 14 tuổi. Theo thông tin về vụ việc, bị can bị cáo buộc lợi dụng lúc bố mẹ em vắng nhà, dụ em đến một căn nhà hoang, sau đó dùng điện thoại giả vờ quay phim để đe dọa. Chi tiết này cho thấy nỗi sợ có thể khiến trẻ không dám lên tiếng cầu cứu khi bị xâm hại.\n\n🔸 Từ vụ việc, người lớn cần nghĩ đến cả hai việc: quan tâm đến sinh hoạt của con, dạy con nhận diện nguy hiểm; đồng thời tạo sự tin cậy để con có thể kể chuyện mà không sợ bị trách phạt.",
+      "debate_score": 6.33,
+      "url": "https://thanhnien.vn/khoi-to-bi-can-hiep-dam-be-gai-14-tuoi-gia-vo-quay-phim-de-de-doa-185261106165308164.htm"
+    },
+    "debate_52d589f3f7": {
+      "status": "published",
+      "published_at": "2026-11-06T22:29:48.365937",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_86dd8422af",
+      "fb_post_id": null,
+      "original_title": "Phát hiện 2.320 người nộp thuế tại TPHCM trên 5 năm chưa được kiểm tra",
+      "hook_text": "ĐẨY NHANH HAY KIỂM TRA THUẾ THEO RỦI RO?",
+      "rewritten_caption": "🚨 2.320 NGƯỜI NỘP THUẾ CHƯA ĐƯỢC KIỂM TRA: ĐẨY NHANH KIỂM TRA HAY ƯU TIÊN THEO RỦI RO?\n\n📌 Kiểm toán nhà nước khu vực IV phát hiện hàng nghìn cuộc thanh tra, kiểm tra thuế tại TP.HCM tồn đọng kéo dài; có 2.320 người nộp thuế chưa được kiểm tra trong hơn 5 năm. Nhiều sai sót trong công tác miễn, giảm thuế và hoàn thuế cũng được chỉ ra. Ngoài việc chậm kiểm tra, vấn đề cần làm rõ là nguồn lực giám sát đang được phân bổ ra sao để vừa bảo vệ ngân sách, vừa bảo đảm công bằng giữa những người nộp thuế.\n\n🔸 Có hai cách tiếp cận cần cân nhắc. Một bên đề xuất đẩy nhanh kiểm tra để giải quyết tồn đọng, hạ",
+      "debate_score": 6.46,
+      "url": "https://vietnamnet.vn/2-320-nguoi-nop-thue-tai-tphcm-tren-5-nam-chua-duoc-kiem-tra-2572159.html"
+    },
+    "debate_2a7aad5b1b": {
+      "status": "published",
+      "published_at": "2026-11-06T23:33:35.112163",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_661db909e9",
+      "fb_post_id": null,
+      "original_title": "Công an TPHCM bắt giang hồ mạng Hiệp “Đen” và 13 đồng bọn",
+      "hook_text": "DÀN DỰNG KHÔNG MIỄN TRÁCH NHIỆM PHÁP LÝ",
+      "rewritten_caption": "🚨 ĐOẠN PHIM BẠO LỰC CÓ THỂ DÀN DỰNG, NHƯNG VI PHẠM VẪN PHẢI ĐƯỢC XỬ LÝ THEO PHÁP LUẬT\n\n📌 Theo báo Dân trí, Công an TP.HCM đã khởi tố, bắt tạm giam Hiệp “Đen” cùng 13 người khác. Theo thông tin được phản ánh, nhóm này chuyên dàn dựng các đoạn phim bạo lực để câu tương tác trên mạng xã hội, đồng thời tổ chức cho vay lãi nặng. Điều đáng bàn là việc dùng những cảnh bạo lực để thu hút người xem. Cảnh quay có thể là màn diễn, nhưng việc xác định và xử lý hành vi vi phạm phải dựa trên chứng cứ, đúng quy định pháp luật.\n\n🔸 Người làm nội dung phải chịu trách nhiệm nếu có vi phạm, chứ không thể lấy lý d",
+      "debate_score": 6.33,
+      "url": "https://dantri.com.vn/phap-luat/cong-an-tphcm-bat-giang-ho-mang-hiep-den-va-13-dong-bon-20261106212351853.htm"
+    },
+    "debate_4ca766c494": {
+      "status": "published",
+      "published_at": "2026-11-07T07:05:01.834320",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_bf72eb308b",
+      "fb_post_id": null,
+      "original_title": "Làm gì khi vợ cũ đòi tăng tiền chu cấp mới cho gặp con?",
+      "hook_text": "QUYỀN GẶP CON CÓ THỂ ĐEM MẶC CẢ?",
+      "rewritten_caption": "🔥 TIỀN NUÔI CON CÓ THỂ CẦN TĂNG, NHƯNG CÓ THỂ ĐEM QUYỀN GẶP CON RA MẶC CẢ?\n\n📌 Một người cha phản ánh rằng sau ly hôn, anh vẫn cấp dưỡng cho con nhưng nhiều lần bị vợ cũ chặn liên lạc, không cho gặp con và yêu cầu đưa thêm tiền mới được thăm con. Điều đáng nói ở đây là yêu cầu “đưa thêm mới được gặp”. Khi cuộc gặp giữa cha và con trở thành điều kiện để thương lượng tiền cấp dưỡng, đứa trẻ có thể là người chịu tổn thương.\n\n🔸 Người trực tiếp nuôi con có nỗi lo riêng: khoản cấp dưỡng từng thỏa thuận có thể không còn đủ khi chi phí học hành, ăn ở, chăm sóc sức khỏe của con thay đổi. Người cha cũng ",
+      "debate_score": 6.35,
+      "url": "https://vnexpress.net/lam-gi-khi-vo-cu-doi-tang-tien-chu-cap-moi-cho-gap-con-5139410.html"
+    },
+    "debate_a994d52fb4": {
+      "status": "published",
+      "published_at": "2026-11-07T07:37:01.012043",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_1b7bdaa3b7",
+      "fb_post_id": null,
+      "original_title": "Làm sạch mã số thuế trong một ngày được không?",
+      "hook_text": "SẠCH MÃ SỐ THUẾ, ĐÃ XONG NGHĨA VỤ?",
+      "rewritten_caption": "⚡ MÃ SỐ THUẾ CÓ THỂ “SẠCH” TRONG MỘT NGÀY, BAO GIỜ MỚI GIẢI QUYẾT XONG NGHĨA VỤ THUẾ TỒN ĐỌNG?\n\n📌 Cục Thuế đặt yêu cầu “làm sạch mã số thuế trong một ngày”. Nhưng một ngày là để hoàn thành khâu nào? Các chuyên gia cho rằng thời hạn này chủ yếu áp dụng cho việc chuyển trạng thái trên hệ thống, còn xử lý nghĩa vụ thuế tồn đọng mới là phần khó. Đây là hai công việc khác nhau. Không thể lấy việc đã cập nhật trạng thái làm căn cứ khẳng định mọi nghĩa vụ thuế đã được giải quyết.\n\n🔸 Yêu cầu xử lý trong một ngày tạo áp lực rút ngắn thủ tục, tránh để những thao tác hành chính kéo dài không cần thiết. T",
+      "debate_score": 6.26,
+      "url": "https://thanhnien.vn/lam-sach-ma-so-thue-trong-mot-ngay-duoc-khong-185261106214136031.htm"
+    },
+    "debate_6afb3e9804": {
+      "status": "published",
+      "published_at": "2026-11-07T08:40:19.302958",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_6b58597a47",
+      "fb_post_id": null,
+      "original_title": "Tôi đánh liều mua chung cư khi chỉ có 600 triệu đồng",
+      "hook_text": "600 TRIỆU MUA NHÀ: AN CƯ HAY GÁNH NỢ?",
+      "rewritten_caption": "🔥 CÓ 600 TRIỆU ĐỒNG ĐÃ LIỀU MUA CHUNG CƯ: NẮM CƠ HỘI AN CƯ HAY TỰ ĐẨY MÌNH VÀO CẢNH CHẬT VẬT?\n\n📌 “Tôi đánh liều mua chung cư khi chỉ có 600 triệu đồng” là lời chia sẻ khiến nhiều người đang muốn mua nhà phải cân nhắc: vay để an cư hay tiếp tục tích lũy? Người mua chọn cắt bớt chi tiêu, dùng tiền lương trang trải sinh hoạt và dành thu nhập từ công việc tự do để trả nợ ngân hàng. Có bao nhiêu tiền ban đầu là điều cần tính. Nhưng liệu cách phân chia thu nhập ấy có duy trì được suốt thời gian trả nợ?\n\n🔸 Người ủng hộ có thể cho rằng mua nhà khi chưa đủ tiền là một lựa chọn chủ động: chấp nhận chi t",
+      "debate_score": 7.63,
+      "url": "https://vnexpress.net/toi-danh-lieu-mua-chung-cu-khi-chi-co-600-trieu-dong-5141560.html"
+    },
+    "debate_5aee5a3d8f": {
+      "status": "published",
+      "published_at": "2026-11-07T11:15:33.549593",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_cf2178e340",
+      "fb_post_id": null,
+      "original_title": "Chỉ xử lý được 19,5% lượng nước thải đô thị, TP.HCM làm gì để hồi sinh kênh, rạch?",
+      "hook_text": "XÂY THÊM NHÀ MÁY HAY HOÀN THIỆN ĐƯỜNG ỐNG?",
+      "rewritten_caption": "🚨 KÊNH RẠCH CẦN HỒI SINH, NHÀ MÁY XỬ LÝ NƯỚC THẢI LẠI CHƯA CHẠY HẾT CÔNG SUẤT\n\n📌 Ước tính mỗi ngày đêm, TP.HCM có gần 1,97 triệu m³ nước thải đô thị cần xử lý, nhưng chỉ khoảng 19,5% lượng nước thải này được xử lý. Có nhà máy đã được đầu tư nhưng chưa hoạt động hết công suất vì thiếu mạng lưới thu gom. Kênh rạch vẫn ô nhiễm, nhà máy vẫn còn công suất chưa sử dụng, nhưng nước thải lại chưa được thu gom đầy đủ để đưa về xử lý.\n\n🔸 Nên ưu tiên xây thêm nhà máy hay hoàn thiện đường ống, đấu nối để tận dụng công suất hiện có? Xây thêm giúp đáp ứng nhu cầu lâu dài, nhưng nếu mạng lưới thu gom không t",
+      "debate_score": 6.2,
+      "url": "https://tuoitre.vn/chi-xu-ly-duoc-195-luong-nuoc-thai-do-thi-tphcm-lam-gi-de-hoi-sinh-kenh-rach-100261106221040633.htm"
+    },
+    "debate_39a9ff847b": {
+      "status": "published",
+      "published_at": "2026-11-07T11:48:44.495385",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_20948fc2c7",
+      "fb_post_id": null,
+      "original_title": "Trình Quốc hội đề xuất đầu tư 3 dự án cao tốc khoảng 162.393 tỉ đồng",
+      "hook_text": "162.393 TỈ CHO CAO TỐC: HIỆU QUẢ RA SAO?",
+      "rewritten_caption": "🔥 ĐỀ XUẤT 162.393 TỈ ĐỒNG ĐẦU TƯ CAO TỐC: KỲ VỌNG KẾT NỐI, ÁP LỰC HIỆU QUẢ\n\n📌 Chính phủ trình Quốc hội chủ trương đầu tư 3 dự án cao tốc với tổng vốn khoảng 162.393 tỉ đồng, gồm: cao tốc Bảo Hà - Lai Châu, đoạn Bảo Hà - Tân Phong; cao tốc Quảng Ngãi - Kon Tum; và cao tốc Mộc Châu - Sơn La - Điện Biên, đoạn qua địa phận tỉnh Sơn La. Đây mới là bước trình chủ trương đầu tư, chưa có nghĩa các dự án đã được Quốc hội thông qua. Cần làm rõ cả số tiền đầu tư lẫn lợi ích mà những tuyến đường này có thể mang lại cho người dân và nền kinh tế.\n\n🔸 Có hai cách tiếp cận cần cân nhắc. Một bên ưu tiên cải thi",
+      "debate_score": 6.57,
+      "url": "https://tuoitre.vn/trinh-quoc-hoi-de-xuat-dau-tu-3-du-an-cao-toc-khoang-162393-ti-dong-100261107091744935.htm"
+    },
+    "debate_a5d7b20e9a": {
+      "status": "published",
+      "published_at": "2026-11-07T12:22:19.887436",
+      "target_page": "myb_tv",
+      "post_id": "debate_63616b7cea",
+      "fb_post_id": null,
+      "original_title": "Thay Chánh văn phòng Nhà Trắng, ông Trump tính gì cho 2 năm còn lại?",
+      "hook_text": "NHÀ TRẮNG TĂNG TỐC HAY GIẢM PHẢN BIỆN?",
+      "rewritten_caption": "🔥 ĐỔI CHÁNH VĂN PHÒNG ĐỂ TĂNG TỐC HAY NHÀ TRẮNG ĐANG THU HẸP KHÔNG GIAN PHẢN BIỆN?\n\n📌 Thông tin ông Trump chọn cố vấn lâu năm Stephen Miller thay bà Susie Wiles làm Chánh Văn phòng Nhà Trắng từ ngày 9-11 cần được xác nhận từ nguồn chính thức. Nếu cuộc chuyển giao diễn ra, Nhà Trắng sẽ ưu tiên củng cố bộ máy hay đẩy mạnh thực hiện chương trình nghị sự? Câu hỏi nằm ở cách tổng thống tổ chức bộ máy và tiếp nhận ý kiến phản biện, chứ không đơn thuần là ai rời ghế, ai tiếp quản.\n\n🔸 Có hai cách nhìn về một quyết định như vậy. Một bên cho rằng đưa cộng sự lâu năm vào vị trí điều phối sẽ giúp giảm bất",
+      "debate_score": 6.2,
+      "url": "https://tuoitre.vn/thay-chanh-van-phong-nha-trang-ong-trump-tinh-gi-cho-2-nam-con-lai-100261107104724112.htm"
+    },
+    "debate_c14e5898d4": {
+      "status": "published",
+      "published_at": "2026-11-07T14:56:50.615477",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_d80c95dfa5",
+      "fb_post_id": null,
+      "original_title": "Đề xuất ưu đãi lớn cho các dự án du lịch tỷ USD",
+      "hook_text": "ĐỀ XUẤT ƯU ĐÃI LỚN CHO CÁC DỰ",
+      "rewritten_caption": "🔥 DỰ ÁN DU LỊCH TỶ USD ĐƯỢC MIỄN THUẾ 4 NĂM: CÚ HÍCH TĂNG TRƯỞNG HAY LỖ HỔNG CHÍNH SÁCH?\n\n📌 Đề xuất mới đang gây chú ý: dự án du lịch quy mô từ 30.000 tỷ đồng có thể được miễn thuế thu nhập doanh nghiệp tối đa 4 năm, giảm 50% trong 9 năm tiếp theo và thời gian hoạt động kéo dài đến 70 năm. Một gói ưu đãi chưa từng có tiền lệ dành riêng cho phân khúc du lịch nghỉ dưỡng quy mô lớn, đặt lên bàn cân giữa khát vọng hút dòng vốn tỷ USD và áp lực cân đối nguồn thu ngân sách.\n\n🔸 Một bên là luồng quan điểm ủng hộ: du lịch là ngành mũi nhọn, mỗi dự án tỷ USD tạo hàng nghìn việc làm, kéo theo hạ tầng, dị",
+      "debate_score": 7.9,
+      "url": "https://vnexpress.net/de-xuat-uu-dai-lon-cho-cac-du-an-du-lich-ty-usd-5141836.html"
+    },
+    "debate_255b2f1b31": {
+      "status": "published",
+      "published_at": "2026-11-07T15:27:55.027693",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_930ab5538b",
+      "fb_post_id": null,
+      "original_title": "Ngoài bị hoãn xuất cảnh, tôi còn đối mặt rắc rối gì khi nợ thuế?",
+      "hook_text": "NGOÀI BỊ HOÃN XUẤT CẢNH, TÔI CÒN ĐỐI",
+      "rewritten_caption": "🔥 NỢ THUẾ CHỈ LÀ CHUYỆN HOÃN XUẤT CẢNH, HAY CÒN CẢ LOẠT RẮC RỐI KHÔN KHỔ HƠN?\n\n📌 Lướt Facebook, thi thoảng tôi lại thấy những câu chuyện về việc bị tạm hoãn xuất cảnh vì nợ thuế và không thể nghĩ có ngày mình cũng rơi vào hoàn cảnh ấy. Nhưng câu chuyện không dừng ở tấm vé máy bay bị gạch tên. Phía sau khoản nợ thuế là cả một chuỗi hệ lụy mà nhiều người chỉ nhận ra khi đã quá muộn: tài khoản ngân hàng bị phong tỏa, hóa đơn điện tử bị vô hiệu, hợp đồng kinh doanh đổ vỡ, thậm chí là rủi ro pháp lý hình sự khi nợ kéo dài và số tiền vượt ngưỡng quy định. Điều đáng nói là phần lớn người nợ thuế khôn",
+      "debate_score": 6.26,
+      "url": "https://vnexpress.net/ngoai-bi-hoan-xuat-canh-toi-con-doi-mat-rac-roi-gi-khi-no-thue-5141566.html"
+    },
+    "debate_9e7da9f7da": {
+      "status": "published",
+      "published_at": "2026-11-07T18:47:10.809322",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_535bba4093",
+      "fb_post_id": null,
+      "original_title": "Ông bà nuôi cháu 'vướng' gì thì luật bổ sung, cho nhận làm con nuôi sẽ gây đảo lộn?",
+      "hook_text": "ÔNG BÀ NUÔI CHÁU 'VƯỚNG' GÌ THÌ LUẬT",
+      "rewritten_caption": "🔥 CON CÁI ĐÃ THÀNH ÔNG BÀ, VẬY AI LÀM \"CHA MẸ\" CỦA CHÍNH CHÁU MÌNH?\n\n📌 Cú sốc pháp lý mang tên \"ông bà nhận cháu làm con nuôi\" đang khiến dư luận dậy sóng. Đề xuất cho phép ông bà nhận cháu ruột làm con nuôi trong những trường hợp đặc biệt được đặt lên bàn nghị sự với một câu hỏi nhức nhối: nếu cha mẹ đẻ của đứa trẻ vẫn còn sống, thì khi ông bà nhận cháu làm con nuôi, đứa trẻ sẽ có... hai tầng quan hệ huyết thống bị bóp méo cùng lúc. Cha mẹ ruột bỗng chốc thành \"anh chị em\" với con mình, còn ông bà thành \"cha mẹ hợp pháp\". Đây không còn là chuyện tình thương, mà là bài toán đánh đổi giữa bảo v",
+      "debate_score": 6.44,
+      "url": "https://tuoitre.vn/ong-ba-nuoi-chau-vuong-gi-thi-luat-bo-sung-cho-nhan-lam-con-nuoi-se-gay-dao-lon-100261107134242973.htm"
+    },
+    "debate_a7d1eeb806": {
+      "status": "published",
+      "published_at": "2026-11-07T19:18:34.009529",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_3ac2d605f8",
+      "fb_post_id": null,
+      "original_title": "Nút Action sắp biến mất trên iPhone kỷ niệm 20 năm?",
+      "hook_text": "NÚT ACTION SẮP BIẾN MẤT TRÊN IPHONE KỶ",
+      "rewritten_caption": "🔥 IPHONE 20 NĂM: XÓA NÚT ACTION ĐỂ TỐI GIẢN HƠN, HAY ĐÁNH ĐỔI TRẢI NGHIỆM NGƯỜI DÙNG?\n\n📌 Ngòi nổ tranh luận đến từ thông tin Apple lên kế hoạch loại bỏ nút Action vật lý trên iPhone và tích hợp toàn bộ tính năng này vào phím Camera Control kể từ nửa cuối năm 2027, thời điểm đánh dấu 20 năm kỷ niệm dòng sản phẩm. Đây không còn là câu chuyện thẩm mỹ đơn thuần mà là phép thử về triết lý thiết kế: giảm số phím bấm vật lý để tăng tính liền mạch, hay giữ lại sự tiện lợi mà người dùng đã quen tay suốt nhiều thế hệ máy.\n\n🔸 Đặt lên bàn cân, một luồng quan điểm cho rằng việc gộp Action vào Camera Contro",
+      "debate_score": 6.2,
+      "url": "https://thanhnien.vn/nut-action-sap-bien-mat-tren-iphone-ky-niem-20-nam-18526110710094854.htm"
+    },
+    "debate_aede821875": {
+      "status": "published",
+      "published_at": "2026-11-08T17:40:54.756105",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_27dea8b912",
+      "fb_post_id": null,
+      "original_title": "Nhiều ôtô bị thiêu rụi trong vụ cháy gara",
+      "hook_text": "CHÁY GARA VĨNH BẢO: AI ĐỀN 7 ÔTÔ THÀNH TRO?",
+      "rewritten_caption": "🔥 CHÁY GARA Ở VĨNH BẢO: 7 ÔTÔ THÀNH TRO THAN, AI CHỊU TRÁCH NHIỆM KHI CHỦ XE ĐỨNG NHÌN TÀI SẢN BỐC KHÓI?\n\n📌 Trưa 8/11, hỏa hoạn bùng phát tại một gara sửa chữa ôtô ở khu Tân Hưng, xã Vĩnh Bảo. Ít nhất 7 ôtô cùng nhiều tài sản bên trong bị thiêu rụi. Con số thiệt hại ban đầu đủ khiến bất kỳ ai sở hữu xe hơi cũng phải giật mình: chỉ một đám cháy, tài sản trị giá hàng tỷ đồng của nhiều gia đình có thể biến thành đống sắt vụn trong vài chục phút. Câu hỏi nóng hơn cả ngọn lửa: trách nhiệm thuộc về ai, và ai sẽ đền cho những chiếc xe đã giao vào gara?\n\n🔸 Một bên đặt vấn đề: chủ gara nhận giữ xe, nhậ",
+      "debate_score": 7.15,
+      "url": "https://vnexpress.net/nhieu-oto-bi-thieu-rui-trong-vu-chay-gara-5142155.html"
+    },
+    "debate_bc98154fe6": {
+      "status": "published",
+      "published_at": "2026-11-08T23:17:29.978917",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_ee74781000",
+      "fb_post_id": null,
+      "original_title": "Cảnh sát PCCC đã dập tắt vụ cháy karaoke Nữ Hoàng ở Bình Phước",
+      "hook_text": "CẢNH SÁT PCCC ĐÃ DẬP TẮT VỤ CHÁY KARAOKE",
+      "rewritten_caption": "🔥 3 GIỜ DẬP LỬA, HÀNG TRĂM NGƯỜI XUYÊN ĐÊM: CHIẾN THẮNG CỦA LỰC LƯỢNG PCCC HAY LỜI CẢNH BÁO VỀ MỘT MÙA CHÁY CHƯA DỨT?\n\n📌 Sau khoảng 3 giờ nỗ lực không ngừng nghỉ với sự tham gia của hàng trăm người, đám cháy tại quán karaoke Nữ Hoàng ở phường Bình Phước đã được lực lượng Cảnh sát PCCC khống chế và dập tắt hoàn toàn. Con số 3 giờ và hàng trăm con người được huy động cho thấy quy mô và mức độ phức tạp của vụ việc, đồng thời phản ánh nỗ lực rất lớn của các lực lượng chức năng trong điều kiện địa hình đô thị đông đúc, nguồn nước và lối tiếp cận hạn chế. Sự kiện này tiếp tục nối dài danh sách các v",
+      "debate_score": 7.02,
+      "url": "https://thanhnien.vn/canh-sat-pccc-da-dap-tat-vu-chay-karaoke-nu-hoang-o-binh-phuoc-185261108212236897.htm"
+    },
+    "debate_de4383dccf": {
+      "status": "published",
+      "published_at": "2026-11-09T07:20:07.204686",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_d0b1b9dab2",
+      "fb_post_id": null,
+      "original_title": "Bị chủ tát 9 cái, nhân viên hôn mê 14 tháng rồi tử vong",
+      "hook_text": "BỊ CHỦ TÁT 9 CÁI",
+      "rewritten_caption": "🔥 TÁT 9 CÁI VÌ TIỀN LƯƠNG, 14 THÁNG HÔN MÊ RỒI TỬ VONG: TRANH CÃI QUYỀN VÀ TÌNH NGƯỜI\n\n📌 Ngòi nổ của cuộc tranh luận nằm ở nghịch lý đau lòng: một người đàn ông 59 tuổi chỉ vì tranh cãi tiền lương mà bị chủ tát 9 lần, dẫn đến nhồi máu não, hôn mê suốt 14 tháng rồi tử vong. Gia đình nạn nhân đã khởi kiện đòi bồi thường. Câu chuyện không chỉ là án mạng từ một hành vi bạo lực tưởng chừng nhỏ, mà còn phơi bày khoảng trống trong quan hệ lao động, ranh giới giữa cái tát \"dạy dỗ\" và tội ác, cùng nỗi đau kéo dài 14 tháng của một gia đình.\n\n🔸 Đặt lên bàn cân, một luồng quan điểm cho rằng hành vi tát li",
+      "debate_score": 8.17,
+      "url": "https://vnexpress.net/bi-chu-tat-9-cai-nhan-vien-hon-me-14-thang-roi-tu-vong-5142193.html"
+    },
+    "debate_2cf9bf4c92": {
+      "status": "published",
+      "published_at": "2026-11-09T08:21:55.628048",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_9520735df7",
+      "fb_post_id": null,
+      "original_title": "AI tạo ra thế hệ 'nhân viên boomerang' mới",
+      "hook_text": "SA THẢI VÌ AI RỒI VỘI VÃ MỜI QUAY",
+      "rewritten_caption": "🔥 SA THẢI VÌ AI RỒI VỘI VÃ MỜI QUAY LẠI: DOANH NGHIỆP TỈNH NGỘ HAY NHÂN VIÊN LĨNH ĐỦ RỦI RO?\n\n📌 Một làn sóng mới đang âm thầm đảo chiều: nhiều nhân viên từng bị sa thải hoặc bị AI thay thế nay bất ngờ được chính doanh nghiệp cũ mời quay lại làm việc. Lý do được giới quản trị thừa nhận thẳng thắn: nhiều quyết định cắt giảm trước đó được đưa ra quá vội vàng, khi AI chưa đủ chín để gánh vác những phần việc đòi hỏi kinh nghiệm, phán đoán và quan hệ khách hàng. Hiện tượng này được giới chuyên môn gọi là thế hệ \"nhân viên boomerang\" mới, những người rời đi trong làn sóng tái cấu trúc bằng AI rồi qua",
+      "debate_score": 6.92,
+      "url": "https://vnexpress.net/ai-tao-ra-the-he-nhan-vien-boomerang-moi-5142122.html"
+    },
+    "debate_ab91cf9245": {
+      "status": "published",
+      "published_at": "2026-11-09T10:45:58.116014",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_3370df201b",
+      "fb_post_id": null,
+      "original_title": "Khởi tố ‘Cậu Tuấn Cửa Ông’ xem bói phán người khác bị bắt",
+      "hook_text": "KHỞI TỐ CẬU TUẤN CỬA ÔNG XEM BÓI PHÁN",
+      "rewritten_caption": "🔥 TỪ THẦY BÓI PHÁN NGƯỜI KHÁC \"BỊ BẮT\" ĐẾN CHÍNH MÌNH BỊ KHỞI TỐ: LỜI SẤM NÀO ỨNG NGHIỆM?\n\n📌 Nguyễn Văn Tuấn (55 tuổi), được biết đến với tên gọi \"Cậu Tuấn Cửa Ông\", vừa bị khởi tố, bắt tạm giam để điều tra hành vi đăng tải thông tin sai sự thật trên mạng xã hội. Ngòi nổ của câu chuyện nằm ở chỗ: một người nổi tiếng nhờ \"phán\" chuyện tương lai, dự báo chuyện người khác bị bắt, lại chính thức vướng vòng lao lý vì những phát ngôn của mình trên không gian mạng. Sự việc giáng một đòn mạnh vào niềm tin của một bộ phận công chúng từng xem những lời \"xem bói online\" là chân lý. Đồng thời, nó gióng lê",
+      "debate_score": 6.33,
+      "url": "https://tuoitre.vn/khoi-to-cau-tuan-cua-ong-xem-boi-phan-nguoi-khac-bi-bat-100261109073735249.htm"
+    },
+    "debate_b241ce2095": {
+      "status": "published",
+      "published_at": "2026-11-09T12:38:46.117907",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_b4b583be36",
+      "fb_post_id": null,
+      "original_title": "Chính phủ nêu giải pháp gỡ vướng thuế, hỗ trợ hóa đơn điện tử, chặn thổi giá nhà đất",
+      "hook_text": "CHÍNH PHỦ NÊU GIẢI PHÁP GỠ VƯỚNG THUẾ",
+      "rewritten_caption": "🔥 THUẾ RẺ HƠN NHƯNG NHÀ ĐẤT VẪN ĐẮT: GỠ VƯỚNG CHO DOANH NGHIỆP HAY CHẶN TAY ĐẦU CƠ?\n\n📌 Chính phủ vừa công bố loạt giải pháp giảm chi phí tuân thủ thuế, hỗ trợ doanh nghiệp và hộ kinh doanh chuyển sang hóa đơn điện tử, đồng thời siết chặt kiểm soát đầu cơ, ngăn thổi giá nhà đất. Động thái này được kỳ vọng tháo gỡ nút thắt lớn nhất của môi trường kinh doanh: chi phí tuân thủ thuế đang bào mòn sức cạnh tranh của doanh nghiệp nhỏ, trong khi thị trường bất động sản vẫn có những cơn sốt giá cục bộ do đầu cơ và thông tin nhiễu loạn. Vậy gỡ vướng thuế và chặn thổi giá là hai câu chuyện song song hay c",
+      "debate_score": 6.61,
+      "url": "https://tuoitre.vn/chinh-phu-neu-giai-phap-go-vuong-thue-ho-tro-hoa-don-dien-tu-chan-thoi-gia-nha-dat-100261109075332782.htm"
+    },
+    "debate_e5b7972a30": {
+      "status": "published",
+      "published_at": "2026-11-09T13:00:17.750447",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_1f2713a6a0",
+      "fb_post_id": null,
+      "original_title": "Tổng thống Donald Trump nói gì về ghế nóng CEO Nvidia khi tỷ phú Jensen Huang thừa nhận ngoại tình?",
+      "hook_text": "TỔNG THỐNG DONALD TRUMP NÓI GÌ VỀ GHẾ NÓNG",
+      "rewritten_caption": "🔥 CEO NVIDIA VƯỚNG BÊ BỐI ĐỜI TƯ, TỔNG THỐNG TRUMP VẪN NÓI \"NÊN GIỮ GHẾ\": NĂNG LỰC HAY ĐẠO ĐỨC MỚI LÀ THƯỚC ĐO NGƯỜI LÃNH ĐẠO?\n\n📌 Tâm điểm chú ý những ngày qua là phát biểu của Tổng thống Mỹ Donald Trump về ghế nóng CEO Nvidia. Theo Dân trí, ông Trump cho rằng tỷ phú Jensen Huang nên tiếp tục giữ chức CEO hãng chip này, ngay giữa lúc dư luận xôn xao sau khi vị thuyền trưởng Nvidia thừa nhận câu chuyện ngoại tình. Một bên là vị trí điều hành công ty chip giá trị bậc nhất thế giới, một bên là đời tư gây tranh cãi. Câu chuyện tưởng như của riêng nước Mỹ lại chạm đúng vào mối quan tâm của hàng tri",
+      "debate_score": 6.44,
+      "url": "https://dantri.com.vn/kinh-doanh/tong-thong-donald-trump-noi-gi-ve-ghe-nong-ceo-nvidia-khi-ty-phu-jensen-huang-thua-nhan-ngoai-tinh-20261109103257885.htm"
+    },
+    "debate_9db4334c2a": {
+      "url": "https://vnexpress.net/toi-nen-nghi-viec-luong-14-trieu-dong-de-len-da-lat-lam-tinh-nguyen-vien-farmstay-5142142.html",
+      "status": "published",
+      "published_at": "2026-11-09T17:06:09.922670",
+      "target_page": "phuc_an_digital",
+      "post_id": "debate_515955e5ee",
+      "fb_post_id": null,
+      "original_title": "Tôi nên nghỉ việc lương 14 triệu đồng để lên Đà Lạt làm tình nguyện viên farmstay?",
+      "hook_text": "TÔI NÊN NGHỈ VIỆC LƯƠNG 14 TRIỆU ĐỒNG",
+      "rewritten_caption": "🔥 BỎ LƯƠNG 14 TRIỆU LÊN ĐÀ LẠT LÀM FARMSTAY: TỰ DO HAY TỰ ĐẨY MÌNH VÀO BẪY RỦI RO?\n\n📌 Một câu hỏi tưởng chừng rất riêng đang tạo làn sóng tranh luận mạnh trên mạng xã hội: có người đang làm công việc với mức lương 14 triệu đồng/tháng nhưng cân nhắc nghỉ việc để lên Đà Lạt làm tình nguyện viên farmstay, được miễn phí ăn ở và dùng tiền tiết kiệm để xoay xở các khoản đột xuất. Đây không phải câu chuyện cá biệt, mà phản ánh một xu hướng đang lên trong giới trẻ: đổi thu nhập ổn định lấy trải nghiệm sống gần thiên nhiên, làm nông, làm vườn và dịch vụ du lịch. Nhưng đằng sau vẻ đẹp của những đồi thôn",
+      "debate_score": 6.2
+    },
+    "debate_a904bfb4c8": {
+      "url": "https://thanhnien.vn/tphcm-se-uu-tien-lam-cac-khu-outlet-mua-sam-mien-thue-quy-mo-khung-185261109152249499.htm",
+      "status": "published",
+      "published_at": "2026-11-09T18:51:57.294337",
+      "target_page": "myb_tv_01",
+      "post_id": "debate_9bce0633b3",
+      "fb_post_id": null,
+      "original_title": "TP.HCM sẽ ưu tiên làm các khu outlet, mua sắm miễn thuế quy mô 'khủng'",
+      "hook_text": "OUTLET MIỄN THUẾ: CÚ HÍCH HAY CANH BẠC ĐÁNH ĐỔI?",
+      "rewritten_caption": "🔥 TP.HCM ĐÓN \"ĐẠI BÀNG\" OUTLET VÀ MIỄN THUẾ: CÚ HÍCH BÁN LẺ HAY CANH BẠC ĐÁNH ĐỔI?\n\n📌 UBND TP.HCM đang lấy ý kiến dự thảo Nghị quyết của HĐND Thành phố quy định phạm vi, cơ chế, chính sách ưu đãi, hỗ trợ đầu tư và trình tự, thủ tục áp dụng đối với mô hình Outlet gắn với dịch vụ tổng hợp; hệ thống cửa hàng miễn thuế, cửa hàng hoàn thuế giá trị gia tăng và các mô hình thương mại, dịch vụ tích hợp khác. Đây là bước đi nhằm hiện thực hóa chủ trương ưu tiên phát triển các khu outlet, mua sắm miễn thuế quy mô \"khủng\", biến TP.HCM thành điểm đến mua sắm tầm cỡ khu vực. Vấn đề đặt ra: cơ chế ưu đãi đủ",
+      "debate_score": 6.83
+    },
+    "debate_640fc5e766": {
+      "url": "https://thanhnien.vn/vi-sao-de-xuat-nghi-le-ngay-277-duoc-chuyen-gia-ung-ho-185261109153521572.htm",
+      "status": "published",
+      "published_at": "2026-11-09T19:03:53.800087",
+      "target_page": "chuyen_cua_mi",
+      "post_id": "debate_5b52d67c9b",
+      "fb_post_id": null,
+      "original_title": "Vì sao đề xuất nghỉ lễ ngày 27.7 được chuyên gia ủng hộ?",
+      "hook_text": "VÌ SAO ĐỀ XUẤT NGHỈ LỄ NGÀY 27",
+      "rewritten_caption": "🔥 THÊM NGÀY NGHỈ LỄ 27.7: TRI ÂN XỨNG ĐÁNG HAY GÁNH NẶNG CHO DOANH NGHIỆP?\n\n📌 Đề xuất bổ sung ngày 27.7 hằng năm thành ngày nghỉ lễ hưởng nguyên lương đang tạo làn sóng tranh luận mạnh mẽ. Theo các chuyên gia, việc này không chỉ tạo điều kiện để người dân tham gia các hoạt động tri ân người có công mà còn góp phần giáo dục truyền thống, lan tỏa đạo lý \"uống nước nhớ nguồn\". Đề xuất này chạm đúng vào mối quan tâm của hàng triệu gia đình Việt Nam, nhất là những gia đình có người thân đã hy sinh hoặc cống hiến cho đất nước.\n\n🔸 Đặt lên bàn cân, hai luồng quan điểm đang va chạm gay gắt. Một bên ủng",
+      "debate_score": 6.44
+    }
+  },
+  "learned_patterns": [],
+  "last_published_by_page": {
+    "phuc_an_digital": 1794218669.9144914,
+    "myb_tv_01": 1794225046.1505232,
+    "chuyen_cua_mi": 1794225768.8336315,
+    "myb_tv": 1794028724.5281398
+  }
+}

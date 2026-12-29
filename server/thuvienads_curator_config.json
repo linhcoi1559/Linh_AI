@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "page_id": "107785028904651",
+  "page_name": "Thư viện ads siêu chuyển đổi",
+  "daily_kpi_min": 3,
+  "daily_kpi_max": 5,
+  "min_interval_minutes": 120,
+  "active_start_hour": 8,
+  "active_end_hour": 22,
+  "check_interval_minutes": 15,
+  "telegram_chat_id": "446161379",
+  "auto_publish": true,
+  "auto_seed": true,
+  "enable_reels": true
+}

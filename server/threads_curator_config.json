@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "account_id": "acc_1602f0960a",
+  "user_id": "27930493936627124",
+  "username": "nhn.novamedia2025",
+  "daily_kpi_min": 2,
+  "daily_kpi_max": 4,
+  "min_interval_minutes": 180,
+  "check_interval_minutes": 15,
+  "active_start_hour": 8,
+  "active_end_hour": 22,
+  "telegram_chat_id": "446161379",
+  "auto_publish": true,
+  "auto_reply": true
+}

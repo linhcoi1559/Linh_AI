@@ -1,0 +1,8 @@
+name = "nova-tg-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+account_id = "19e74f45bda4ddd31d35e47286127126"
+
+routes = [
+  { pattern = "tg-api.topcongcuai.net", custom_domain = true }
+]

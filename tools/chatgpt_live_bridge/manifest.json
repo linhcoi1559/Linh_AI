@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "NOVA x ChatGPT Live Cabin Bridge (VSMCamp 2026)",
+  "version": "1.1.0",
+  "description": "Nối trực tiếp âm thanh Zoom vào Quả Cầu Xanh ChatGPT Live (0% tạp âm, tự chống vọng âm) và đẩy chữ thời gian thực sang Màn hình LED 2 Cột (http://127.0.0.1:7777/zoom-stage).",
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1:7777/*",
+    "http://localhost:7777/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["relay.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ]
+}

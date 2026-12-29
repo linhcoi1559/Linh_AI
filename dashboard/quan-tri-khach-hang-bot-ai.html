@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ Thống Quản Trị Khách Hàng & Theo Dõi Tiến Độ Hàng Ngày - Nova</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 16px; }
+  .wrap { max-width: 1600px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); overflow: hidden; }
+  .top { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .top h1 { margin: 0; font-size: 19px; }
+  .top p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+  .btn-dl { background: #10b981; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+  .tabs { display: flex; gap: 8px; background: #e2e8f0; padding: 10px 16px; flex-wrap: wrap; }
+  .tab-btn { border: none; background: #fff; color: #334155; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .tab-btn.active { background: #1e3a8a; color: #fff; }
+  .tab-panel { display: none; padding: 16px; overflow-x: auto; }
+  .tab-panel.active { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { background: #1e3a8a; color: #fff; padding: 10px; text-align: left; font-weight: 600; border: 1px solid #cbd5e1; }
+  td { padding: 9px 10px; border: 1px solid #cbd5e1; vertical-align: top; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
+  .b-red { background: #fee2e2; color: #991b1b; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-green { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>BẢNG QUẢN TRỊ KHÁCH HÀNG & FORM THEO DÕI TIẾN ĐỘ HÀNG NGÀY - NOVA MEDIA (2026)</h1>
+      <p>Cập nhật: 00:15 ngày 05/11/2026 | Chuẩn hóa 4 Phân Hệ: Hồ Sơ & Onboarding 3 Bước - Nhật Ký Tiến Độ Hàng Ngày 21:00 - Sổ Dạy Bot - Nhóm Giao Done</p>
+    </div>
+    <a class="btn-dl" href="/static/BANG_QUAN_TRI_KHACH_HANG_BOT_AI_NOVA_2026.xlsx" download>Tải File Excel 4 Sheet (.xlsx)</a>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(0)">Tab 1: Hồ Sơ & Setup 3 Bước (9 Dự Án)</button>
+    <button class="tab-btn" onclick="showTab(1)">Tab 2: Nhật Ký Tiến Độ Hàng Ngày (21:00)</button>
+    <button class="tab-btn" onclick="showTab(2)">Tab 3: Lịch Sử Góp Ý & Huấn Luyện Bot</button>
+    <button class="tab-btn" onclick="showTab(3)">Tab 4: Nhóm Video AI Giao Done (3 Nhóm)</button>
+  </div>
+  <div class="tab-panel active" id="panel-0">
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th><th>Mã KH</th><th>Trạng Thái Ưu Tiên</th><th>Tên Dự Án</th><th>Đầu Mối Khách</th>
+          <th>Nhóm Zalo/Tele</th><th>Fanpage</th><th>Gói Dịch Vụ</th>
+          <th>Bước 1: QTV Page</th><th>Bước 2: Brief</th><th>Bước 3: Kho Drive</th>
+          <th>Trợ Lý AI</th><th>Lịch Đăng Bài</th><th>Trực Inbox</th>
+          <th>Hạng Mục Cần Setup Tiếp Theo</th><th>Đầu Mối NOVA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;font-weight:700;">1</td>
+          <td style="text-align:center;font-weight:600;">KH-001</td>
+          <td><span class="badge b-red">ĐỎ - Khởi tạo mới (Chờ cấp quyền)</span></td>
+          <td><strong>Bot AI Propercorn Việt Nam</strong></td>
+          <td>Chị Thủy Jerry, Chị Hoa Nguyen July, Chị Phạm Thư</td>
+          <td>Zalo: Bot AI Propercorn (3909723841809443543)</td>
+          <td>Propercorn Việt Nam (Chờ gửi link Page)</td>
+          <td>Setup Bot AI Fanpage & Trực Page</td>
+          <td>Chưa cấp quyền QTV</td>
+          <td>Chưa gửi Brief sản phẩm</td>
+          <td>Chưa gửi kho Drive</td>
+          <td>Tracky Nguyen & Mỹ Linh</td>
+          <td>Chưa cài (0 khung giờ)</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Nhắc khách thêm nick FB kỹ thuật (id=100012572831894) làm QTV Page & gửi link Page<br>2. Nhận Brief sản phẩm bỏng ngô, ưu đãi & khung giờ đăng<br>3. Nhận link Google Drive ảnh/video/logo để đấu nối Token</td>
+          <td>Sếp Nam, Chị Trang Nhung, Văn Linh, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">2</td>
+          <td style="text-align:center;font-weight:600;">KH-002</td>
+          <td><span class="badge b-red">ĐỎ - Khởi tạo mới (Chờ cấp quyền)</span></td>
+          <td><strong>Dự án BOT AI Netspace</strong></td>
+          <td>Đối tác Netspace</td>
+          <td>Telegram: BOT AI Netspace (-5461130659)</td>
+          <td>Chờ khách gửi link Fanpage</td>
+          <td>Setup Bot AI Fanpage & Trợ lý</td>
+          <td>Chưa gửi link Page</td>
+          <td>Chưa gửi Brief dịch vụ</td>
+          <td>Chưa gửi kho Drive</td>
+          <td>Nova Agent (@novaagentbot)</td>
+          <td>Chưa cài (0 khung giờ)</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Tiếp nhận link Fanpage & cấp quyền QTV cho nick kỹ thuật<br>2. Nhận Brief dịch vụ/sản phẩm & kho Google Drive tư liệu<br>3. Cấu hình kịch bản trực Page và lịch đăng tự động</td>
+          <td>Sếp Nam, Phan Anh, Văn Linh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">3</td>
+          <td style="text-align:center;font-weight:600;">KH-003</td>
+          <td><span class="badge b-red">ĐỎ - Khởi tạo mới (Đang bàn giao test)</span></td>
+          <td><strong>EliteNova 2026 - PR Như tôi thấy</strong></td>
+          <td>Anh Nguyễn Đình Thành (Đồng sáng lập Elite PR School)</td>
+          <td>Telegram: EliteNova 2026 (-5390785137) & @troly_anhthanh_nova_bot</td>
+          <td>PR Như tôi thấy (ID: 194631147395765)</td>
+          <td>Trợ lý AI cá nhân & Quản trị Page</td>
+          <td>Đã cấp quyền & lấy Token</td>
+          <td>Đã nạp giọng văn PR chuyên gia</td>
+          <td>Đang chờ chốt khung giờ đăng</td>
+          <td>Trợ lý Anh Thành (@troly_anhthanh_nova_bot) & Nova Agent</td>
+          <td>Chờ anh Thành chốt khung giờ</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Văn Linh gửi bot @troly_anhthanh_nova_bot cho anh Thành trải nghiệm thực tế<br>2. Đồng bộ Page Token sang client_pages_tokens.json<br>3. Cài đặt khung giờ đăng bài định kỳ theo yêu cầu anh Thành</td>
+          <td>Sếp Nam, Phan Anh, Văn Linh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">4</td>
+          <td style="text-align:center;font-weight:600;">KH-004</td>
+          <td><span class="badge b-amber">VÀNG - Đã kết nối Page (Cần bổ sung cấu hình)</span></td>
+          <td><strong>Map Studio - Phóng sự cưới Hà Nội</strong></td>
+          <td>Anh Phương Map Studio</td>
+          <td>Zalo: BOT AI - page Map Studio (6331428168220283976)</td>
+          <td>Phóng sự cưới Hà Nội - MAP (ID: 1411351768734473)</td>
+          <td>Xây Page Tự Động & Trực Page</td>
+          <td>Hoàn tất (Token OK)</td>
+          <td>Đã nạp style Storytelling</td>
+          <td>Cần bổ sung Drive ảnh cưới cuối năm</td>
+          <td>Tracky Nguyen & Mỹ Linh</td>
+          <td>Đang trống (0 khung giờ - bài cuối 25/10)</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Nhắc anh Phương gửi thêm link Google Drive ảnh/video cưới cuối năm<br>2. Chốt 1-2 khung giờ vàng (09:30, 20:00) để bật lại lịch đăng tự động hằng ngày<br>3. Xác nhận có bật tự động trả lời inbox khách lẻ hay không</td>
+          <td>Sếp Nam, Chị Trang Nhung, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">5</td>
+          <td style="text-align:center;font-weight:600;">KH-005</td>
+          <td><span class="badge b-amber">VÀNG - Đã kết nối Page (Cần bổ sung cấu hình)</span></td>
+          <td><strong>Chả Cá Phố Hàng - 63 Hồng Tiến (Nhóm Chị Phượng)</strong></td>
+          <td>Chị Trịnh Phượng & Chị Đặng Uyển San</td>
+          <td>Zalo: BOT AI - C Phượng (3155260107771247708)</td>
+          <td>Chả Cá Phố Hàng - 63 Hồng Tiến (ID: 1153553847844638)</td>
+          <td>Xây Page F&B & Đồng hành tư vấn</td>
+          <td>Hoàn tất (Token OK)</td>
+          <td>Đã nạp 7 quy tắc F&B</td>
+          <td>Đã nạp 78 poster T9-T10</td>
+          <td>Tracky Nguyen & Mỹ Linh</td>
+          <td>Đang trống (0 khung giờ)</td>
+          <td>Chế độ đồng hành quản lý ngoài</td>
+          <td style="line-height:1.5;">1. Nhắc chị Uyển San chốt khung giờ lên bài hằng ngày (10:30, 18:00) để gửi nháp duyệt tự động<br>2. Tiếp nhận thêm kịch bản tư vấn đặt bàn do chị Uyển San dạy thêm</td>
+          <td>Sếp Nam, Chị Trang Nhung, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">6</td>
+          <td style="text-align:center;font-weight:600;">KH-006</td>
+          <td><span class="badge b-green">XANH - Đang vận hành (Chờ duyệt bài nháp)</span></td>
+          <td><strong>Master Sao Ly - Phun Xăm Diện Tướng (Nhóm Chị Phượng)</strong></td>
+          <td>Chị Trịnh Phượng & Chị Đặng Uyển San</td>
+          <td>Zalo: BOT AI - C Phượng (3155260107771247708)</td>
+          <td>Master Sao Ly - Bậc Thầy Phun Xăm Diện Tướng (ID: 109889753908302)</td>
+          <td>Xây Page Thẩm Mỹ & Duyệt Nháp 3 Khung</td>
+          <td>Hoàn tất (Token OK)</td>
+          <td>Hoàn tất (Đã học FB Sao Ly)</td>
+          <td>Hoàn tất (Kho Drive đã nối)</td>
+          <td>Tracky Nguyen & Mỹ Linh</td>
+          <td>3 khung/ngày (10:00, 15:30, 20:00)</td>
+          <td>Đang tắt (Khóa duyệt 2 bước)</td>
+          <td style="line-height:1.5;">1. Nhắc chị Phượng duyệt bản nháp trong Messenger Page hoặc cho phép bật tự động đăng cho khung 10:00 và 20:00<br>2. Duy trì học tư liệu từ kênh Facebook chính của Sao Ly Beauty</td>
+          <td>Sếp Nam, Chị Trang Nhung, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">7</td>
+          <td style="text-align:center;font-weight:600;">KH-007</td>
+          <td><span class="badge b-green">XANH - Đang vận hành (Chế độ thử nghiệm Private)</span></td>
+          <td><strong>EVNHANOI - Kênh Tin Tức 24H & Hội thảo 23/11</strong></td>
+          <td>Anh Việt Anh (EVNHANOI / PC Từ Liêm)</td>
+          <td>Zalo: Trợ Lý AI - EVN HN (4757583710740437651)</td>
+          <td>EVN Hà Nội - Kênh Tin Tức 24H (ID: 163692607629149)</td>
+          <td>Xây Page Tin Tức Ngành Điện & Ấn Phẩm Sự Kiện</td>
+          <td>Hoàn tất (Đang ẩn IP VN bảo mật)</td>
+          <td>Hoàn tất SOP EVNHANOI</td>
+          <td>Chờ voice anh Việt Anh & duyệt KV 23/11</td>
+          <td>Tracky Nguyen & Mỹ Linh</td>
+          <td>Radar quét tin 60 phút/lần vào kho nháp</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Nhắc anh Việt Anh xác nhận lời mời Quản trị viên trên Facebook cá nhân<br>2. Nhận phần voice từ anh Việt Anh (gửi Văn Linh) và chốt Key Visual Hội thảo 23/11<br>3. Chờ lệnh mở khóa hiển thị công khai khi sẵn sàng</td>
+          <td>Sếp Nam, Phan Anh, Văn Linh, Nova</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">8</td>
+          <td style="text-align:center;font-weight:600;">KH-008</td>
+          <td><span class="badge b-green">XANH - Đang vận hành (3 Reels/ngày)</span></td>
+          <td><strong>Vạn Dặm Trung Hoa - Tour Trung Quốc</strong></td>
+          <td>Anh Nguyễn Tá Thuật & Chị Lê Thanh Du Lịch</td>
+          <td>Zalo: [Xây Page] Du Lịch - Mr Thuật (6175096079345653680)</td>
+          <td>Vạn Dặm Trung Hoa - Tour Trung Quốc Uy Tín (ID: 668839076903535)</td>
+          <td>Sản Xuất & Đăng Tự Động 3 Video Reels/Ngày</td>
+          <td>Hoàn tất (Token OK)</td>
+          <td>Đã nạp 7 luật biên tập Video</td>
+          <td>Chờ chị Lê Thanh gửi thêm tài liệu tuyến điểm</td>
+          <td>Mỹ Linh & Tracky Nguyen</td>
+          <td>3 Video Reels/ngày (Gửi duyệt trước 1h: 08:00, 13:30, 19:00)</td>
+          <td>Đang tắt</td>
+          <td style="line-height:1.5;">1. Chờ chị Lê Thanh gửi bộ tài liệu chi tiết các tuyến tour và điểm đến để nạp vào bộ nhớ kịch bản Bot<br>2. Duy trì quy trình duyệt 2 tầng và lọc bỏ cảnh ăn uống cuối video</td>
+          <td>Sếp Nam, Chị Trang Nhung, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">9</td>
+          <td style="text-align:center;font-weight:600;">KH-009</td>
+          <td><span class="badge b-green">XANH - Đang vận hành (Trực Page 24/7)</span></td>
+          <td><strong>Theraphyto - TheraphytoAble Skin Lab</strong></td>
+          <td>Chị Khuất Thị Phương Trang (Biophar Việt Nam)</td>
+          <td>Zalo: [ADS] Marketing Theraphyto (7057107604728807149)</td>
+          <td>TheraphytoAble Skin Lab (ID: 326210760583028)</td>
+          <td>Bot AI Trực Inbox/Comment 24/7 & Ads</td>
+          <td>Hoàn tất (Token OK)</td>
+          <td>Hoàn tất kịch bản Dược mỹ phẩm</td>
+          <td>Cần thêm ảnh/video feedback khách thực tế</td>
+          <td>Mỹ Linh & Tracky Nguyen</td>
+          <td>Đang trống (0 khung giờ)</td>
+          <td>Đang bật trực 24/7 (Inbox + Comment)</td>
+          <td style="line-height:1.5;">1. Nhận thêm kho ảnh/video feedback thực tế từ chị Phương Trang<br>2. Cài lịch đăng tự động 1-2 bài/ngày nuôi Page phục vụ khách từ quảng cáo</td>
+          <td>Chị Trang Nhung, Phan Anh, Hồng Duy</td>
+        </tr>
+        </tbody>
+    </table>
+  </div>
+  <div class="tab-panel" id="panel-1">
+    <table>
+      <thead>
+        <tr>
+          <th>Ngày</th><th>Mã KH</th><th>Tên Dự Án</th><th>Hạng Mục Công Việc Ngày</th>
+          <th>KPI Cam Kết</th><th>Kết Quả Thực Đạt</th><th>Chỉ Số Trực Page</th>
+          <th>Phản Hồi Khách Hàng</th><th>Trạng Thái Xử Lý</th><th>Báo Cáo 21:00</th>
+          <th>Vướng Mắc (Blocker)</th><th>Kế Hoạch Ngày Mai</th><th>Nhân Sự Phụ Trách</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-008</td>
+          <td><strong>Vạn Dặm Trung Hoa</strong></td>
+          <td>Sản xuất & đăng 3 Video Reels (09:00, 14:30, 20:00)</td>
+          <td style="text-align:center;font-weight:600;">3 Video Reels/ngày</td>
+          <td>Đã gửi duyệt & xử lý 3 phiên bản Video Reels Thượng Hải - Bắc Kinh - Hàng Châu</td>
+          <td>Đang tắt Auto-Reply theo yêu cầu</td>
+          <td>Anh Thuật yêu cầu cắt cảnh đồ ăn cuối video và không dùng câu hỏi đầu bài</td>
+          <td><span class="badge b-green">Đã cắt lại 64.9s & nạp luật cấm vào bộ nhớ Bot</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Chờ chị Lê Thanh gửi tài liệu chi tiết các tuyến điểm tour</span></td>
+          <td>Lên 3 Video Reels ngày 05/11 áp dụng bộ quy tắc mới</td>
+          <td>Mỹ Linh, Tracky, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-009</td>
+          <td><strong>TheraphytoAble Skin Lab</strong></td>
+          <td>Trực Inbox & Comment khách hàng từ chiến dịch Ads 24/7</td>
+          <td style="text-align:center;font-weight:600;">Phản hồi < 30 giây, không sót khách</td>
+          <td>Trực tự động 24/7 ổn định, phân loại khách hỏi giá & xin SĐT</td>
+          <td>Auto-Reply Inbox: BẬT | Auto-Reply Comment: BẬT</td>
+          <td>Chưa có yêu cầu chỉnh sửa mới trong ngày</td>
+          <td><span class="badge b-green">Đang vận hành ổn định</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Lịch đăng bài nuôi Page đang trống (0 khung giờ)</span></td>
+          <td>Đề xuất chị Phương Trang bật 1-2 bài đăng nuôi Page/ngày</td>
+          <td>Mỹ Linh, Hồng Duy, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-006</td>
+          <td><strong>Master Sao Ly - Phun Xăm Diện Tướng</strong></td>
+          <td>Soạn 3 bản nháp bài đăng khung 10:00, 15:30, 20:00</td>
+          <td style="text-align:center;font-weight:600;">3 bài nháp/ngày</td>
+          <td>Đã soạn nháp theo tư liệu Drive, đang chờ chị Phượng duyệt đăng</td>
+          <td>Khóa duyệt 2 bước an toàn</td>
+          <td>Chị Phượng chưa bấm duyệt các bản nháp tồn</td>
+          <td><span class="badge b-green">Chờ khách duyệt</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Bài nằm ở trạng thái chờ duyệt nên chưa lên sóng Page</span></td>
+          <td>Nhắc chị Phượng duyệt bài hoặc xin phép bật tự đăng khung 10:00 & 20:00</td>
+          <td>Chị Trang Nhung, Tracky, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-005</td>
+          <td><strong>Chả Cá Phố Hàng - 63 Hồng Tiến</strong></td>
+          <td>Quản trị kho 78 poster & chờ lịch lên bài tự động</td>
+          <td style="text-align:center;font-weight:600;">1-2 bài/ngày khi chốt giờ</td>
+          <td>Đã đồng bộ xong 78 poster T9-T10 và 7 quy tắc F&B</td>
+          <td>Chế độ đồng hành quản lý ngoài</td>
+          <td>Chị Uyển San hẹn dạy thêm kịch bản tư vấn đặt bàn</td>
+          <td><span class="badge b-green">Sẵn sàng lên bài ngay khi chốt giờ</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Chưa chốt khung giờ đăng cố định (schedule_times đang rỗng)</span></td>
+          <td>Nhắc chị Uyển San chốt 2 khung giờ 10:30 và 18:00</td>
+          <td>Chị Trang Nhung, Tracky, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-007</td>
+          <td><strong>EVNHANOI - Kênh Tin Tức 24H</strong></td>
+          <td>Quét tin ngành điện 60p/lần & thiết kế KV Hội thảo 23/11</td>
+          <td style="text-align:center;font-weight:600;">Radar 24/7 + Ấn phẩm sự kiện</td>
+          <td>Đã gửi 2 phương án Key Visual & Standee Hội thảo 23/11, đã gửi lời mời QTV Page</td>
+          <td>Đang ẩn IP Việt Nam bảo mật theo yêu cầu</td>
+          <td>Anh Việt Anh báo đã gửi phần voice cho Văn Linh và hỏi lời mời QTV</td>
+          <td><span class="badge b-green">Đã hướng dẫn anh Việt Anh bấm Chấp nhận lời mời trên thông báo FB</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Chờ anh Việt Anh nhận QTV và duyệt mẫu KV Hội thảo 23/11</span></td>
+          <td>Ráp voice của anh Việt Anh vào video và hoàn thiện bộ KV</td>
+          <td>Văn Linh, Nova, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-004</td>
+          <td><strong>Map Studio - Phóng sự cưới Hà Nội</strong></td>
+          <td>Kiểm tra kết nối Page & nhắc bổ sung tư liệu mùa cưới</td>
+          <td style="text-align:center;font-weight:600;">1-2 bài/ngày</td>
+          <td>Token Page hoạt động tốt, chưa có bài mới từ 25/10 do trống lịch</td>
+          <td>Đang tắt Auto-Reply</td>
+          <td>Chưa gửi thêm kho ảnh mới</td>
+          <td><span class="badge b-green">Chờ khách bổ sung kho Drive</span></td>
+          <td style="text-align:center;">Đã gửi lúc 21:00</td>
+          <td><span class="badge b-amber">Chưa có khung giờ đăng tự động & thiếu kho ảnh cưới cuối năm</span></td>
+          <td>Nhắc anh Phương gửi Drive ảnh cưới và chốt giờ đăng 09:30, 20:00</td>
+          <td>Chị Trang Nhung, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-001</td>
+          <td><strong>Bot AI Propercorn Việt Nam</strong></td>
+          <td>Khởi tạo nhóm & hướng dẫn 3 bước bàn giao thông tin</td>
+          <td style="text-align:center;font-weight:600;">Hoàn tất Onboarding trong 24h</td>
+          <td>Đã gửi hướng dẫn 3 bước (QTV Page + Brief + Drive) vào nhóm Zalo</td>
+          <td>Chưa kết nối Page</td>
+          <td>Khách vừa vào nhóm tối 04/11, đang chuẩn bị tư liệu</td>
+          <td><span class="badge b-green">Đang chờ khách phản hồi</span></td>
+          <td style="text-align:center;">Đã bật lịch 21:00</td>
+          <td><span class="badge b-amber">Chưa nhận được quyền QTV Page, Brief và Drive</span></td>
+          <td>Nhắc chị Thủy Jerry / chị Hoa Nguyen cấp quyền QTV trong sáng 05/11</td>
+          <td>Chị Trang Nhung, Văn Linh, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-002</td>
+          <td><strong>Dự án BOT AI Netspace</strong></td>
+          <td>Khởi tạo Client Sandbox trên Telegram</td>
+          <td style="text-align:center;font-weight:600;">Hoàn tất Onboarding trong 24h</td>
+          <td>Đã kích hoạt @novaagentbot trong nhóm Telegram</td>
+          <td>Chưa kết nối Page</td>
+          <td>Đang chờ khách gửi link Fanpage và Brief</td>
+          <td><span class="badge b-green">Đang chờ khách phản hồi</span></td>
+          <td style="text-align:center;">Báo cáo qua Telegram</td>
+          <td><span class="badge b-amber">Chưa có link Fanpage và kho tư liệu</span></td>
+          <td>Nhắc đầu mối Netspace gửi thông tin để đấu nối Token</td>
+          <td>Văn Linh, Phan Anh</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:600;">04/11/2026</td>
+          <td style="text-align:center;">KH-003</td>
+          <td><strong>EliteNova 2026 - PR Như tôi thấy</strong></td>
+          <td>Đấu nối bot riêng @troly_anhthanh_nova_bot & khóa bảo mật</td>
+          <td style="text-align:center;font-weight:600;">Bàn giao bot riêng cho anh Thành test</td>
+          <td>Đã tạo bot riêng, khóa Whitelist Lớp 1 và lấy Token Page PR Như tôi thấy</td>
+          <td>Chờ lệnh bật từ anh Thành</td>
+          <td>Sếp Nam chỉ đạo gửi con bot cho anh Thành trải nghiệm</td>
+          <td><span class="badge b-green">Hoàn tất kỹ thuật, đang gửi bàn giao</span></td>
+          <td style="text-align:center;">Báo cáo qua Telegram</td>
+          <td><span class="badge b-amber">Chờ anh Thành test thực tế và chốt lịch đăng bài</span></td>
+          <td>Hỗ trợ anh Thành test trực tiếp trên Telegram</td>
+          <td>Văn Linh, Phan Anh</td>
+        </tr>
+        </tbody>
+    </table>
+  </div>
+  <div class="tab-panel" id="panel-2">
+    <table>
+      <thead>
+        <tr>
+          <th>Thời Gian</th><th>Tên Dự Án</th><th>Người Góp Ý</th>
+          <th>Nội Dung Khách Yêu Cầu Chỉnh Sửa</th><th>Quy Tắc Đã Nạp Vào Bộ Nhớ Bot</th>
+          <th>Tốc Độ Xử Lý (SLA)</th><th>Trạng Thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">04/11/2026 20:50</td>
+          <td><strong>Vạn Dặm Trung Hoa</strong></td>
+          <td>Anh Nguyễn Tá Thuật</td>
+          <td>Đoạn cuối video Thượng Hải có cảnh đồ ăn không khớp nội dung và không dùng câu hỏi đầu bài</td>
+          <td style="line-height:1.5;">1. Cắt bỏ 100% cảnh ăn uống/nhà hàng lệch chủ đề ở cuối source video<br>2. Tuyệt đối không mở đầu bài viết hoặc voice bằng câu hỏi nghi vấn</td>
+          <td style="text-align:center;font-weight:600;">14 phút (Đã cắt lại video 64.9s & gửi lại nhóm)</td>
+          <td><span class="badge b-green">Hoàn tất & Đã khóa vào bộ nhớ dài hạn</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;">03/11/2026 15:20</td>
+          <td><strong>Vạn Dặm Trung Hoa</strong></td>
+          <td>Chị Lê Thanh Du Lịch</td>
+          <td>Chữ trên ảnh bìa bị tràn viền và giọng đọc hơi nhanh, thông tin tuyến điểm cần chính xác tuyệt đối</td>
+          <td style="line-height:1.5;">1. Căn lề an toàn Safe-zone 120px cho chữ trên Thumbnail<br>2. Giảm tốc độ đọc xuống nhịp 1.0x trầm ấm<br>3. Đối chiếu thông tin tuyến điểm từ tài liệu chuẩn của chị Lê Thanh</td>
+          <td style="text-align:center;font-weight:600;">18 phút</td>
+          <td><span class="badge b-green">Hoàn tất & Đã khóa vào bộ nhớ dài hạn</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;">02/11/2026 11:10</td>
+          <td><strong>Chả Cá Phố Hàng - 63 Hồng Tiến</strong></td>
+          <td>Chị Đặng Uyển San</td>
+          <td>Giữ nguyên ảnh gốc nhà hàng, không chèn khung đè lên món ăn, luôn gắn đầy đủ địa chỉ 63 Hồng Tiến và hotline</td>
+          <td style="line-height:1.5;">1. Giữ nguyên ảnh chụp món ăn thực tế từ kho 78 poster<br>2. Bắt buộc gắn khối Footer chuẩn: 63 Hồng Tiến, Long Biên, Hà Nội</td>
+          <td style="text-align:center;font-weight:600;">10 phút</td>
+          <td><span class="badge b-green">Hoàn tất & Đã khóa vào bộ nhớ dài hạn</span></td>
+        </tr>
+        </tbody>
+    </table>
+  </div>
+  <div class="tab-panel" id="panel-3">
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th><th>Tên Nhóm Zalo Dự Án</th><th>Khách Hàng</th><th>Trạng Thái Nghiệm Thu</th><th>Chế Độ Tự Động Của Bot</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;font-weight:700;">1</td>
+          <td><strong>Sản xuất Video AI - Hoàng Phúc</strong></td>
+          <td>Anh Hoàng Phúc</td>
+          <td><span class="badge b-green">Giao Done (Đã bàn giao nghiệm thu xong)</span></td>
+          <td>Chỉ phản hồi khi khách nhắn yêu cầu mới, không hỏi lặp lại việc cũ</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">2</td>
+          <td><strong>Sản xuất Video AI - Thùy Linh</strong></td>
+          <td>Chị Thùy Linh</td>
+          <td><span class="badge b-green">Giao Done (Đã bàn giao nghiệm thu xong)</span></td>
+          <td>Chỉ phản hồi khi khách nhắn yêu cầu mới, không hỏi lặp lại việc cũ</td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center;font-weight:700;">3</td>
+          <td><strong>SX VIDEO AI - Chị Lộc Hoàng</strong></td>
+          <td>Chị Lộc Hoàng</td>
+          <td><span class="badge b-green">Giao Done (Đã bàn giao nghiệm thu xong)</span></td>
+          <td>Chỉ phản hồi khi khách nhắn yêu cầu mới, không hỏi lặp lại việc cũ</td>
+        </tr>
+        </tbody>
+    </table>
+  </div>
+</div>
+<script>
+function showTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>

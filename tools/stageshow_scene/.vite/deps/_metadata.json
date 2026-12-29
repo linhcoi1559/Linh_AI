@@ -1,0 +1,52 @@
+{
+  "hash": "5f99d91e",
+  "configHash": "2e99b489",
+  "lockfileHash": "f4556965",
+  "browserHash": "13ebd024",
+  "optimized": {
+    "react": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "db7a7302",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "7b37fd7e",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "5745678d",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "f5967355",
+      "needsInterop": true
+    },
+    "lucide-react": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "1fe12af4",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../../../.claude/skills/stageshow/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "c972449a",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-MDXOTQQF": {
+      "file": "chunk-MDXOTQQF.js"
+    },
+    "chunk-OSCOFK2T": {
+      "file": "chunk-OSCOFK2T.js"
+    }
+  }
+}

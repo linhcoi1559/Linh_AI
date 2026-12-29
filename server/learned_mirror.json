@@ -1,0 +1,88 @@
+{
+ "files": {
+  "C:\\Users\\Admin\\Desktop\\Nova\\brains\\Brain Default\\Javis\\learned\\bots\\nguyen-dieu-linh.json": {
+   "imported": "ad848985f87b55d1a1b30be9e1a425a40d195604f2a67100be40caca8897adef",
+   "local": "622bcf6919144ec14e2e02d3d2264cd0def0630c22130e10511227a9e8a0f700",
+   "seen": "0fc2a7a15efe088074cae341ccaa697cd4d9d1ee0f65c7b0f027b2589eb93793",
+   "wrote": "0fc2a7a15efe088074cae341ccaa697cd4d9d1ee0f65c7b0f027b2589eb93793"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\agents\\ecc-architect.json": {
+   "imported": "51ead01ba726649c84a7bf0c460d1bce2a6dea46035eeac3e934a8eeae76175e",
+   "local": "fb374b1dc25ec4e21b39ccf5dc376e2f7200f75af8f902235a7a433f922a3f0b",
+   "seen": "51ead01ba726649c84a7bf0c460d1bce2a6dea46035eeac3e934a8eeae76175e",
+   "wrote": "51ead01ba726649c84a7bf0c460d1bce2a6dea46035eeac3e934a8eeae76175e"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\agents\\ecc-code-reviewer.json": {
+   "imported": "04fd3736ea4eabc40fdcbf6eeeb325d7a5783c6e0dd91d2add36bf542e0c939a",
+   "local": "cab94aed34edf743e4fbbbcb6f75b9b0143bf75bb44c66cdf2b75abde6823685",
+   "seen": "04fd3736ea4eabc40fdcbf6eeeb325d7a5783c6e0dd91d2add36bf542e0c939a",
+   "wrote": "04fd3736ea4eabc40fdcbf6eeeb325d7a5783c6e0dd91d2add36bf542e0c939a"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\agents\\ecc-docs-lookup.json": {
+   "imported": "d8ddd7ad760562dfcaf4909d6509d3b4937378606d4fef3659b2140cfdaca469",
+   "local": "9c6604d89a9b2bf727e9778a44dcaf96ad2b15d28f2bfc00fb7bb3ef4ec5acdd",
+   "seen": "d8ddd7ad760562dfcaf4909d6509d3b4937378606d4fef3659b2140cfdaca469",
+   "wrote": "d8ddd7ad760562dfcaf4909d6509d3b4937378606d4fef3659b2140cfdaca469"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\agents\\my-linh.json": {
+   "imported": "01e405d3fa242e983ed04764d182d5b68c0502c33e02db3797ed9729e6e1b29c",
+   "local": "8b3531bac8262afc8f6c26d7b21cfe5aaf56ac0e10ed195bf3a61c46330c6382",
+   "seen": "01e405d3fa242e983ed04764d182d5b68c0502c33e02db3797ed9729e6e1b29c",
+   "wrote": "01e405d3fa242e983ed04764d182d5b68c0502c33e02db3797ed9729e6e1b29c"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\agents\\van-dam-trung-hoa.json": {
+   "imported": "2f1b1a5cab5587a1f2d042b4a705529871865cef1f28cfd9ceeb9bf3a6e5ab1e",
+   "local": "39c713af25214a0448e1f5aeeba2025773e81c4c0bd9698179c9dc8c9ccab7ac",
+   "seen": "2f1b1a5cab5587a1f2d042b4a705529871865cef1f28cfd9ceeb9bf3a6e5ab1e",
+   "wrote": "2f1b1a5cab5587a1f2d042b4a705529871865cef1f28cfd9ceeb9bf3a6e5ab1e"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\my-linh.json": {
+   "imported": "778b42b9e9a02ce22d3f5025fbe4f30912bdabe98a1b4ad8be635e29f183c58b",
+   "local": "ecb52a8c648deebdb4e444087e9189d1da02fbd8664a70cf79e6c2158a460d49",
+   "seen": "b45178e465e363c8107ae66dcdb03558f2d8c339af251fbc31cb4afdf511a9fd",
+   "wrote": "b45178e465e363c8107ae66dcdb03558f2d8c339af251fbc31cb4afdf511a9fd"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\my-linh.private.json": {
+   "imported": "3b919489edaa6e3edcc4d18f7bd16b9f029586b8ccd8baf5e4384c1e38227c1f",
+   "local": "5a41492f7d03ce03be0e1041a572fe545dc7e54c27a1c237f5768481243348ce",
+   "seen": "a14cc4e6df6bfff6cfec0b3b489688d64c0b908ffcde5ef8c812274fb80a3d8e",
+   "wrote": "a14cc4e6df6bfff6cfec0b3b489688d64c0b908ffcde5ef8c812274fb80a3d8e"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\phuc-an.json": {
+   "imported": "0e31c63e933dc12d7702df1b41feb9727f43b15c2f378b8a5f4519c8ea529b3e",
+   "local": "22dcb634fd0cf948ea094cc56b01c004a98e9c6130cdeafd8a7d059dd2019007",
+   "seen": "0e31c63e933dc12d7702df1b41feb9727f43b15c2f378b8a5f4519c8ea529b3e",
+   "wrote": "0e31c63e933dc12d7702df1b41feb9727f43b15c2f378b8a5f4519c8ea529b3e"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\quang-minh.json": {
+   "imported": "72971f4785095bc8318e4892311e2e869c5e5397ea0261be5eeb245cda995c11",
+   "local": "39246a617846f967ea4ca8b6ce9da861213da8cec4e2e596fdf1cfdb54adb769",
+   "seen": "72971f4785095bc8318e4892311e2e869c5e5397ea0261be5eeb245cda995c11",
+   "wrote": "72971f4785095bc8318e4892311e2e869c5e5397ea0261be5eeb245cda995c11"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\tro-ly-anh-thanh.json": {
+   "imported": "736aee9cb4003decadb67e4998b01c147a876af5dd3af01ec9307c9537dc24b9",
+   "local": "dd197f82e75dcddad26b4bf2086e2dc2e1c930d30d0729bb1f9e81d23cda9d8a",
+   "seen": "736aee9cb4003decadb67e4998b01c147a876af5dd3af01ec9307c9537dc24b9",
+   "wrote": "343ff8033fc7d29c218d59a7d026ee72f18ba81cb1238cb2844ced29777c68c1"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\tro-ly-sep-nam.json": {
+   "imported": "85d51f4918e81441ce07e96e638cf64c34c5757c88d8310feec2e89210305534",
+   "local": "3b2b437cd980be5755c0efaaa6c8f22ef3005e1d548dad5616d7957fe4c1153d",
+   "seen": "1633e7cf1193276a647073ad04f3fbd13eb752cd28f46d9dd1ed6179f6556743",
+   "wrote": "1633e7cf1193276a647073ad04f3fbd13eb752cd28f46d9dd1ed6179f6556743"
+  },
+  "D:\\MYBIS\\brains\\Brain Default\\Javis\\learned\\bots\\tro-ly-sep-nam.private.json": {
+   "imported": "f48f88775022a687323287148ed5d10451356acfb81a3f6459410ec7c1650a54",
+   "local": "f741107ceef3dd07de432d51bcb21b78e821482307c5998d4b7b9a9175d03b03",
+   "seen": "e732ef2c99a48168e179fcf506ea5dd5005298a33d57106a9dffca6f2bf9c0b6",
+   "wrote": "e732ef2c99a48168e179fcf506ea5dd5005298a33d57106a9dffca6f2bf9c0b6"
+  },
+  "E:\\Nova\\brains\\Brain Default\\Javis\\learned\\bots\\nguyen-dieu-linh.json": {
+   "local": "622bcf6919144ec14e2e02d3d2264cd0def0630c22130e10511227a9e8a0f700",
+   "seen": "ff5479941b9962750da0c74b408d476ac31fb7695f35774d889542501510e3a9",
+   "wrote": "ff5479941b9962750da0c74b408d476ac31fb7695f35774d889542501510e3a9"
+  }
+ },
+ "version": 1
+}

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Tổng Hợp Đơn Đã Cọc 20/10 - Linh Florist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F5132;
+      --primary-light: #E8F5E9;
+      --primary-dark: #0A3622;
+      --accent: #D81B60;
+      --accent-light: #FCE4EC;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --warning: #F59E0B;
+      --warning-light: #FEF3C7;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --success: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 16px; min-height: 100vh; }
+    .container { max-width: 1440px; margin: 0 auto; }
+    
+    /* Header */
+    .header { background: linear-gradient(135deg, var(--primary) 0%, #15803D 100%); color: white; padding: 24px 28px; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 10px 25px -5px rgba(15, 81, 50, 0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .header p { opacity: 0.9; font-size: 13px; margin-top: 4px; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: all 0.2s ease; border: none; }
+    .btn-white { background: white; color: var(--primary); }
+    .btn-white:hover { background: #F1F5F9; transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { background: rgba(255,255,255,0.25); }
+    
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: var(--card-bg); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--primary); }
+    .kpi-card.warn .kpi-value { color: var(--danger); }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Controls */
+    .controls-card { background: var(--card-bg); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .search-box { position: relative; flex: 1; min-width: 260px; }
+    .search-box input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; outline: none; transition: border-color 0.2s; }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.1); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-muted); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #F1F5F9; color: var(--text-muted); cursor: pointer; border: 1px solid transparent; transition: all 0.15s; }
+    .tab.active { background: var(--primary); color: white; }
+
+    /* Table Container */
+    .table-card { background: var(--card-bg); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+    .table-responsive { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    thead th { background: #F8FAFC; color: #475569; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; padding: 14px 16px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:hover { background-color: #F8FAFC; }
+    tbody tr.refund-row { background-color: #FFF5F5; }
+
+    /* Badges & Tags */
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge-morning { background: #E0F2FE; color: #0284C7; }
+    .badge-afternoon { background: #FEF3C7; color: #D97706; }
+    .badge-night { background: #F3E8FF; color: #7E22CE; }
+    .badge-special { background: #EDE9FE; color: #6D28D9; }
+    .badge-deposit { background: #DCFCE7; color: #15803D; }
+    .badge-refund { background: #FEE2E2; color: #DC2626; }
+    .badge-pending { background: #FEF3C7; color: #B45309; }
+    .badge-shipping { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-weight: 800; }
+    .badge-delivered { background: #DCFCE7; color: #166534; font-weight: 800; }
+
+    /* Custom cells */
+    .cust-name { font-weight: 700; color: #0F172A; font-size: 14px; }
+    .cust-name-link { font-weight: 700; color: #1877F2; text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
+    .cust-name-link:hover { text-decoration: underline; color: #0C5DC7; }
+    .cust-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; align-items: center; }
+    .fb-link-btn { display: inline-flex; align-items: center; gap: 3px; background: #E7F3FF; color: #1877F2; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; text-decoration: none; border: 1px solid #C7E0FA; transition: all 0.15s; }
+    .fb-link-btn:hover { background: #1877F2; color: #FFFFFF; border-color: #1877F2; }
+    .fb-inbox-btn { display: inline-flex; align-items: center; gap: 3px; background: #F3E8FF; color: #7E22CE; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; text-decoration: none; border: 1px solid #E9D5FF; transition: all 0.15s; }
+    .fb-inbox-btn:hover { background: #7E22CE; color: #FFFFFF; border-color: #7E22CE; }
+    .copy-btn-mini { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 5px; cursor: pointer; color: #475569; font-size: 11px; padding: 2px 6px; font-weight: 600; }
+    .copy-btn-mini:hover { background: #E2E8F0; color: #0F172A; }
+    .cust-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .phone-btn { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); text-decoration: none; font-weight: 700; background: var(--primary-light); padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+    .phone-btn:hover { background: #D1E7DD; }
+    .address-text { font-size: 12px; line-height: 1.4; color: #334155; }
+    .copy-btn { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 12px; padding: 2px 4px; }
+    .copy-btn:hover { color: var(--primary); }
+    .card-quote { background: #FAF5FF; border-left: 3px solid #A855F7; padding: 8px 12px; border-radius: 4px; font-size: 12px; color: #4A1D96; font-style: italic; line-height: 1.45; max-width: 320px; }
+    .note-text { font-size: 12px; color: #475569; }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 24px; padding-bottom: 20px; }
+    
+    @media (max-width: 768px) {
+      .header { padding: 18px; }
+      .header h1 { font-size: 18px; }
+      body { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>💐 LINH FLORIST - BẢNG ĐIỀU PHỐI ĐƠN HÀNG ĐÃ CỌC 20/10</h1>
+        <p>Hệ thống tự động đồng bộ thời gian thực từ Fanpage Messenger • Cập nhật lúc 09:18 ngày 20/10/2026</p>
+      </div>
+      <div class="header-actions">
+        <a href="/static/DS_DON_DA_COC_20_10_LINH_FLORIST.xlsx" class="btn btn-white" download>📥 Tải File Excel (.xlsx)</a>
+        <a href="https://docs.google.com/spreadsheets/d/1h-uBBRwM_C-E1uuCaqAhYXNV2oz4nRJwV2kDUwyzJmE/edit" target="_blank" class="btn btn-outline">📊 Mở Google Sheet Tiệm</a>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng Đơn Đã Cọc</div>
+        <div class="kpi-value">18</div>
+        <div class="kpi-sub">Bao gồm 17 đơn hoa + 1 hoàn cọc</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Đơn Giao Sáng (08h - 11h)</div>
+        <div class="kpi-value">14</div>
+        <div class="kpi-sub">Ưu tiên shipper ca 1</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Đơn Chiều & Tối (Sau 14h)</div>
+        <div class="kpi-value">2</div>
+        <div class="kpi-sub">Giao trong ngày / tối</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tiền Cọc Đã Thu</div>
+        <div class="kpi-value">1,954,000 đ</div>
+        <div class="kpi-sub">Tài khoản VIB 917000836</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tiền Còn Phải Thu</div>
+        <div class="kpi-value">4,810,000 đ</div>
+        <div class="kpi-sub">Shipper thu khi giao</div>
+      </div>
+    </div>
+
+    <!-- Controls & Filters -->
+    <div class="controls-card">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm theo tên khách, SĐT, địa chỉ, lời thiệp..." onkeyup="filterTable()">
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="setTab('all', this)">Tất cả (18)</button>
+        <button class="tab" onclick="setTab('morning', this)">Ca sáng (14)</button>
+        <button class="tab" onclick="setTab('afternoon', this)">Chiều & Tối (2)</button>
+        <button class="tab" onclick="setTab('special', this)">Đặc biệt / Hoàn cọc (2)</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th style="width: 50px;">STT</th>
+              <th style="width: 160px;">Khách Hàng</th>
+              <th style="width: 140px;">Số Điện Thoại</th>
+              <th style="width: 280px;">Địa Chỉ Giao Hàng</th>
+              <th style="width: 150px;">Khung Giờ</th>
+              <th style="width: 160px;">Mẫu Hoa Đặt</th>
+              <th style="width: 130px;">Tiền & Cọc</th>
+              <th style="width: 280px;">Lời Chúc Viết Thiệp</th>
+              <th style="width: 200px;">Ghi Chú Điều Phối</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr data-type="morning">
+              <td><strong>#1</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Vinh%20Bui" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Vinh Bui ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Vinh%20Bui" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1373831859151105" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Vinh Bui')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Chị Khánh</div>
+                
+              </td>
+              <td><a href="tel:0989458260" class="phone-btn">📞 0989458260</a></td>
+              <td>
+          <div class="address-text">Viện Kiểm sát nhân dân Khu vực 4, Cầu Giấy (Số 19, ngõ 11 phố Duy Tân, P. Dịch Vọng Hậu, Cầu Giấy)</div>
+          <button class="copy-btn" onclick="copyText('Viện Kiểm sát nhân dân Khu vực 4, Cầu Giấy (Số 19, ngõ 11 phố Duy Tân, P. Dịch Vọng Hậu, Cầu Giấy)')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 08:30 sáng 20/10 (Sớm nhất)</span></td>
+              <td><strong>Bó Trà hồng có nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">409,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 309k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc mừng Vợ Yêu nhân ngày 20-10, chúc Vợ Yêu luôn vui và hạnh phúc. Chồng Già!"</div>
+              <button class="copy-btn" onclick="copyText('Chúc mừng Vợ Yêu nhân ngày 20-10, chúc Vợ Yêu luôn vui và hạnh phúc. Chồng Già!')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Chuyến sớm nhất tiệm đi lúc 8h30</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#2</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Anh%20Duc%20Le" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Anh Duc Le ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Anh%20Duc%20Le" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374358139098477" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Anh Duc Le')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Anh Duc Le</div>
+                
+              </td>
+              <td><a href="tel:0337952959" class="phone-btn">📞 0337952959</a></td>
+              <td>
+          <div class="address-text">Số nhà 01, Ngõ 5, đường Đa Lộc, Đội 5, thôn Bầu, Kim Chung, Đông Anh</div>
+          <button class="copy-btn" onclick="copyText('Số nhà 01, Ngõ 5, đường Đa Lộc, Đội 5, thôn Bầu, Kim Chung, Đông Anh')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Trước 08:00 - 08:30 sáng 20/10</span></td>
+              <td><strong>Bó Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Khách không yêu cầu ghi thiệp"</div>
+              <button class="copy-btn" onclick="copyText('Khách không yêu cầu ghi thiệp')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Khách dặn giao đúng giờ vì sau đó không tiện nghe máy</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#3</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Ph%E1%BA%A1m%20V%C4%83n%20M%C6%B0%E1%BB%9Di" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Phạm Văn Mười ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Ph%E1%BA%A1m%20V%C4%83n%20M%C6%B0%E1%BB%9Di" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1373989175802040" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Phạm Văn Mười')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Phạm Văn Mười</div>
+                <div style="margin-top: 5px;"><span class="badge badge-shipping">🚚 ĐÃ SHIP - CHỜ THU TIỀN</span></div>
+              </td>
+              <td><a href="tel:0967911488" class="phone-btn">📞 0967911488</a></td>
+              <td>
+          <div class="address-text">MB Linh Đàm - BT1, Ô 4, KĐT Bắc Linh Đàm, Hoàng Mai</div>
+          <button class="copy-btn" onclick="copyText('MB Linh Đàm - BT1, Ô 4, KĐT Bắc Linh Đàm, Hoàng Mai')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 08:30 - 09:00 sáng 20/10</span></td>
+              <td><strong>Bó Trà hồng có nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">409,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 309k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Có thiệp (khách đã gửi ảnh mẫu thiệp)"</div>
+              <button class="copy-btn" onclick="copyText('Có thiệp (khách đã gửi ảnh mẫu thiệp)')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">ĐÃ SHIP HOA (08:45) - Shipper đang giao, chờ thu nốt 309k</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#4</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Huyen%20Trang%20Nguyen" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Huyen Trang Nguyen ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Huyen%20Trang%20Nguyen" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374092792458345" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Huyen Trang Nguyen')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Huyen Trang Nguyen</div>
+                
+              </td>
+              <td><a href="tel:0347286266" class="phone-btn">📞 0347286266</a></td>
+              <td>
+          <div class="address-text">Số 26 phố Nhổn, Tây Tựu, Bắc Từ Liêm</div>
+          <button class="copy-btn" onclick="copyText('Số 26 phố Nhổn, Tây Tựu, Bắc Từ Liêm')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng nay 20/10 (Đơn đêm muộn chuyển sang)</span></td>
+              <td><strong>Bó Trà hồng có nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">409,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 309k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"chúc iu dấu của tớ 20/10 vv"</div>
+              <button class="copy-btn" onclick="copyText('chúc iu dấu của tớ 20/10 vv')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Nếu gọi điện không được thì nhắn tin qua Messenger khách ra nhận</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#5</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Ng%E1%BB%8Dc%20Ph%C6%B0%C6%A1n" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Ngọc Phươn ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Ng%E1%BB%8Dc%20Ph%C6%B0%C6%A1n" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1373966372470987" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Ngọc Phươn')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Minh Ánh (0888199099) - Khách: 0981710960</div>
+                
+              </td>
+              <td><a href="tel:0888199099" class="phone-btn">📞 0888199099</a></td>
+              <td>
+          <div class="address-text">Vincom Phạm Ngọc Thạch, Đống Đa</div>
+          <button class="copy-btn" onclick="copyText('Vincom Phạm Ngọc Thạch, Đống Đa')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng 20/10</span></td>
+              <td><strong>Bó hoa thiết kế</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">454,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 454k</span>
+              <div class="cust-sub">Còn: 0k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc vợ 20/10 vui vẻ hehe"</div>
+              <button class="copy-btn" onclick="copyText('Chúc vợ 20/10 vui vẻ hehe')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">ĐÃ THANH TOÁN 100% CẢ HOA VÀ SHIP (bill TPBank 345k lúc 08:42). Shipper KHÔNG thu tiền!</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#6</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguyen%20Anh%20Tu%E1%BA%A5n" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyen Anh Tuấn ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguyen%20Anh%20Tu%E1%BA%A5n" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374439322423692" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyen Anh Tuấn')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Người nhận (037 2997663)</div>
+                
+              </td>
+              <td><a href="tel:0961277326" class="phone-btn">📞 0961277326</a></td>
+              <td>
+          <div class="address-text">Số 479 Minh Khai, Vĩnh Tuy, Hai Bà Trưng</div>
+          <button class="copy-btn" onclick="copyText('Số 479 Minh Khai, Vĩnh Tuy, Hai Bà Trưng')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 09:00 sáng 20/10</span></td>
+              <td><strong>Bó Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc e 20-10 vv hạnh phúc"</div>
+              <button class="copy-btn" onclick="copyText('Chúc e 20-10 vv hạnh phúc')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Tới nơi nhắn khách đặt thanh toán nốt xong mới gọi người nhận (0372997663)</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#7</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Tr%E1%BA%A7n%20Trung%20%C4%90%E1%BB%A9c" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Trần Trung Đức ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Tr%E1%BA%A7n%20Trung%20%C4%90%E1%BB%A9c" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374472569087034" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Trần Trung Đức')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Trần Trung Đức</div>
+                
+              </td>
+              <td><a href="tel:0969218366" class="phone-btn">📞 0969218366</a></td>
+              <td>
+          <div class="address-text">C52LK10 Geleximco, Dương Nội, Hà Đông</div>
+          <button class="copy-btn" onclick="copyText('C52LK10 Geleximco, Dương Nội, Hà Đông')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 08:30 sáng 20/10 (Ship sớm nhất)</span></td>
+              <td><strong>Bó Trà hồng có nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">409,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 309k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Không yêu cầu / Đang cập nhật"</div>
+              <button class="copy-btn" onclick="copyText('Không yêu cầu / Đang cập nhật')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Khách dặn ship sớm nhất từ 8h30</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#8</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=L%C6%B0u%20C%C3%B4ng" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Lưu Công ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=L%C6%B0u%20C%C3%B4ng" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1372986705902287" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Lưu Công')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Lưu Công</div>
+                
+              </td>
+              <td><a href="tel:0825525683" class="phone-btn">📞 0825525683</a></td>
+              <td>
+          <div class="address-text">Tòa GS1, Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm</div>
+          <button class="copy-btn" onclick="copyText('Tòa GS1, Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 10:30 trưa 20/10</span></td>
+              <td><strong>Bó hoa màu hồng có nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc bé 20/10 thật nhiều niềm vui và luôn bình yên. Cảm ơn bé vì đã yêu anh, vì đã ở lại bên anh ngay cả những lúc anh buồn nhất, mệt mỏi nhất. Có lẽ điều hạnh phúc nhất không phải là gặp được một người hoàn hảo, mà là có bé đã nắm tay anh qua những ngày không dễ dàng. Yêu bé nhiều. ❤️"</div>
+              <button class="copy-btn" onclick="copyText('Chúc bé 20/10 thật nhiều niềm vui và luôn bình yên. Cảm ơn bé vì đã yêu anh, vì đã ở lại bên anh ngay cả những lúc anh buồn nhất, mệt mỏi nhất. Có lẽ điều hạnh phúc nhất không phải là gặp được một người hoàn hảo, mà là có bé đã nắm tay anh qua những ngày không dễ dàng. Yêu bé nhiều. ❤️')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Giao đúng tòa GS1 lúc 10h30</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#9</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20Trung%20Ki%C3%AAn" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyễn Trung Kiên ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20Trung%20Ki%C3%AAn" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374104402457184" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyễn Trung Kiên')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Nguyễn Trung Kiên</div>
+                
+              </td>
+              <td><a href="tel:0398462106" class="phone-btn">📞 0398462106</a></td>
+              <td>
+          <div class="address-text">Ngõ 68 Triều Khúc, Tân Triều, Thanh Xuân</div>
+          <button class="copy-btn" onclick="copyText('Ngõ 68 Triều Khúc, Tân Triều, Thanh Xuân')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 10:30 trưa 20/10</span></td>
+              <td><strong>Bó Trà đỏ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc em bé 20/10 vui vẻ
+Vạn sự hanh thông
+Chúc cho mọi thứ đến với cậu đều là may mắn
+Cảm ơn vì những điều cậu đã mang đến
+<3"</div>
+              <button class="copy-btn" onclick="copyText('Chúc em bé 20/10 vui vẻ Vạn sự hanh thông Chúc cho mọi thứ đến với cậu đều là may mắn Cảm ơn vì những điều cậu đã mang đến <3')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Đến ngõ 68 Triều Khúc gọi khách nhận hoa</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#10</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20%C4%90%E1%BB%A9c%20M%E1%BA%A1nh" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyễn Đức Mạnh ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20%C4%90%E1%BB%A9c%20M%E1%BA%A1nh" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1370230566177901" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyễn Đức Mạnh')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Đức Mạnh Nguyễn</div>
+                
+              </td>
+              <td><span class="cust-sub">Chờ gửi SĐT</span></td>
+              <td>
+          <div class="address-text">Số 87 đường Nguyễn Chí Thanh, P. Láng Thượng, Đống Đa, Hà Nội</div>
+          <button class="copy-btn" onclick="copyText('Số 87 đường Nguyễn Chí Thanh, P. Láng Thượng, Đống Đa, Hà Nội')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng nay 20/10</span></td>
+              <td><strong>Bó Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Anh rất may mắn khi có cơ hội được quen và biết em, có lẽ là anh đã rất ấn tượng vẻ đẹp của và giọng nói của em mọi thứ khó thể quên được anh rất vui vì được làm quen và trò chuyện với em trong thời gian vừa qua, mong rằng những lần gặp gỡ của chúng ta sẽ còn nhiều điều thú vị hơn nữa ạ. Chúc mừng 20/10 em nhé, anh hy vọng 1 tình yêu đẹp sẽ bắt đầu từ một bó hoa đẹp ạ ❤️"</div>
+              <button class="copy-btn" onclick="copyText('Anh rất may mắn khi có cơ hội được quen và biết em, có lẽ là anh đã rất ấn tượng vẻ đẹp của và giọng nói của em mọi thứ khó thể quên được anh rất vui vì được làm quen và trò chuyện với em trong thời gian vừa qua, mong rằng những lần gặp gỡ của chúng ta sẽ còn nhiều điều thú vị hơn nữa ạ. Chúc mừng 20/10 em nhé, anh hy vọng 1 tình yêu đẹp sẽ bắt đầu từ một bó hoa đẹp ạ ❤️')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Đã cọc 100k MBBank lúc 08:08. Khách gửi ảnh thiệp tâm huyết, đang bổ sung số điện thoại.</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#11</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20H%C3%B9ng" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyễn Hùng ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20H%C3%B9ng" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1364442940089997" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyễn Hùng')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Vũ Hương Trà</div>
+                
+              </td>
+              <td><a href="tel:0976908518" class="phone-btn">📞 0976908518</a></td>
+              <td>
+          <div class="address-text">Số 01 ngách 99/187 Đội 5 thôn Yên Kiện, Ngọc Hồi, Thanh Trì</div>
+          <button class="copy-btn" onclick="copyText('Số 01 ngách 99/187 Đội 5 thôn Yên Kiện, Ngọc Hồi, Thanh Trì')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng nay 20/10</span></td>
+              <td><strong>Bó hoa Tỉ Muội / Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Nhân ngày 20/10, con chúc mẹ yêu luôn mạnh khỏe, trẻ đẹp, vui vẻ và hạnh phúc. Chúc mẹ mỗi ngày đều bình an, mọi điều tốt đẹp sẽ đến với mẹ. Cảm ơn mẹ đã luôn yêu thương, hy sinh và dành những điều tốt đẹp nhất cho con. Con không mong gì hơn ngoài việc mẹ luôn khỏe mạnh và ở bên con thật lâu. Con yêu mẹ! ❤️🌹"</div>
+              <button class="copy-btn" onclick="copyText('Nhân ngày 20/10, con chúc mẹ yêu luôn mạnh khỏe, trẻ đẹp, vui vẻ và hạnh phúc. Chúc mẹ mỗi ngày đều bình an, mọi điều tốt đẹp sẽ đến với mẹ. Cảm ơn mẹ đã luôn yêu thương, hy sinh và dành những điều tốt đẹp nhất cho con. Con không mong gì hơn ngoài việc mẹ luôn khỏe mạnh và ở bên con thật lâu. Con yêu mẹ! ❤️🌹')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Bó tặng mẹ, nắn nót thiệp cẩn thận; ship thỏa thuận 20k</span></td>
+            </tr>
+        
+
+            <tr data-type="night">
+              <td><strong>#12</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=L%C3%AA%20T%E1%BA%A5n%20Linh" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Lê Tấn Linh ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=L%C3%AA%20T%E1%BA%A5n%20Linh" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            
+            <button class="copy-btn-mini" onclick="copyText('Lê Tấn Linh')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Anh Linh</div>
+                
+              </td>
+              <td><a href="tel:0965566861" class="phone-btn">📞 0965566861</a></td>
+              <td>
+          <div class="address-text">Số 170 Phan Kế Bính, Ba Đình</div>
+          <button class="copy-btn" onclick="copyText('Số 170 Phan Kế Bính, Ba Đình')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-night">🌙 Đúng 20:00 tối 20/10</span></td>
+              <td><strong>Bó Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">464,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 364k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Happy Vietnamese Women's Day to the sweetest, smartest, and most wonderful girl I know. Wishing you a day filled with laughter, love, and sweet surprises. With all my love, Linh!"</div>
+              <button class="copy-btn" onclick="copyText('Happy Vietnamese Women\'s Day to the sweetest, smartest, and most wonderful girl I know. Wishing you a day filled with laughter, love, and sweet surprises. With all my love, Linh!')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Yêu cầu giao chính xác 20h00 tối</span></td>
+            </tr>
+        
+
+            <tr data-type="special">
+              <td><strong>#13</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20%C4%90%C3%ACnh%20Hi%E1%BB%87p" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyễn Đình Hiệp ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20%C4%90%C3%ACnh%20Hi%E1%BB%87p" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1371392806061677" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyễn Đình Hiệp')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Nguyễn Đình Hiệp</div>
+                
+              </td>
+              <td><span class="cust-sub">Chờ gửi SĐT</span></td>
+              <td>
+          <div class="address-text">Khách hẹn báo địa chỉ & giờ cụ thể trong ngày</div>
+          <button class="copy-btn" onclick="copyText('Khách hẹn báo địa chỉ & giờ cụ thể trong ngày')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-special">📌 Trong ngày 20/10</span></td>
+              <td><strong>Đơn hoa tươi Sophia</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">499,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 399k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"hôm nay là 20-10 ngày phụ nữ Việt Nam và cũng là ngày chúng ta chính thức chạm mốc 4 tháng bên cạnh nhau vui có buồn có giận hờn chửi nhau cũng có a mong rằng chúng ta sẽ trưởng thành hơn suy nghĩ thấu hiểu cho nhau nhiều hơn và đồng hành cùng nhau lâu dài hơn , cảm ơn e rất nhiều a chúc vợ a mãi xinh đẹp và đáng yêu . Yêu vợ a nhiều ❤️"</div>
+              <button class="copy-btn" onclick="copyText('hôm nay là 20-10 ngày phụ nữ Việt Nam và cũng là ngày chúng ta chính thức chạm mốc 4 tháng bên cạnh nhau vui có buồn có giận hờn chửi nhau cũng có a mong rằng chúng ta sẽ trưởng thành hơn suy nghĩ thấu hiểu cho nhau nhiều hơn và đồng hành cùng nhau lâu dài hơn , cảm ơn e rất nhiều a chúc vợ a mãi xinh đẹp và đáng yêu . Yêu vợ a nhiều ❤️')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Đơn hoa tươi Sophia, khách hẹn báo giờ giao</span></td>
+            </tr>
+        
+
+            <tr data-type="afternoon">
+              <td><strong>#14</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=V%C5%A9%20Xu%C3%A2n%20An" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Vũ Xuân An ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=V%C5%A9%20Xu%C3%A2n%20An" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374187209115570" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Vũ Xuân An')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Vũ Xuân An</div>
+                
+              </td>
+              <td><span class="cust-sub">Chờ gửi SĐT</span></td>
+              <td>
+          <div class="address-text">Khâm Thiên, Đống Đa</div>
+          <button class="copy-btn" onclick="copyText('Khâm Thiên, Đống Đa')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-afternoon">☀️ 18:00 tối 20/10</span></td>
+              <td><strong>Bó Trà mix</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc em 20/10 vui vẻ và hạnh phúc. Mong em luôn bình an, trưởng thành, biết yêu thương bản thân và vững vàng trước mọi chuyện trong cuộc sống. Anh mong cả hai sẽ ngày càng thấu hiểu, bao dung và cùng nhau cố gắng để có một tương lai tốt đẹp hơn. Anh không mong tình yêu lúc nào cũng hoàn hảo, chỉ mong dù có chuyện gì xảy ra, cả hai vẫn đủ chân thành để lắng nghe, đủ trưởng thành để thấu hiểu và đủ yêu thương để cùng nhau bước tiếp. ❤️"</div>
+              <button class="copy-btn" onclick="copyText('Chúc em 20/10 vui vẻ và hạnh phúc. Mong em luôn bình an, trưởng thành, biết yêu thương bản thân và vững vàng trước mọi chuyện trong cuộc sống. Anh mong cả hai sẽ ngày càng thấu hiểu, bao dung và cùng nhau cố gắng để có một tương lai tốt đẹp hơn. Anh không mong tình yêu lúc nào cũng hoàn hảo, chỉ mong dù có chuyện gì xảy ra, cả hai vẫn đủ chân thành để lắng nghe, đủ trưởng thành để thấu hiểu và đủ yêu thương để cùng nhau bước tiếp. ❤️')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Khách gửi lời chúc thiệp dài, cần xác nhận lại bill cọc</span></td>
+            </tr>
+        
+
+            <tr data-type="special" class="refund-row">
+              <td><strong>#15</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20Ki%C3%AAn%20C%C6%B0%E1%BB%9Dng" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Nguyễn Kiên Cường ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Nguy%E1%BB%85n%20Ki%C3%AAn%20C%C6%B0%E1%BB%9Dng" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1372898522577772" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Nguyễn Kiên Cường')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Nguyễn Kiên Cường (HOÀN CỌC)</div>
+                
+              </td>
+              <td><a href="tel:0834682988" class="phone-btn">📞 0834682988</a></td>
+              <td>
+          <div class="address-text">Đã lấy hoa tại 125 Bùi Xương Trạch ngày 19/10</div>
+          <button class="copy-btn" onclick="copyText('Đã lấy hoa tại 125 Bùi Xương Trạch ngày 19/10')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-special">📌 Xử lý sáng 20/10</span></td>
+              <td><strong>Đơn hoa tươi (Đã giao)</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #DC2626;">HOÀN 100,000 đ</div>
+              <div class="cust-sub">Cọc thừa chưa trừ</div>
+            </td>
+              <td><span class="cust-sub">Không</span></td>
+              <td>
+              <div style="font-size: 12px; color: #991B1B; font-weight: 600;">
+                Khách ck thừa 100k cọc. Hoàn tiền về VCB 0021000440481 (NGUYEN KIEN CUONG)
+              </div>
+              <button class="copy-btn" onclick="copyText('0021000440481')">📋 Copy STK</button>
+            </td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#16</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Huy%20Ho%C3%A0ng" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Huy Hoàng ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Huy%20Ho%C3%A0ng" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374443265756631" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Huy Hoàng')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Huy Hoàng</div>
+                
+              </td>
+              <td><a href="tel:0968861228" class="phone-btn">📞 0968861228</a></td>
+              <td>
+          <div class="address-text">TT9-3 Him Lam, Vạn Phúc, Hà Đông</div>
+          <button class="copy-btn" onclick="copyText('TT9-3 Him Lam, Vạn Phúc, Hà Đông')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng 20/10</span></td>
+              <td><strong>Bó hoa thiết kế</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">429,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 329k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Chúc mừng 20/10 Vợ yêu"</div>
+              <button class="copy-btn" onclick="copyText('Chúc mừng 20/10 Vợ yêu')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Khách gửi bill cọc lúc 08:45 20/10</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#17</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=Duy%20%C3%82y%20Vi" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Duy Ây Vi ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=Duy%20%C3%82y%20Vi" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1374492179085073" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Duy Ây Vi')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Người nhận (037 7906889)</div>
+                
+              </td>
+              <td><a href="tel:0377906889" class="phone-btn">📞 0377906889</a></td>
+              <td>
+          <div class="address-text">Ngõ 219 Trung Hòa, Cầu Giấy, Hà Nội</div>
+          <button class="copy-btn" onclick="copyText('Ngõ 219 Trung Hòa, Cầu Giấy, Hà Nội')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ 11:00 trưa nay 20/10</span></td>
+              <td><strong>Bó Trà hồng không nơ</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">389,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 289k + ship</div>
+            </td>
+              <td>
+              <div class="card-quote">"Đang cập nhật"</div>
+              <button class="copy-btn" onclick="copyText('Đang cập nhật')">📋 Copy thiệp</button>
+            </td>
+              <td><span class="note-text">Shipper đến gọi 0377906889 giao hoa; gửi STK qua Facebook để khách ck nốt 289k (người nhận không trả tiền).</span></td>
+            </tr>
+        
+
+            <tr data-type="morning">
+              <td><strong>#18</strong></td>
+              <td>
+                
+          <div><a href="https://www.facebook.com/search/people/?q=%C4%90%E1%BB%A9c%20Th%C3%A1i" target="_blank" class="cust-name-link" title="Bấm để mở trang cá nhân Facebook">Đức Thái ↗</a></div>
+          
+          <div class="cust-actions">
+            <a href="https://www.facebook.com/search/people/?q=%C4%90%E1%BB%A9c%20Th%C3%A1i" target="_blank" class="fb-link-btn" title="Mở trang cá nhân Facebook của khách trên App/Web">👤 Profile FB ↗</a>
+            <a href="https://business.facebook.com/latest/inbox/all?asset_id=947304588470503&selected_item_id=1110766108353310" target="_blank" class="fb-inbox-btn" title="Mở hộp thoại chat Meta Business Suite (Mở trên PC hoặc app Business Suite)">💬 Inbox Page ↗</a>
+            <button class="copy-btn-mini" onclick="copyText('Đức Thái')" title="Sao chép tên khách để tìm kiếm">📋</button>
+          </div>
+        
+        
+                <div class="cust-sub">Người nhận: Đức Thái</div>
+                
+              </td>
+              <td><span class="cust-sub">Chờ gửi SĐT</span></td>
+              <td>
+          <div class="address-text">Chờ gửi địa chỉ</div>
+          <button class="copy-btn" onclick="copyText('Chờ gửi địa chỉ')">📋 Copy địa chỉ</button>
+        </td>
+              <td><span class="badge badge-morning">⏰ Sáng 20/10</span></td>
+              <td><strong>Bó Trà hồng</strong></td>
+              <td>
+              <div style="font-weight: 700; color: #0F5132;">389,000 đ</div>
+              <span class="badge badge-deposit">Đã cọc 100k</span>
+              <div class="cust-sub">Còn: 289k + ship</div>
+            </td>
+              <td><span class="cust-sub">Không yêu cầu</span></td>
+              <td><span class="note-text">Đơn cọc mới tự động phát hiện từ Messenger</span></td>
+            </tr>
+        
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      Linh Florist © 2026 - Hệ thống AI Tự Vận Hành & Điều Phối Đơn Hàng 20/10 • Cập nhật lúc 09:18 ngày 20/10/2026
+    </div>
+  </div>
+
+  <script>
+    function filterTable() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#ordersTable tbody tr");
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+
+    function setTab(type, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      const rows = document.querySelectorAll("#ordersTable tbody tr");
+      rows.forEach(row => {
+        if (type === "all") {
+          row.style.display = "";
+        } else if (type === "afternoon") {
+          row.style.display = (row.dataset.type === "afternoon" || row.dataset.type === "night") ? "" : "none";
+        } else {
+          row.style.display = row.dataset.type === type ? "" : "none";
+        }
+      });
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Đã sao chép: " + text);
+      });
+    }
+  </script>
+</body>
+</html>

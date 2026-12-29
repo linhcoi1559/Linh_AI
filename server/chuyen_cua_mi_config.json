@@ -1,0 +1,143 @@
+{
+  "page_id": "1555248514786422",
+  "page_name": "Chuyện Của Mị",
+  "page_slug": "chuyencuami.eva",
+  "page_url": "https://www.facebook.com/chuyencuami.eva",
+  "pillars": [
+    "marriage_family",
+    "self_emotion",
+    "motherhood",
+    "wellness_beauty",
+    "life_wisdom",
+    "daily_touch"
+  ],
+  "daily_kpi_min": 5,
+  "daily_kpi_max": 7,
+  "pillar_kpi_max": 2,
+  "min_interval_minutes": 150,
+  "min_engagement_score": 75,
+  "scan_interval_minutes": 10,
+  "schedule_hours": [
+    8,
+    11,
+    14,
+    17,
+    20
+  ],
+  "active_start_hour": 7,
+  "active_end_hour": 23,
+  "auto_publish": true,
+  "enabled": true,
+  "telegram_chat_id": "446161379",
+  "source_pages": [
+    {
+      "slug": "afamilyvccorp",
+      "name": "AFamily Đời sống & Gia đình",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/afamilyvccorp"
+    },
+    {
+      "slug": "evavietnam",
+      "name": "Eva.vn Phụ nữ & Gia đình",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/evavietnam"
+    },
+    {
+      "slug": "congdongvnexpress",
+      "name": "VnExpress Đời sống & Tâm sự",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/congdongvnexpress"
+    },
+    {
+      "slug": "baodantridientu",
+      "name": "Báo Dân trí Đời sống",
+      "pillar": "motherhood",
+      "url": "https://www.facebook.com/baodantridientu"
+    },
+    {
+      "slug": "yannews",
+      "name": "YAN Đời sống & Gia đình",
+      "pillar": "self_emotion",
+      "url": "https://www.facebook.com/yannews"
+    },
+    {
+      "slug": "beatvn.network",
+      "name": "Beatvn Đời sống",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/beatvn.network"
+    },
+    {
+      "slug": "Theanh28",
+      "name": "Theanh28 Entertainment",
+      "pillar": "daily_touch",
+      "url": "https://www.facebook.com/Theanh28"
+    },
+    {
+      "slug": "tintucvtv24",
+      "name": "VTV24 Đời sống & Gia đình",
+      "pillar": "wellness_beauty",
+      "url": "https://www.facebook.com/tintucvtv24"
+    },
+    {
+      "slug": "baophunuvietnam",
+      "name": "Báo Phụ Nữ Việt Nam",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/baophunuvietnam"
+    },
+    {
+      "slug": "KenhthongtinEva",
+      "name": "Kênh Thông Tin Eva",
+      "pillar": "self_emotion",
+      "url": "https://www.facebook.com/KenhthongtinEva"
+    },
+    {
+      "slug": "trangngoisao.net",
+      "name": "Ngôi Sao Đời sống & Gia đình",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/trangngoisao.net"
+    },
+    {
+      "slug": "K14vn",
+      "name": "Kenh14 Đời sống & Tâm sự",
+      "pillar": "self_emotion",
+      "url": "https://www.facebook.com/K14vn"
+    },
+    {
+      "slug": "baogiadinhvaxahoi",
+      "name": "Báo Gia Đình & Xã Hội",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/baogiadinhvaxahoi"
+    },
+    {
+      "slug": "phunutoday.vn",
+      "name": "Phụ Nữ Today",
+      "pillar": "wellness_beauty",
+      "url": "https://www.facebook.com/phunutoday.vn"
+    },
+    {
+      "slug": "tamsueva.vn",
+      "name": "Tâm Sự Eva",
+      "pillar": "marriage_family",
+      "url": "https://www.facebook.com/tamsueva.vn"
+    },
+    {
+      "slug": "hoichiemtamsu",
+      "name": "Hội Chị Em Tâm Sự",
+      "pillar": "motherhood",
+      "url": "https://www.facebook.com/hoichiemtamsu"
+    },
+    {
+      "slug": "Spiderum",
+      "name": "Spiderum Tâm lý & Chữa lành",
+      "pillar": "life_wisdom",
+      "url": "https://www.facebook.com/Spiderum"
+    },
+    {
+      "slug": "NeuConfessions",
+      "name": "NEU Confessions Tâm sự Tình yêu",
+      "pillar": "daily_touch",
+      "url": "https://www.facebook.com/NeuConfessions"
+    }
+  ],
+  "daily_min_video_reels": 8
+}

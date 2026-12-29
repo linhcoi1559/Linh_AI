@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nova AI Transformation - HyperFrames Chapter Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 300px;
+      overflow: hidden;
+      background: #000000;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 300px;
+      overflow: hidden;
+      background: #000000;
+    }
+    .card {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 24px;
+      height: 244px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(9, 14, 28, 0.96) 100%);
+      border: 2.5px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      padding: 26px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(-28px) scale(0.95);
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+    .card.gold { border-color: rgba(251, 191, 36, 0.85); }
+    .card.emerald { border-color: rgba(16, 185, 129, 0.85); }
+    .card.rose { border-color: rgba(244, 63, 94, 0.85); }
+    .card.purple { border-color: rgba(168, 85, 247, 0.85); }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+    }
+    .card.gold .badge { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .card.emerald .badge { background: linear-gradient(90deg, #059669, #10b981); }
+    .card.rose .badge { background: linear-gradient(90deg, #e11d48, #f43f5e); }
+    .card.purple .badge { background: linear-gradient(90deg, #7e22ce, #a855f7); }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+    .tag-right {
+      font-size: 19px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+    .title {
+      font-size: 37px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.18;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .sub {
+      font-size: 24px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.25;
+    }
+    .prog-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .prog-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+    }
+    .card.gold .prog-bar { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .card.emerald .prog-bar { background: linear-gradient(90deg, #34d399, #10b981); }
+    .card.rose .prog-bar { background: linear-gradient(90deg, #fb7185, #f43f5e); }
+    .card.purple .prog-bar { background: linear-gradient(90deg, #c084fc, #a855f7); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="32.0" data-width="1080" data-height="300" data-fps="30">
+    <!-- Card 1 (0-4s) -->
+    <div class="card gold" id="c1">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>CỘT MỐC 01.11 // TUYÊN BỐ CHUYỂN ĐỔI</div>
+        <div class="tag-right">NOVA MEDIA × AI</div>
+      </div>
+      <div class="title">TỪ BỎ MÔ HÌNH AGENCY TRUYỀN THỐNG</div>
+      <div class="sub">Chuyển mình thành Đơn vị Giải pháp Marketing &amp; Công nghệ AI trọn gói</div>
+      <div class="prog-track"><div class="prog-bar" id="p1"></div></div>
+    </div>
+
+    <!-- Card 2 (4-8s) -->
+    <div class="card rose" id="c2">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>GÓC NHÌN 10 NĂM // BÀI TOÁN DOANH NGHIỆP</div>
+        <div class="tag-right">INSIGHT THỰC TẾ</div>
+      </div>
+      <div class="title">DỊCH VỤ RỜI RẠC KHÔNG TẠO ĐỘT PHÁ DÀI HẠN</div>
+      <div class="sub">Quay lẻ video, xây kênh hay chạy Ads đơn thuần khó tối ưu chi phí &amp; doanh thu</div>
+      <div class="prog-track"><div class="prog-bar" id="p2"></div></div>
+    </div>
+
+    <!-- Card 3 (8-12s) -->
+    <div class="card" id="c3">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>2 NĂM R&amp;D // BỘ NÃO DOANH NGHIỆP</div>
+        <div class="tag-right">NOVA AI BRAIN</div>
+      </div>
+      <div class="title">SỰ RA ĐỜI CỦA HỆ SINH THÁI NOVA AI</div>
+      <div class="sub">Phòng Công nghệ AI nội bộ huấn luyện bộ não AI chuyên biệt cho doanh nghiệp</div>
+      <div class="prog-track"><div class="prog-bar" id="p3"></div></div>
+    </div>
+
+    <!-- Card 4 (12-16s) -->
+    <div class="card emerald" id="c4">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>TÍNH NĂNG #01 // AUTO CHANNEL ENGINE</div>
+        <div class="tag-right">FANPAGE • YOUTUBE • TIKTOK</div>
+      </div>
+      <div class="title">TỰ ĐỘNG HÓA XÂY &amp; QUẢN TRỊ KÊNH ĐA NỀN TẢNG</div>
+      <div class="sub">Lấy source từ Drive, gắn Frame/Logo thương hiệu &amp; đăng bài bám sát KPI View/Follow</div>
+      <div class="prog-track"><div class="prog-bar" id="p4"></div></div>
+    </div>
+
+    <!-- Card 5 (16-20s) -->
+    <div class="card gold" id="c5">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>TÍNH NĂNG #02 // AI SALE ONLINE 24/7</div>
+        <div class="tag-right">AUTO INBOX &amp; CLOSING</div>
+      </div>
+      <div class="title">AI TRỰC PAGE, TƯ VẤN &amp; CHỐT ĐƠN TỰ ĐỘNG</div>
+      <div class="sub">Học sản phẩm, đọc hiểu toàn bộ lịch sử hội thoại thực tế để chốt đơn như Sale thật</div>
+      <div class="prog-track"><div class="prog-bar" id="p5"></div></div>
+    </div>
+
+    <!-- Card 6 (20-24s) -->
+    <div class="card purple" id="c6">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>TÍNH NĂNG #03 // ADS METRICS HUB</div>
+        <div class="tag-right">META ADS GUARD</div>
+      </div>
+      <div class="title">PHÂN TÍCH META ADS &amp; CẢNH BÁO RỦI RO TỨC THÌ</div>
+      <div class="sub">Báo cáo tối ưu CPR/Chuyển đổi &amp; phát hiện ngay khi nhân sự chạy Page lạ, bài lạ</div>
+      <div class="prog-track"><div class="prog-bar" id="p6"></div></div>
+    </div>
+
+    <!-- Card 7 (24-28s) -->
+    <div class="card" id="c7">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>TÍNH NĂNG #04 &amp; #05 // WEB &amp; VIDEO FACTORY</div>
+        <div class="tag-right">SHOPIFY • 3D • KOC AI</div>
+      </div>
+      <div class="title">TỰ ĐỘNG DỰNG LANDING PAGE, SHOPIFY &amp; VIDEO AI</div>
+      <div class="sub">Thiết kế Web gắn Pixel, lập Store Shopify &amp; xưởng sản xuất Video 3D, Bản tin, KOC AI</div>
+      <div class="prog-track"><div class="prog-bar" id="p7"></div></div>
+    </div>
+
+    <!-- Card 8 (28-32s) -->
+    <div class="card emerald" id="c8">
+      <div class="badge-row">
+        <div class="badge"><span class="dot"></span>KỶ NGUYÊN MỚI // ĐỒNG HÀNH TRỌN GÓI 24/7</div>
+        <div class="tag-right">SPECIAL OFFER</div>
+      </div>
+      <div class="title">GIẢI PHÁP MARKETING × AI TOÀN DIỆN CHO DOANH NGHIỆP</div>
+      <div class="sub">Tối ưu chi phí nhân sự, tăng tỷ lệ chốt đơn &amp; Ưu đãi đặc biệt khi đăng ký trải nghiệm</div>
+      <div class="prog-track"><div class="prog-bar" id="p8"></div></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    for (let i = 1; i <= 8; i++) {
+      const start = (i - 1) * 4.0;
+      const cid = "#c" + i;
+      const pid = "#p" + i;
+      tl.fromTo(cid,
+        { opacity: 0, y: -28, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1.0, duration: 0.42, ease: "back.out(1.4)" },
+        start + 0.05
+      );
+      tl.fromTo(pid,
+        { width: "0%" },
+        { width: "100%", duration: 3.3, ease: "none" },
+        start + 0.25
+      );
+      tl.to(cid,
+        { opacity: 0, y: -18, scale: 0.97, duration: 0.32, ease: "power2.in" },
+        start + 3.62
+      );
+    }
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

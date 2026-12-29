@@ -1,0 +1,79 @@
+{"ts": "2026-11-11T16:12:29", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_list", "raw_chars": 2348, "sent_chars": 2348, "shape": "off"}
+{"ts": "2026-11-11T16:13:35", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1205, "sent_chars": 1205, "shape": "off", "small_calls": 1, "small_chars": 784}
+{"ts": "2026-11-11T16:13:38", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_messages", "raw_chars": 1794, "sent_chars": 1794, "shape": "off"}
+{"ts": "2026-11-11T17:09:45", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3072, "sent_chars": 3072, "shape": "off", "small_calls": 2, "small_chars": 88}
+{"ts": "2026-11-11T22:00:25", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 13, "small_chars": 1622}
+{"ts": "2026-11-11T22:00:39", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 2822, "sent_chars": 2822, "shape": "off", "small_calls": 1, "small_chars": 217}
+{"ts": "2026-11-11T22:13:01", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1290, "sent_chars": 1290, "shape": "off", "small_calls": 6, "small_chars": 1313}
+{"ts": "2026-11-11T22:13:53", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off"}
+{"ts": "2026-11-11T22:13:57", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 1447, "sent_chars": 1447, "shape": "off"}
+{"ts": "2026-11-12T11:24:22", "conn_id": "javis-view", "label": "result_view", "tool": "javis_memory", "raw_chars": 0, "sent_chars": 141, "shape": "query"}
+{"ts": "2026-11-12T12:06:15", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 1, "small_chars": 52}
+{"ts": "2026-11-12T12:11:56", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3273, "sent_chars": 3273, "shape": "off"}
+{"ts": "2026-11-12T17:08:09", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 0, "shape": "raw"}
+{"ts": "2026-11-12T17:08:09", "conn_id": "javis-view", "label": "result_view", "tool": "lark__im_v1_chat_list", "raw_chars": 0, "sent_chars": 482, "shape": "query"}
+{"ts": "2026-11-12T17:08:11", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off"}
+{"ts": "2026-11-12T21:47:32", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 2943, "sent_chars": 2943, "shape": "off", "small_calls": 18, "small_chars": 1200}
+{"ts": "2026-11-12T22:17:06", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 2943, "sent_chars": 2943, "shape": "off", "small_calls": 3, "small_chars": 317}
+{"ts": "2026-11-12T22:18:33", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 2, "small_chars": 88}
+{"ts": "2026-11-12T22:20:12", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 2, "small_chars": 634}
+{"ts": "2026-11-13T12:01:31", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off"}
+{"ts": "2026-11-13T12:01:34", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_list", "raw_chars": 12483, "sent_chars": 12483, "shape": "off", "small_calls": 1, "small_chars": 156}
+{"ts": "2026-11-13T12:03:59", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 1, "small_chars": 1131}
+{"ts": "2026-11-13T12:28:08", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1795, "sent_chars": 1795, "shape": "off", "small_calls": 2, "small_chars": 61}
+{"ts": "2026-11-13T13:24:22", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1954, "sent_chars": 1954, "shape": "off", "small_calls": 4, "small_chars": 229}
+{"ts": "2026-11-13T15:25:07", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_history", "raw_chars": 10050, "sent_chars": 10050, "shape": "off", "small_calls": 4, "small_chars": 343}
+{"ts": "2026-11-13T17:00:55", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 6, "small_chars": 307}
+{"ts": "2026-11-13T17:01:28", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 2598, "sent_chars": 2598, "shape": "off", "small_calls": 2, "small_chars": 428}
+{"ts": "2026-11-13T17:03:26", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 3, "small_chars": 360}
+{"ts": "2026-11-13T17:11:44", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 11909, "sent_chars": 11909, "shape": "off"}
+{"ts": "2026-11-13T19:37:35", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 9043, "sent_chars": 9043, "shape": "off", "small_calls": 4, "small_chars": 1115}
+{"ts": "2026-11-13T19:37:39", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 11172, "sent_chars": 11172, "shape": "off"}
+{"ts": "2026-11-13T19:37:48", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 2267, "sent_chars": 2267, "shape": "off"}
+{"ts": "2026-11-13T22:00:49", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 23, "small_chars": 1991}
+{"ts": "2026-11-13T22:00:59", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_list", "raw_chars": 11143, "sent_chars": 11143, "shape": "off", "small_calls": 3, "small_chars": 604}
+{"ts": "2026-11-13T22:18:43", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 2, "small_chars": 1057}
+{"ts": "2026-11-13T22:18:50", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3836, "sent_chars": 3836, "shape": "off"}
+{"ts": "2026-11-13T22:30:09", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 9043, "sent_chars": 9043, "shape": "off", "small_calls": 2, "small_chars": 158}
+{"ts": "2026-11-13T22:30:45", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 1611, "sent_chars": 1611, "shape": "off", "small_calls": 1, "small_chars": 91}
+{"ts": "2026-11-14T12:03:06", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off"}
+{"ts": "2026-11-14T12:03:21", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 10755, "sent_chars": 10755, "shape": "off", "small_calls": 1, "small_chars": 217}
+{"ts": "2026-11-14T17:09:23", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3035, "sent_chars": 3035, "shape": "off", "small_calls": 1, "small_chars": 44}
+{"ts": "2026-11-14T22:06:22", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3189, "sent_chars": 3189, "shape": "off", "small_calls": 1, "small_chars": 44}
+{"ts": "2026-11-14T22:25:23", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 3303, "sent_chars": 3303, "shape": "off"}
+{"ts": "2026-11-15T12:09:36", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 9440, "sent_chars": 9440, "shape": "off", "small_calls": 2, "small_chars": 155}
+{"ts": "2026-11-15T22:01:18", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 8, "small_chars": 555}
+{"ts": "2026-11-15T22:01:28", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_list", "raw_chars": 25310, "sent_chars": 25310, "shape": "off"}
+{"ts": "2026-11-15T22:01:45", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 10368, "sent_chars": 10368, "shape": "off"}
+{"ts": "2026-11-16T01:04:42", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 1266, "sent_chars": 1266, "shape": "off", "small_calls": 6, "small_chars": 452}
+{"ts": "2026-11-16T01:16:34", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 1266, "sent_chars": 1266, "shape": "off"}
+{"ts": "2026-11-16T07:23:58", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 2244, "sent_chars": 2244, "shape": "off", "small_calls": 15, "small_chars": 1019}
+{"ts": "2026-11-16T10:04:52", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1663, "sent_chars": 1663, "shape": "off", "small_calls": 7, "small_chars": 536}
+{"ts": "2026-11-16T11:21:00", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 1665, "sent_chars": 1665, "shape": "off", "small_calls": 4, "small_chars": 199}
+{"ts": "2026-11-16T11:22:58", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_messages", "raw_chars": 6792, "sent_chars": 6792, "shape": "off", "small_calls": 3, "small_chars": 594}
+{"ts": "2026-11-16T12:02:25", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 2581, "sent_chars": 2581, "shape": "off", "small_calls": 1, "small_chars": 211}
+{"ts": "2026-11-16T12:07:42", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 2889, "sent_chars": 2889, "shape": "off", "small_calls": 5, "small_chars": 799}
+{"ts": "2026-11-16T12:17:17", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_list_threads", "raw_chars": 2969, "sent_chars": 2969, "shape": "off", "small_calls": 2, "small_chars": 68}
+{"ts": "2026-11-16T15:49:37", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 2955, "sent_chars": 2955, "shape": "off", "small_calls": 18, "small_chars": 2399}
+{"ts": "2026-11-16T15:49:50", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 1450, "sent_chars": 1450, "shape": "off", "small_calls": 1, "small_chars": 44}
+{"ts": "2026-11-16T15:49:55", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_messages", "raw_chars": 2926, "sent_chars": 2926, "shape": "off"}
+{"ts": "2026-11-16T17:01:14", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 5, "small_chars": 1537}
+{"ts": "2026-11-16T17:06:15", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 4, "small_chars": 1051}
+{"ts": "2026-11-16T17:06:40", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 1297, "sent_chars": 1297, "shape": "off", "small_calls": 1, "small_chars": 211}
+{"ts": "2026-11-16T21:10:40", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_history", "raw_chars": 4644, "sent_chars": 4644, "shape": "off", "small_calls": 9, "small_chars": 475}
+{"ts": "2026-11-16T21:10:42", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_history", "raw_chars": 5367, "sent_chars": 5367, "shape": "off"}
+{"ts": "2026-11-16T21:10:43", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_history", "raw_chars": 2573, "sent_chars": 2573, "shape": "off"}
+{"ts": "2026-11-16T21:10:44", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_history", "raw_chars": 3486, "sent_chars": 3486, "shape": "off"}
+{"ts": "2026-11-16T21:10:46", "conn_id": "420e5f8958cc", "label": "Mỹ Linh", "tool": "zalo_get_history", "raw_chars": 2745, "sent_chars": 2745, "shape": "off"}
+{"ts": "2026-11-16T21:10:48", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_history", "raw_chars": 3992, "sent_chars": 3992, "shape": "off"}
+{"ts": "2026-11-16T21:15:54", "conn_id": "e16bf69441fa", "label": "Tracky Nguyen", "tool": "zalo_get_messages", "raw_chars": 5889, "sent_chars": 5889, "shape": "off", "small_calls": 2, "small_chars": 181}
+{"ts": "2026-11-16T22:00:54", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_chat_list", "raw_chars": 2284, "sent_chars": 2284, "shape": "off", "small_calls": 2, "small_chars": 74}
+{"ts": "2026-11-16T22:01:01", "conn_id": "b49e940a8591", "label": "Lark MYB Media", "tool": "im_v1_message_create", "raw_chars": 2663, "sent_chars": 2663, "shape": "off"}
+{"ts": "2026-12-04T21:58:57", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 8024, "sent_chars": 6310, "shape": "table"}
+{"ts": "2026-12-04T22:04:50", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 8582, "sent_chars": 6030, "shape": "table", "small_calls": 1, "small_chars": 31}
+{"ts": "2026-12-04T22:10:57", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 8368, "sent_chars": 5855, "shape": "table", "small_calls": 1, "small_chars": 31}
+{"ts": "2026-12-04T22:16:56", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 5649, "sent_chars": 5649, "shape": "same", "small_calls": 1, "small_chars": 31}
+{"ts": "2026-12-05T01:13:23", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 1331, "sent_chars": 1331, "shape": "same", "small_calls": 21, "small_chars": 7090}
+{"ts": "2026-12-05T01:35:28", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 4313, "sent_chars": 4313, "shape": "same", "small_calls": 4, "small_chars": 1140}
+{"ts": "2026-12-05T01:40:58", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 1446, "sent_chars": 1446, "shape": "same", "small_calls": 1, "small_chars": 30}
+{"ts": "2026-12-05T01:57:31", "conn_id": "b0cb0ea8ce3a", "label": "Nguyễn Diệu Linh", "tool": "zalo_get_messages", "raw_chars": 1310, "sent_chars": 1310, "shape": "same", "small_calls": 5, "small_chars": 1327}

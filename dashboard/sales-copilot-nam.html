@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA AI Sales Copilot &amp; CRM — Hệ Thống Page Nguyễn Hải Nam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; }
+    .topbar { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 20px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .topbar h1 { margin: 0; font-size: 1.35rem; font-weight: 800; }
+    .topbar p { margin: 4px 0 0 0; color: #94a3b8; font-size: 0.9rem; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .top-actions a { padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; text-decoration: none; }
+    .btn-gsheet { background: #16a34a; color: #fff; }
+    .btn-xlsx { background: #ffffff; color: #0f172a; }
+    .container { max-width: 1600px; margin: 20px auto; padding: 0 20px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; border-radius: 12px; padding: 16px 20px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .kpi-card .num { font-size: 1.75rem; font-weight: 800; color: #0f172a; }
+    .kpi-card .lbl { font-size: 0.85rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+    .table-card { background: #fff; border-radius: 14px; border: 1px solid #cbd5e1; overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { background: #0f172a; color: #fff; padding: 12px 12px; text-align: left; font-weight: 700; white-space: nowrap; }
+    td { padding: 12px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tr:hover td { background: #f8fafc; }
+    .mono { font-family: monospace; font-weight: 700; color: #334155; }
+    .page-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 0.78rem; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 0.78rem; }
+    .badge-hot { background: #fee2e2; color: #991b1b; }
+    .badge-warm { background: #fef3c7; color: #92400e; }
+    .badge-cold { background: #dbeafe; color: #1e40af; }
+    .phone-yes { color: #15803d; font-weight: 800; background: #dcfce7; padding: 3px 8px; border-radius: 6px; }
+    .phone-no { color: #94a3b8; font-size: 0.8rem; }
+    .msg-cell { max-width: 240px; color: #334155; line-height: 1.45; }
+    .followup-pill { display: inline-block; font-size: 0.8rem; font-weight: 600; color: #0f172a; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 8px; }
+    .copilot-cell { min-width: 340px; max-width: 420px; background: #f0fdf4; }
+    .copilot-text { color: #065f46; line-height: 1.45; font-size: 0.86rem; }
+    .btn-copy { border: 1px solid #16a34a; background: #fff; color: #15803d; border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-inbox { background: #2563eb; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>🤖 NOVA AI SALES COPILOT &amp; LEAD HUB — HỆ THỐNG PAGE NGUYỄN HẢI NAM</h1>
+      <p>Tập trung dữ liệu · Loại trùng · Chấm điểm Lead · Gợi ý tư vấn cho Sale · Nhắc Follow-up · AI Customer Care</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn-gsheet" href="https://docs.google.com/spreadsheets/d/1Ds1Z6JLNTRiJEC2wC0aILZtpj9_9_Tgx6Frw2hfPqYg/edit" target="_blank">📊 Mở Google Sheet Live</a>
+      <a class="btn-xlsx" href="/static/NOVA_AI_Sales_Copilot_NguyenHaiNam.xlsx" download>⬇️ Tải File Google Sheets (.xlsx 4 Tab)</a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="lbl">Tổng Lead (Đã Khử Trùng)</div><div class="num">54</div></div>
+      <div class="kpi-card"><div class="lbl">Lead HOT 🔥 &amp; WARM ⚡</div><div class="num" style="color:#dc2626">9 Hot / 6 Warm</div></div>
+      <div class="kpi-card"><div class="lbl">Đã Bóc Tách SĐT</div><div class="num" style="color:#16a34a">10 SĐT</div></div>
+      <div class="kpi-card"><div class="lbl">Khách Nhắn Cuối Chờ Trả Lời</div><div class="num" style="color:#d97706">8 Lead</div></div>
+      <div class="kpi-card"><div class="lbl">Cụm Page Kết Nối</div><div class="num" style="color:#2563eb">5 Pages NHN</div></div>
+    </div>
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Cập Nhật</th>
+              <th>Nguồn Page</th>
+              <th>Khách Hàng &amp; Team</th>
+              <th>SĐT</th>
+              <th>Dịch Vụ / Ngành Hàng</th>
+              <th>Tin Nhắn Khách Hỏi</th>
+              <th>Điểm &amp; Phễu</th>
+              <th>Nhắc Follow-Up</th>
+              <th>🤖 NOVA AI Sales Copilot (Gợi Ý Tư Vấn Cho Sale)</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-001</td>
+          <td>11/10/2026 12:03</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Người dùng Facebook</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0785584887</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Beauty / Salon Tóc / Spa</small></td>
+          <td class="msg-cell">0785584887</td>
+          <td style="text-align:center"><span class="badge badge-hot">98đ · HOT 🔥</span><br><small style="color:#64748b">3. Đã lấy SĐT / Chờ chốt đơn</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0785584887 ngay. Tin nhắn mở lời Zalo: 'Em chào anh/chị, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi anh/chị 3 mẫu Sản Xuất Video AI thực tế ngành Beauty / Salon Tóc / Spa kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0785584887 ngay. Tin nhắn mở lời Zalo: &#39;Em chào anh/chị, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi anh/chị 3 mẫu Sản Xuất Video AI thực tế ngành Beauty / Salon Tóc / Spa kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1825308472228251/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-002</td>
+          <td>08/10/2026 15:58</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Quang Văn</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0586652862</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Beauty / Salon Tóc / Spa</small></td>
+          <td class="msg-cell">Em gọi trực tiếp cho a số này nhé</td>
+          <td style="text-align:center"><span class="badge badge-hot">98đ · HOT 🔥</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0586652862 ngay. Tin nhắn mở lời Zalo: 'Em chào Quang Văn, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Quang Văn 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Beauty / Salon Tóc / Spa kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0586652862 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Quang Văn, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Quang Văn 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Beauty / Salon Tóc / Spa kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1817275519698213/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-003</td>
+          <td>05/10/2026 16:25</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Đặng Duy Phương</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0373512292</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Tài Chính / Ngân Hàng</small></td>
+          <td class="msg-cell">0373512292</td>
+          <td style="text-align:center"><span class="badge badge-hot">98đ · HOT 🔥</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0373512292 ngay. Tin nhắn mở lời Zalo: 'Em chào Đặng Duy Phương, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Đặng Duy Phương 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Tài Chính / Ngân Hàng kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0373512292 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Đặng Duy Phương, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Đặng Duy Phương 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Tài Chính / Ngân Hàng kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1820986049327160/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-004</td>
+          <td>03/10/2026 21:12</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Phan Hà</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0987835416</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Sách & Giáo Dục</small></td>
+          <td class="msg-cell">0987835416</td>
+          <td style="text-align:center"><span class="badge badge-hot">98đ · HOT 🔥</span><br><small style="color:#64748b">3. Đã lấy SĐT / Chờ chốt đơn</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0987835416 ngay. Tin nhắn mở lời Zalo: 'Em chào Phan Hà, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Phan Hà 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Sách & Giáo Dục kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0987835416 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Phan Hà, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Phan Hà 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Sách & Giáo Dục kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1819362659489499/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-005</td>
+          <td>26/10/2026 14:52</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Loc Hoang</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0944424333</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Nếu làm vi deo thứ 2 thì giá thế nào</td>
+          <td style="text-align:center"><span class="badge badge-hot">90đ · HOT 🔥</span><br><small style="color:#64748b">4. Mua lại / Upsell</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chị Loc Hoang ơi, vì mình đã làm video đầu tiên bên em nên từ video thứ 2 bên em ưu đãi giảm ngay 30% chi phí sản xuất ạ. Chị muốn làm tiếp chủ đề gì để em bảo các bạn biên kịch lên sườn nội dung gửi qua Zalo cho chị duyệt luôn nhé ạ?</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chị Loc Hoang ơi, vì mình đã làm video đầu tiên bên em nên từ video thứ 2 bên em ưu đãi giảm ngay 30% chi phí sản xuất ạ. Chị muốn làm tiếp chủ đề gì để em bảo các bạn biên kịch lên sườn nội dung gửi qua Zalo cho chị duyệt luôn nhé ạ?');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1840783204014111/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-006</td>
+          <td>08/10/2026 15:57</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Thanh Duy</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0902794118</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Dạ</td>
+          <td style="text-align:center"><span class="badge badge-hot">90đ · HOT 🔥</span><br><small style="color:#64748b">3. Đã lấy SĐT / Chờ chốt đơn</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0902794118 ngay. Tin nhắn mở lời Zalo: 'Em chào Thanh Duy, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Thanh Duy 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0902794118 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Thanh Duy, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Thanh Duy 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1812083786884053/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-007</td>
+          <td>07/10/2026 23:28</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Nguyễn Hoàng Phuc</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0907841410</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">0907841410 zl</td>
+          <td style="text-align:center"><span class="badge badge-hot">90đ · HOT 🔥</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0907841410 ngay. Tin nhắn mở lời Zalo: 'Em chào Nguyễn Hoàng Phuc, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Nguyễn Hoàng Phuc 3 mẫu Sản Xuất Video AI thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0907841410 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Nguyễn Hoàng Phuc, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Nguyễn Hoàng Phuc 3 mẫu Sản Xuất Video AI thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822654739160291/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-008</td>
+          <td>27/08/2026 09:06</td>
+          <td><span class="page-tag">Page Học AI Cùng NHN</span></td>
+          <td><strong>Tấn Bình</strong><br><small style="color:#64748b">Team Tư Vấn AI Academy</small></td>
+          <td><span class="phone-yes">0917529327</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">0917529327</td>
+          <td style="text-align:center"><span class="badge badge-hot">90đ · HOT 🔥</span><br><small style="color:#64748b">3. Đã lấy SĐT / Chờ chốt đơn</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0917529327 ngay. Tin nhắn mở lời Zalo: 'Em chào Tấn Bình, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Tấn Bình 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0917529327 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Tấn Bình, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Tấn Bình 3 mẫu Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC) thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/1294822267042271/inbox/1338728409318323/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="HOT 🔥">
+          <td class="mono">NHN-009</td>
+          <td>05/09/2025 06:42</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Xuan Kieu</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-yes">8643734462</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Kim cần tư vấn về quảng cáo</td>
+          <td style="text-align:center"><span class="badge badge-hot">90đ · HOT 🔥</span><br><small style="color:#64748b">3. Đã lấy SĐT / Chờ chốt đơn</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 8643734462 ngay. Tin nhắn mở lời Zalo: 'Em chào Xuan Kieu, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Xuan Kieu 3 mẫu Chạy Quảng Cáo Performance thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 8643734462 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Xuan Kieu, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Xuan Kieu 3 mẫu Chạy Quảng Cáo Performance thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2940927182963506/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-010</td>
+          <td>08/10/2026 15:55</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Mực Miền Tây</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-yes">0337411892</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">0337411892</td>
+          <td style="text-align:center"><span class="badge badge-warm">70đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">📞 Gọi / Kết bạn Zalo chốt đơn trong 24h</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Chủ động kết bạn Zalo số 0337411892 ngay. Tin nhắn mở lời Zalo: 'Em chào Mực Miền Tây, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Mực Miền Tây 3 mẫu Sản Xuất Video AI thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.'</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Chủ động kết bạn Zalo số 0337411892 ngay. Tin nhắn mở lời Zalo: &#39;Em chào Mực Miền Tây, em từ đội ngũ anh Nguyễn Hải Nam (Nova) kết nối từ Fanpage sang ạ. Em gửi Mực Miền Tây 3 mẫu Sản Xuất Video AI thực tế ngành Doanh Nghiệp SME / Kinh Doanh Online kèm bảng dự toán chi phí tối ưu nhất nhé ạ.&#39;');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1807914203967678/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-011</td>
+          <td>11/10/2026 21:45</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Nguyễn Thị Huệ</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Bất Động Sản</small></td>
+          <td class="msg-cell">Bds ạ</td>
+          <td style="text-align:center"><span class="badge badge-warm">55đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Bất Động Sản của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Thị Huệ cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Bất Động Sản kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Bất Động Sản của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Thị Huệ cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Bất Động Sản kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1825284655563966/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-012</td>
+          <td>11/10/2026 21:47</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Thu Nguyễn</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Setup Sàn & TikTok Ads</strong><br><small style="color:#475569">Sách & Giáo Dục</small></td>
+          <td class="msg-cell">Bên anh nhận hỗ trợ không ạ</td>
+          <td style="text-align:center"><span class="badge badge-warm">55đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Setup Sàn & TikTok Ads cho ngành Sách & Giáo Dục (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thu Nguyễn cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Setup Sàn & TikTok Ads cho ngành Sách & Giáo Dục (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thu Nguyễn cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/3139899966399559/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-013</td>
+          <td>10/10/2026 15:54</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Minh Ngọc Phan</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Tài Chính / Ngân Hàng</small></td>
+          <td class="msg-cell">Em bên mảng ngân hàng</td>
+          <td style="text-align:center"><span class="badge badge-warm">55đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Tài Chính / Ngân Hàng của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Minh Ngọc Phan cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Tài Chính / Ngân Hàng kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Tài Chính / Ngân Hàng của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Minh Ngọc Phan cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Tài Chính / Ngân Hàng kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1825458082213290/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-014</td>
+          <td>24/05/2023 12:34</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Linh My Nguyen</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Bất Động Sản</small></td>
+          <td class="msg-cell">Target các đối tượng từ 25-55 tuổi, quan tâm kiến trúc, nội thất, nhà, xe hơi, bất động sản, ....</td>
+          <td style="text-align:center"><span class="badge badge-warm">55đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Bất Động Sản (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Linh My Nguyen cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Bất Động Sản (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Linh My Nguyen cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2232916730431225/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="WARM ⚡">
+          <td class="mono">NHN-015</td>
+          <td>10/03/2023 10:21</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Raymond Lâm</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Workshop & Đào Tạo AI</strong><br><small style="color:#475569">Thời Trang & Bán Lẻ</small></td>
+          <td class="msg-cell">Hi</td>
+          <td style="text-align:center"><span class="badge badge-warm">55đ · WARM ⚡</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ em gửi Raymond Lâm lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Raymond Lâm cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ em gửi Raymond Lâm lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Raymond Lâm cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/1392401464482760/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-016</td>
+          <td>11/10/2026 21:47</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Nam Nguyên</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Nông Nghiệp & Thực Phẩm</small></td>
+          <td class="msg-cell">Mình muốn giúp quảng cáo vê lợn Sinh sản,lợn giống và lợn đực giống khai thác tinh để bán cho bà con</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Nông Nghiệp & Thực Phẩm (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nam Nguyên cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Nông Nghiệp & Thực Phẩm (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nam Nguyên cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/3266252750430946/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-017</td>
+          <td>03/10/2026 14:34</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Nguyễn Khánh</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Dịch vụ làm video ai a</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Khánh cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Khánh cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1819039326188499/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-018</td>
+          <td>10/07/2025 10:26</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Nam The</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Dịch Vụ Pháp Lý</small></td>
+          <td class="msg-cell">Anh cho em hỏi bên mình có  nhận quảng cáo dịch vụ pháp lý ko ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Dịch Vụ Pháp Lý (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nam The cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Dịch Vụ Pháp Lý (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nam The cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2883853812004177/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-019</td>
+          <td>03/12/2024 11:23</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Lương Phạm Ngọc Lâm</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Okie</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Lương Phạm Ngọc Lâm cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Lương Phạm Ngọc Lâm cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/1368500403539533/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-020</td>
+          <td>19/03/2024 13:07</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Huynh's Huynh</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Gói nào vừa vừa tiền ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Huynh's Huynh cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Huynh&#39;s Huynh cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2444775982578631/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-021</td>
+          <td>07/08/2023 11:49</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Quyen Thi Le Nguyen</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Workshop & Đào Tạo AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Bên em cò n làm ảnh vs viết bài ko</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ em gửi Quyen Thi Le Nguyen lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Quyen Thi Le Nguyen cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ em gửi Quyen Thi Le Nguyen lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Quyen Thi Le Nguyen cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/1334530456936528/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-022</td>
+          <td>07/08/2023 11:47</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Phạm Thị Hồng Nan</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Quảng Cáo Zalo & Đa Kênh</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">gói dịch vụ quảng cáo nào v ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Phạm Thị Hồng Nan cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Phạm Thị Hồng Nan cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2274875862901978/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-023</td>
+          <td>08/05/2023 19:09</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Vũ Đức Quang</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">cho mình biết chi phí</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vũ Đức Quang cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vũ Đức Quang cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2221539874902244/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-024</td>
+          <td>10/03/2023 10:22</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Thao Thi Thu Luong</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Quảng Cáo Zalo & Đa Kênh</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Tôi có câu hỏi. Bạn có thể trợ giúp không?</td>
+          <td style="text-align:center"><span class="badge badge-cold">45đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thao Thi Thu Luong cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thao Thi Thu Luong cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/1435744900148416/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-025</td>
+          <td>10/10/2026 21:18</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Khởi Trần</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Vâng</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Khởi Trần cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Khởi Trần cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1825485235543908/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-026</td>
+          <td>07/10/2026 08:38</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Nguyễn Hùng</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Cho e hỏi giá làm video ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Hùng cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Nguyễn Hùng cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822420632517035/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-027</td>
+          <td>05/10/2026 00:34</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Tô Quang Phát</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Tư vấn làm video Ai</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Tô Quang Phát cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Tô Quang Phát cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1813042713454827/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-028</td>
+          <td>27/08/2026 18:27</td>
+          <td><span class="page-tag">Page Học AI Cùng NHN</span></td>
+          <td><strong>Giang Đông Triều</strong><br><small style="color:#64748b">Team Tư Vấn AI Academy</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Workshop & Đào Tạo AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Làm thế nào để đăng ký tham gia workshop miễn phí?</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ em gửi Giang Đông Triều lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Giang Đông Triều cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ em gửi Giang Đông Triều lịch Workshop Zoom gần nhất của anh Nguyễn Hải Nam kèm bộ quà tặng 100+ Prompt AI ạ. Giang Đông Triều cho em xin SĐT Zalo để trợ lý hỗ trợ gửi link phòng Zoom và tài liệu trước giờ học cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/1294822267042271/inbox/1339407095917121/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-029</td>
+          <td>26/08/2026 21:15</td>
+          <td><span class="page-tag">Page Học AI Cùng NHN</span></td>
+          <td><strong>Cà Hoàng</strong><br><small style="color:#64748b">Team Tư Vấn AI Academy</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Làm thế nào để đăng ký tham gia workshop miễn phí?</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Cà Hoàng, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Cà Hoàng để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Cà Hoàng, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Cà Hoàng để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/1294822267042271/inbox/1338152722709225/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-030</td>
+          <td>18/03/2024 17:58</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Nhung Vu</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Hallo bạn, mình muốn hỏi về dịch vụ chạy quảng cáo instagram và fb ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nhung Vu cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nhung Vu cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2442726249450271/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-031</td>
+          <td>08/06/2023 00:02</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Tô Nguyễn Bảo Ngân</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">bên mình nhận chạy quảng cáo như nào v ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Tô Nguyễn Bảo Ngân cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Tô Nguyễn Bảo Ngân cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2243101509412747/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-032</td>
+          <td>02/05/2023 15:18</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Người dùng Facebook</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell"></td>
+          <td style="text-align:center"><span class="badge badge-cold">35đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/1395847624138144/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-033</td>
+          <td>11/10/2026 21:46</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Vòi Siêu</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Quảng Cáo Zalo & Đa Kênh</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">bên a có làm về dịch vụ zalo k ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vòi Siêu cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Quảng Cáo Zalo & Đa Kênh cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vòi Siêu cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/3075240912865465/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-034</td>
+          <td>07/10/2026 21:24</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Ngô Tiến Sỹ</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Mình thấy cái video đứng nói hay á</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Ngô Tiến Sỹ cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Ngô Tiến Sỹ cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822911305801301/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-035</td>
+          <td>05/10/2026 16:18</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Đông Phạm</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Sách & Giáo Dục</small></td>
+          <td class="msg-cell">Bắt đầu</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Đông Phạm, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Sách & Giáo Dục ạ? Đông Phạm để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Đông Phạm, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Sách & Giáo Dục ạ? Đông Phạm để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1820995059326259/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-036</td>
+          <td>04/10/2026 17:08</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Trần Minh</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Sách & Giáo Dục</small></td>
+          <td class="msg-cell">Dùng tkqc của bên bạn hay bên mình ?</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Trần Minh, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Sách & Giáo Dục ạ? Trần Minh để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Trần Minh, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Sách & Giáo Dục ạ? Trần Minh để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1819940396098392/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-037</td>
+          <td>03/10/2026 14:35</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Phạm Công Tường</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Mh muốn thuê tk agency tiktok</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Phạm Công Tường, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Phạm Công Tường để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Phạm Công Tường, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Phạm Công Tường để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1819087239517041/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-038</td>
+          <td>25/04/2025 06:23</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Anh Tung</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">A lô anh Nam ngày mới vui vẻ nhé anh</td>
+          <td style="text-align:center"><span class="badge badge-cold">25đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Anh Tung cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Anh Tung cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2802808483442044/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-039</td>
+          <td>09/10/2026 23:26</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Ngô Tuấn Phi</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Tư Vấn Giải Pháp Marketing / AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">kh biết anh đang quan tâm tới dvu nào bên em ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Ngô Tuấn Phi, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Ngô Tuấn Phi để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Ngô Tuấn Phi, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Ngô Tuấn Phi để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1824641242294974/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-040</td>
+          <td>09/10/2026 23:23</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Phan Đông</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Tôi muon làm vd</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Phan Đông cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Phan Đông cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1824804218945343/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-041</td>
+          <td>07/10/2026 14:03</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Lee Ngọc</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">.</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Lee Ngọc cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Lee Ngọc cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822705832488515/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-042</td>
+          <td>07/10/2026 09:45</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Co Ca</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Ak đúng rui</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Co Ca cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Co Ca cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822559362503162/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-043</td>
+          <td>06/10/2026 21:34</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Thị Hiếu AI</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Sản Xuất Video AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Tôi muốn tạo video AI phim ngắn</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Thị Hiếu AI cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ với mảng Doanh Nghiệp SME / Kinh Doanh Online của mình, bên em đang có sẵn mẫu Video AI đóng khung thương hiệu và giọng đọc chuẩn giúp kéo khách rất tốt. Thị Hiếu AI cho em xin SĐT Zalo để em gửi trực tiếp 3 video demo đúng ngành Doanh Nghiệp SME / Kinh Doanh Online kèm báo giá chi tiết cho mình xem thử nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1822075405884891/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-044</td>
+          <td>06/10/2026 13:42</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Lương Hoàng Vi</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Tư Vấn Giải Pháp Marketing / AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Dạ chào anh chị ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Lương Hoàng Vi, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Lương Hoàng Vi để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Lương Hoàng Vi, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Lương Hoàng Vi để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1821803405912091/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-045</td>
+          <td>05/10/2026 09:47</td>
+          <td><span class="page-tag">Page Chuyên Gia ĐT Digital MKT</span></td>
+          <td><strong>Việt Sói</strong><br><small style="color:#64748b">Team Sale Video AI & Giải Pháp</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Tư Vấn Giải Pháp Marketing / AI</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">kh biết mình đang quan tâm dịch vụ nào bên em ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Việt Sói, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Việt Sói để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Việt Sói, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Việt Sói để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/110372860388496/inbox/1820767099349055/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-046</td>
+          <td>27/08/2026 09:13</td>
+          <td><span class="page-tag">Page Học AI Cùng NHN</span></td>
+          <td><strong>Lua Nguyen</strong><br><small style="color:#64748b">Team Tư Vấn AI Academy</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Cho Thuê Tài Khoản Quảng Cáo (BM/TKQC)</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Vg cảm ơn em c không học nữa</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">2. Đang tư vấn nhu cầu</small></td>
+          <td><span class="followup-pill">Đưa vào tệp Nurture (Gửi tài liệu miễn phí)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ chào Lua Nguyen, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Lua Nguyen để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ chào Lua Nguyen, hiện tại bên mình đang ưu tiên tìm giải pháp chạy quảng cáo ra khách hay sản xuất Video AI xây kênh cho mảng Doanh Nghiệp SME / Kinh Doanh Online ạ? Lua Nguyen để lại SĐT Zalo để đội ngũ anh Nguyễn Hải Nam gửi case study thực tế và tư vấn 1:1 cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/1294822267042271/inbox/1338732665984564/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-047</td>
+          <td>08/04/2024 19:52</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Người dùng Facebook</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell"></td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2459871557735740/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-048</td>
+          <td>07/12/2023 12:32</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Người dùng Facebook</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Xin chào, cảm ơn bạn đã liên hệ với chúng tôi. Chúng tôi đã nhận được tin nhắn của bạn và sẽ sớm trả lời.</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2373365739719656/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-049</td>
+          <td>30/11/2023 16:18</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Người dùng Facebook</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell"></td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🚨 CẦN PHẢN HỒI NGAY (Khách nhắn cuối)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). anh/chị cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2367788816944015/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-050</td>
+          <td>13/11/2023 14:04</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Nguyễn Quang Sáng</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Hello</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nguyễn Quang Sáng cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Nguyễn Quang Sáng cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2331130893943141/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-051</td>
+          <td>13/11/2023 14:04</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Le Thi Huyen Trang</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">mình muốn tìm hiểu</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Le Thi Huyen Trang cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Le Thi Huyen Trang cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2335080443548186/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-052</td>
+          <td>24/08/2023 11:12</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>AnoAnlo An Lan</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">tư vấn ạ</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). AnoAnlo An Lan cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). AnoAnlo An Lan cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2297198757336355/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-053</td>
+          <td>18/04/2023 14:50</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Vân Ốc</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Có ai chat được bây giờ không?</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vân Ốc cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Vân Ốc cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2207260719663493/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+        <tr data-tier="COLD ❄️">
+          <td class="mono">NHN-054</td>
+          <td>23/03/2023 15:42</td>
+          <td><span class="page-tag">Page DV Quảng Cáo NHN Team</span></td>
+          <td><strong>Thiêb Mệnh</strong><br><small style="color:#64748b">Team Sale Performance Ads</small></td>
+          <td><span class="phone-no">Chưa có SĐT</span></td>
+          <td><strong>Chạy Quảng Cáo Performance</strong><br><small style="color:#475569">Doanh Nghiệp SME / Kinh Doanh Online</small></td>
+          <td class="msg-cell">Hi</td>
+          <td style="text-align:center"><span class="badge badge-cold">15đ · COLD ❄️</span><br><small style="color:#64748b">1. Lead mới (Chưa khai thác sâu)</small></td>
+          <td><span class="followup-pill">🔄 Re-engage 72h+ (Gửi mẫu mới + Ưu đãi tháng 11)</span></td>
+          <td class="copilot-cell">
+            <div class="copilot-text">Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thiêb Mệnh cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.</div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button class="btn-copy" onclick="navigator.clipboard.writeText('Dạ bên anh Nguyễn Hải Nam có đội ngũ chuyên sâu hỗ trợ trọn gói mảng Chạy Quảng Cáo Performance cho ngành Doanh Nghiệp SME / Kinh Doanh Online (từ khâu duyệt chính sách đến tối ưu giá mess/đơn). Thiêb Mệnh cho em xin SĐT Zalo để chuyên gia kỹ thuật bên em kiểm tra và tư vấn phương án sát nhất cho mình nhé ạ.');this.textContent='Đã copy câu tư vấn!';">📋 Copy gợi ý Sale</button>
+              <a class="btn-inbox" href="https://www.facebook.com/222603464795905/inbox/2189471094775789/?section=messages" target="_blank" rel="noopener">💬 Mở Inbox</a>
+            </div>
+          </td>
+        </tr>
+        
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

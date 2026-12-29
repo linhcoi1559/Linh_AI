@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "thu_muc": [
+    {
+      "id": "2a6bbefca278",
+      "ten": "javis-os",
+      "duong_dan": "D:\\MYBIS\\server\\repos\\Brain_Default\\nhnmybmedia2025-pixel\\javis-os",
+      "brain": "brain",
+      "them_luc": 1793673221.1128714,
+      "nguon": "github",
+      "repo": "nhnmybmedia2025-pixel/javis-os"
+    }
+  ],
+  "phien": {
+    "221339eb25bd4e75ae47d13a003f76af": {
+      "thu_mucs": [
+        "2a6bbefca278"
+      ],
+      "thu_muc": "2a6bbefca278",
+      "worktree": "",
+      "nhanh": "",
+      "muc_quyen": "auto",
+      "sua_luc": 1793673228.4680097,
+      "worktrees": {
+        "2a6bbefca278": "D:\\MYBIS\\server\\worktrees\\gh-d51072f7c543-221339eb"
+      }
+    }
+  }
+}

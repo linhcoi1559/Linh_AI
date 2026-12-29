@@ -1,0 +1,43 @@
+{
+  "analyzed_at": "2026-11-05 22:18:46",
+  "source_url": "https://www.facebook.com/reel/1176326831599537/",
+  "uploader": "Nghiền AI",
+  "duration_sec": 71.0,
+  "title": "90K views · 1K reactions | Cả một ê-kíp dựng video… nằm gọn trong 1 repo GitHub 🎬 OpenMontage (73.5K ⭐) biến AI agent của bạn thành đạo diễn. 🧩 12 quy trình · 100+ công cụ · 700+ file kỹ năng cho agen",
+  "pacing_profile": {
+    "hook_window_sec": "0.0 - 3.0s (Visual + Text Hook Pattern Interrupt)",
+    "problem_agitation_sec": "3.0 - 10.0s (Bóc tách điểm nghẽn chi phí & thời gian)",
+    "solution_demo_sec": "10.0 - 63.0s (Trình diễn hệ thống AI + Số liệu thực tế)",
+    "cta_lock_sec": "63.0 - 71.0s (Kêu gọi bấm Link / Nhắn Zalo nhận dùng thử 7 ngày)"
+  },
+  "site_variants": {
+    "nguyenhainam.net": {
+      "pipeline": "animated-explainer",
+      "render_runtime": "HyperFrames + Remotion",
+      "hook_3s": "Tại sao 1 nhân sự biết điều phối AI Agent lại bằng cả ekip 8 người dựng video và chạy Ads?",
+      "target_landing": "https://nguyenhainam.net/tu-van-doanh-nghiep-setup-phong-sale-marketing-ai",
+      "cta": "Nhận phác đồ Setup Phòng Sale - Marketing AI tiết kiệm 78,1% quỹ lương và dùng thử Mybis AI 7 ngày tại nguyenhainam.net"
+    },
+    "daotaodigitalmarketing101.com": {
+      "pipeline": "screen-demo",
+      "render_runtime": "Remotion 4.0",
+      "hook_3s": "Công thức dùng Đạo diễn AI OpenMontage + ChatGPT Ads làm 20 video test Meta Andromeda trong 1 buổi!",
+      "target_landing": "https://daotaodigitalmarketing101.com/khoa-hoc/dao-tao-chatgpt-ads-va-ai-search-marketing",
+      "cta": "Đăng ký khóa Đào tạo ChatGPT Ads & AI Marketing thực chiến tại 87 Sunrise M, The Manor Central Park, Hà Nội"
+    },
+    "mybmedia.vn": {
+      "pipeline": "hybrid",
+      "render_runtime": "HyperFrames + Google Flow Veo 3.1",
+      "hook_3s": "Cắt giảm 75% chi phí quay dựng: Tổ hợp OpenMontage + Veo 3.1 + AI Digital Twin giúp tăng 38% CTR!",
+      "target_landing": "https://mybmedia.vn/dich-vu/lam-video-ai-dao-tao-video-ai",
+      "cta": "Xem bảng giá gói 10 Video AI thương mại và Chatbot AI chốt đơn 3 giây tại mybmedia.vn"
+    },
+    "phucandigital.com": {
+      "pipeline": "clip-factory",
+      "render_runtime": "Remotion + FFmpeg 8.1",
+      "hook_3s": "Doanh nghiệp SME Hà Nội làm sao có 30 video Reels/tháng kéo khách chỉ với ngân sách từ 12 triệu?",
+      "target_landing": "https://phucandigital.com/dich-vu/dao-tao-video-ai-lam-video-ai-doanh-nghiep",
+      "cta": "Nhận lộ trình Phòng Marketing Thuê ngoài tích hợp Video AI & Local SEO Google Maps tại phucandigital.com"
+    }
+  }
+}

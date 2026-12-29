@@ -1,0 +1,43 @@
+#!/bin/sh
+# MYB Media Git Pre-push Guard
+# 1. Cấm tuyệt đối push trực tiếp vào nhánh 'main' (Javis gốc) trừ khi có cờ MYB_ALLOW_MAIN_SYNC=1.
+# 2. Chỉ cho phép 2 máy Admin (DESKTOP-888H60D - Laptop Anh Phan Anh & DESKTOP-9J22EEU - Máy Công Ty 24/24)
+#    push trực tiếp vào nhánh 'mybis'. Mọi máy nhân sự bắt buộc phải push vào nhánh 'feat/...' hoặc 'fix/...'.
+
+remote="$1"
+url="$2"
+
+CURRENT_HOST=$(hostname 2>/dev/null | tr '[:lower:]' '[:upper:]' | tr -d '\r\n ')
+
+is_admin_machine=0
+if [ "$CURRENT_HOST" = "DESKTOP-888H60D" ] || [ "$CURRENT_HOST" = "DESKTOP-9J22EEU" ]; then
+  is_admin_machine=1
+fi
+
+while read local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    if [ "$MYB_ALLOW_MAIN_SYNC" != "1" ]; then
+      echo "==================================================================" >&2
+      echo "[MYB GIT GUARD] CHAN: Cam push truc tiep vao nhanh 'main' (Javis goc)!" >&2
+      echo "Nhanh 'main' chi dung de phan chieu ma nguon goc tu upstream/main." >&2
+      echo "==================================================================" >&2
+      exit 1
+    fi
+  fi
+
+  if [ "$remote_ref" = "refs/heads/mybis" ]; then
+    if [ "$is_admin_machine" -ne 1 ]; then
+      echo "==================================================================" >&2
+      echo "[MYB GIT GUARD] CHAN: May nhan su ($CURRENT_HOST) khong duoc phep push thang vao nhanh 'mybis'!" >&2
+      echo "Vui long tao nhanh tinh nang rieng theo dung quy tac:" >&2
+      echo "  git checkout -b feat/<ten-nhan-su>-<ten-tinh-nang>" >&2
+      echo "  git push -u origin feat/<ten-nhan-su>-<ten-tinh-nang>" >&2
+      echo "Sau do tao Pull Request tren GitHub de Admin (anh Phan Anh) review va merge." >&2
+      echo "==================================================================" >&2
+      exit 1
+    fi
+  fi
+done
+
+exit 0

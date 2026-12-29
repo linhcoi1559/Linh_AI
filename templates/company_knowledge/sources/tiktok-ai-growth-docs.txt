@@ -1,0 +1,404 @@
+﻿Với giới hạn 90 phút cho cả phần TikTok Ads + AI, tôi sẽ không dạy quá nhiều thao tác Ads Manager. Nên biến hai phần này thành một câu chuyện duy nhất:
+TikTok Ads đang chuyển từ “media buying thủ công” sang “automation + creative”. AI giúp doanh nghiệp tạo nhiều creative hơn, đọc dữ liệu nhanh hơn và ra quyết định scale tốt hơn.
+Điểm này rất đúng với TikTok hiện tại: từ tháng 7/2025, GMV Max đã trở thành loại chiến dịch mặc định và duy nhất được hỗ trợ khi chạy TikTok Shop Ads với TikTok Shop là điểm đến bán hàng. Product GMV Max hiện tối ưu cả paid + organic và có thể tận dụng cả affiliate creative. TikTok For Business
+Tôi đề xuất chia 40 phút TikTok Ads + 45 phút AI + 5 phút kết luận, như sau.
+PHẦN 2 — TIKTOK ADS: TỪ CHẠY QUẢNG CÁO ĐẾN SCALE GMV
+Thời lượng: 40 phút
+1. Mở đầu 5 phút: “TikTok Ads đã thay đổi cuộc chơi như thế nào?”
+Không mở bằng giao diện Ads Manager.
+Mở bằng một câu hỏi:
+“Nếu TikTok ngày càng tự động hóa targeting, bidding và phân phối, marketer còn phải tối ưu cái gì?”
+Sau đó đưa ra quan điểm xuyên suốt:
+TikTok Ads thế hệ cũ
+Audience → Bid → Placement → Creative → Optimize thủ công
+TikTok Ads hiện tại
+Product + Offer + Creative + Target ROI + Budget → AI TikTok tối ưu phân phối
+GMV Max hiện có thể tự động lựa chọn sản phẩm, creative, audience/placement dựa trên tín hiệu paid và organic; marketer chủ yếu kiểm soát sản phẩm, ROI, ngân sách và nguồn creative. TikTok For Business
+Đây là slide đầu tiên giúp người tham dự hiểu:
+Vai trò của Media Buyer đang chuyển từ “người chỉnh Ads” sang “người vận hành Growth System”.
+________________
+
+
+2. 10 phút — Công thức scale TikTok Ads
+Tôi đề xuất đưa ra một framework rất dễ nhớ:
+SCALE = PRODUCT × OFFER × CREATIVE × MEDIA
+Trong đó:
+Yếu tố
+	Câu hỏi cần trả lời
+	Product
+	Sản phẩm nào đáng scale?
+	Offer
+	Giá, voucher, combo có đủ mạnh?
+	Creative
+	Có đủ video tốt để TikTok phân phối?
+	Media
+	ROI target và budget có đủ không gian scale?
+	Điểm quan trọng cần nói:
+Ads không tạo ra product-market fit.
+Ads khuếch đại thứ đã hoạt động.
+Ví dụ:
+Một SKU đang có:
+* CVR Shop tốt;
+* nhiều review;
+* Affiliate bán tốt;
+* organic video ra đơn;
+* offer cạnh tranh;
+thì đó là ứng viên rất tốt để đưa vào hệ thống scale.
+Ngược lại, nếu:
+Product yếu + Offer yếu + Content yếu
+thì tăng budget chỉ làm:
+“thua nhanh hơn”.
+________________
+
+
+3. 10 phút — GMV Max: Scale TikTok Shop như thế nào?
+Đây nên là trọng tâm chính của phần Ads.
+Không cần dành thời gian giải thích quá nhiều Campaign/Ad Group.
+Giải thích GMV Max bằng hình:
+Organic Content
+Brand Content
+Affiliate/KOC Content
+LIVE
+↓
+GMV MAX
+↓
+AI TikTok chọn nội dung + traffic + phân phối
+↓
+GMV / ROI
+Product GMV Max sử dụng creative có sẵn của shop, bao gồm nội dung từ tài khoản kết nối, Spark Ads và Affiliate Creatives for Ads. TikTok cũng khuyến nghị để Auto-select video và cung cấp thêm video có product anchor để tăng không gian tối ưu. TikTok For Business
+Từ đây đưa ra một insight rất quan trọng:
+“GMV Max không làm creative kém trở thành creative tốt. GMV Max giúp creative tốt tìm được nhiều cơ hội bán hàng hơn.”
+Do đó vấn đề lớn của advertiser cuối 2026 không chỉ là:
+“Set Ads thế nào?”
+mà là:
+“Làm thế nào tạo đủ Creative Supply để hệ thống scale?”
+Đây chính là cầu nối hoàn hảo sang AI.
+________________
+
+
+4. 10 phút — Hai chế độ tư duy scale cho mùa cuối năm
+Phần này rất phù hợp với tiêu đề “đón sóng tăng trưởng cuối năm”.
+Tôi sẽ dạy người tham dự phân biệt:
+Mục tiêu
+	Strategy
+	Always-on
+	Target ROI
+	Mega Sale / ngày cần bùng GMV
+	Max Delivery
+	Muốn ổn định lợi nhuận
+	ưu tiên Target ROI
+	Muốn đánh volume trong thời gian ngắn
+	cân nhắc Max Delivery
+	ROI đạt tốt, campaign bị giới hạn ngân sách
+	tăng budget
+	Campaign không tiêu
+	xem lại ROI target + creative + product
+	TikTok mô tả Target ROI phù hợp với tăng trưởng bền vững và hiệu quả ổn định; Max Delivery ưu tiên tiêu ngân sách và tối đa hóa GMV/ad delivery trong khoảng thời gian chọn, nên phù hợp khi ưu tiên volume hơn ROI. TikTok For Business
+Đây là nơi có thể đưa ví dụ Q4:
+Giai đoạn 1 — Pre-heat
+7–14 ngày trước Mega Sale:
+Seed Creative → Affiliate → Organic → tìm winning angle
+Giai đoạn 2 — Scale
+Creative winner + Offer mạnh:
+GMV Max + tăng budget
+Giai đoạn 3 — Peak Day
+Ngày 11.11 / 12.12 / payday / campaign lớn:
+Max Delivery cho SKU chiến lược nếu mục tiêu là GMV
+Giai đoạn 4 — Post Campaign
+AI phân tích:
+SKU nào thắng → Angle nào thắng → Creator nào thắng → Creative nào thắng
+↓
+Tạo vòng creative mới.
+________________
+
+
+5. 5 phút — Ba sai lầm khiến TikTok Ads không scale
+Tôi sẽ chỉ nói 3 lỗi, không nhiều hơn.
+Sai lầm 1: Scale Budget nhưng không Scale Creative
+10 triệu/ngày → 30 triệu/ngày nhưng creative vẫn chỉ có 5 video.
+Sai lầm 2: Đặt Target ROI quá cao
+ROI target cao có thể khiến hệ thống hạn chế delivery; TikTok khuyến nghị bám vào historical performance hoặc ROI recommendation và tránh thay đổi ROI liên tục. TikTok For Business
+Sai lầm 3: Chỉ nhìn Ads mà không nhìn Shop
+Ads tốt nhưng:
+CVR thấp → Offer yếu → rating yếu → voucher yếu → hết hàng.
+Không thể scale bền vững.
+Kết phần Ads bằng:
+“Trong kỷ nguyên automation, lợi thế không còn nằm nhiều ở việc ai biết bấm Ads giỏi hơn. Lợi thế nằm ở ai hiểu khách hàng tốt hơn, tạo creative nhanh hơn và đọc dữ liệu để ra quyết định nhanh hơn.”
+Và chuyển sang AI.
+________________
+
+
+PHẦN 3 — AI: XÂY “TIKTOK GROWTH ENGINE”
+Thời lượng: 45 phút
+Tôi không khuyến nghị chia phần này theo:
+ChatGPT → Gemini → CapCut → Kling → Veo → công cụ A → công cụ B.
+Rất dễ biến workshop thành “show tool AI”.
+Nên chia theo quy trình vận hành:
+RESEARCH → CREATE → ANALYZE → ITERATE
+________________
+
+
+1. AI Research — 8 phút
+Từ “nghĩ content” sang “đào insight”
+Đưa AI các nguồn:
+Product Information
+* Customer Review
+* Comment
+* Competitor Content
+* Affiliate Video
+* Top Ads
+↓
+AI phân tích thành:
+AI tìm
+	Đầu ra
+	Pain Point
+	khách đang đau ở đâu
+	Desire
+	khách muốn điều gì
+	Objection
+	tại sao chưa mua
+	Trigger
+	yếu tố khiến họ mua
+	Persona
+	nhóm khách hàng
+	Angle
+	góc truyền thông
+	Hook
+	cách mở video
+	Đưa ra một ví dụ trực tiếp:
+Thay vì hỏi AI:
+“Viết cho tôi 10 content TikTok bán serum.”
+Hãy cho AI:
+Phân tích 200 review và comment để tìm 5 pain point, 5 objection và 5 purchase trigger. Từ đó xây 10 creative angle.
+Đây là khác biệt giữa:
+AI Writer
+và
+AI Strategist.
+________________
+
+
+2. AI Content Engine — 12 phút
+Đây nên là phần “wow” nhất.
+Đưa framework:
+PRODUCT
+↓
+PERSONA
+↓
+ANGLE
+↓
+HOOK
+↓
+SCRIPT
+↓
+VIDEO
+↓
+VARIATIONS
+Ví dụ:
+Một sản phẩm có:
+5 Persona × 5 Angle × 5 Hook × 3 Format
+= 375 Creative Possibilities
+Không có nghĩa phải sản xuất 375 video.
+Ý nghĩa là:
+AI giúp mở rộng không gian thử nghiệm Creative.
+Creative Matrix mẫu
+Persona
+	Angle
+	Hook
+	Format
+	Người mới
+	Education
+	“90% người dùng đang…”
+	Expert
+	Người đã thử nhiều SP
+	Comparison
+	“Tôi đã thử A, B, C…”
+	Review
+	Người quan tâm giá
+	Value
+	“199K nhưng…”
+	UGC
+	Người đang gặp vấn đề
+	Pain
+	“Nếu bạn đang…”
+	Problem/Solution
+	Người hoài nghi
+	Proof
+	“Tôi cũng từng nghĩ…”
+	Testimonial
+	Từ một winning video:
+AI có thể tạo:
+Hook Variation
+Opening Variation
+CTA Variation
+Persona Variation
+Offer Variation
+Đây mới là ứng dụng AI trực tiếp vào TikTok Ads scale.
+________________
+
+
+3. AI Video Factory — 8 phút
+Có thể dành 1–2 slide cập nhật AI-native của chính TikTok.
+TikTok Symphony hiện hỗ trợ tạo script, caption, video, avatar, translation/dubbing và nhiều dạng creative AI khác. Symphony Agent còn có thể đi từ product input → insight → storyboard → video TikTok hoàn chỉnh. TikTok For Business
+Auto Mode của Symphony Agent hiện có thể tạo tối đa 3 variation trong một session; TikTok cho biết workflow tự động có thể đi từ input đến video trong khoảng 5–6 phút. TikTok For Business
+Từ đây đưa ra mô hình:
+Human
+Strategy + Brand + Insight + Judgment
+* AI
+Research + Variation + Production + Analysis
+=
+Creative at Scale
+Thông điệp quan trọng:
+Không dùng AI để thay toàn bộ creator. Dùng AI để tăng số lần thử nghiệm creative mà team có thể thực hiện.
+________________
+
+
+4. AI Ads Analyst — 10 phút
+Đây là phần tôi đặc biệt khuyến nghị đưa vào vì sẽ khiến workshop khác biệt với hàng loạt workshop “AI làm content”.
+Đưa file Ads Report cho AI:
+Creative
+	Spend
+	CTR
+	CVR
+	ROI
+	A
+	10M
+	3.5%
+	1.2%
+	2.1
+	B
+	8M
+	1.3%
+	4.8%
+	5.6
+	C
+	20M
+	3.2%
+	4.5%
+	6.3
+	Hỏi người tham dự:
+“Video nào cần xử lý thế nào?”
+Sau đó cho AI phân tích.
+Creative A
+CTR cao → CVR thấp.
+Có thể là:
+Hook tốt → Offer/PDP/Message mismatch.
+Creative B
+CTR thấp → CVR cao.
+Có thể là:
+Người click rất chất lượng nhưng Hook chưa đủ mạnh.
+→ Giữ phần body/offer.
+→ AI tạo 10 Hook mới.
+Creative C
+CTR + CVR + ROI đều tốt.
+→ Winning Creative.
+Không chỉ:
+“Tăng ngân sách”.
+Mà:
+AI reverse-engineer C → tìm pattern thắng → tạo 10–20 variation mới.
+Đây là vòng lặp cực quan trọng:
+DATA → INSIGHT → CREATIVE → ADS → DATA
+________________
+
+
+5. AI TikTok Copilot — 7 phút
+Kết phần AI bằng việc nâng tầm từ “công cụ” thành một AI Copilot cho team TikTok.
+Mô hình có thể trình bày:
+AI Role
+	Nhiệm vụ
+	AI Researcher
+	Research customer, competitor, trend
+	AI Content Strategist
+	Angle, hook, script
+	AI Creative Producer
+	Image/video/voice/versioning
+	AI Ads Analyst
+	Phân tích performance
+	AI Growth Copilot
+	Đề xuất action tiếp theo
+	Ví dụ mỗi sáng Growth Copilot nhận dữ liệu và trả về:
+Yesterday
+Spend: 32M
+GMV: 186M
+ROI: 5.8
+Winner
+SKU A / Creative 27.
+Problem
+SKU B ROI giảm 23%.
+Opportunity
+Creative 27 đang tăng trưởng.
+Recommended Action
+Tạo 5 variation Creative 27.
+Kiểm tra offer SKU B.
+Cân nhắc tăng budget SKU A nếu ROI tiếp tục đạt target.
+Và nhấn mạnh:
+AI không ra quyết định thay marketer. AI giúp marketer có đủ thông tin để ra quyết định nhanh hơn.
+________________
+
+
+5 PHÚT CUỐI — KẾT NỐI ADS + AI
+Tôi sẽ dành hẳn slide cuối cho một framework duy nhất:
+TIKTOK AI GROWTH LOOP
+CUSTOMER DATA
+↓
+AI RESEARCH
+↓
+ANGLE + HOOK + SCRIPT
+↓
+AI CREATIVE
+↓
+ORGANIC + AFFILIATE + LIVE
+↓
+GMV MAX
+↓
+GMV + ROI + CREATIVE DATA
+↓
+AI ANALYSIS
+↓
+WINNING PATTERN
+↓
+NEW CREATIVE
+↺ quay lại GMV Max
+Và chốt workshop bằng thông điệp:
+“Trong giai đoạn TikTok ngày càng tự động hóa media buying, lợi thế cạnh tranh sẽ dịch chuyển từ khả năng set Ads sang khả năng tạo Creative Supply và tốc độ Learning.”
+“AI giúp doanh nghiệp tăng cả hai: tạo content nhanh hơn và học từ dữ liệu nhanh hơn.”
+________________
+
+
+Flow 90 phút tôi đề xuất
+Thời gian
+	Nội dung
+	Key takeaway
+	0–5'
+	TikTok Ads đang thay đổi
+	Automation-first
+	5–15'
+	Công thức Scale
+	Product × Offer × Creative × Media
+	15–25'
+	GMV Max
+	Hệ thống scale Shop
+	25–35'
+	Q4 Scaling Playbook
+	Target ROI vs Max Delivery
+	35–40'
+	3 lỗi khiến Ads không scale
+	Tạo vấn đề để dẫn sang AI
+	40–48'
+	AI Research
+	Data → Insight
+	48–60'
+	AI Content Engine
+	Insight → Creative
+	60–68'
+	AI Video Factory
+	Creative at Scale
+	68–78'
+	AI Ads Analyst
+	Data → Decision
+	78–85'
+	AI TikTok Copilot
+	Automation
+	85–90'
+	AI Growth Loop
+	Tổng kết framework
+	Nếu người nghe chủ yếu là chủ shop/chủ doanh nghiệp, đây là cấu trúc tôi đánh giá phù hợp hơn việc đi sâu kỹ thuật Ads Manager: khoảng 40% TikTok Ads strategy – 45% AI use case/demo – 15% framework/case thực tế. Nó vừa đủ chuyên môn để người đang chạy Ads thấy giá trị, nhưng người quản lý/chủ doanh nghiệp vẫn hiểu được bức tranh lớn.

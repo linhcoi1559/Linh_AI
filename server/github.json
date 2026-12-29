@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "repos": [
+    {
+      "id": "d51072f7c543",
+      "brain": "brain",
+      "added_at": 1793673221.111789,
+      "full_name": "nhnmybmedia2025-pixel/javis-os",
+      "path": "D:\\MYBIS\\server\\repos\\Brain_Default\\nhnmybmedia2025-pixel\\javis-os",
+      "default_branch": "main",
+      "clone_url": "https://github.com/nhnmybmedia2025-pixel/javis-os.git",
+      "private": true,
+      "can_push": true,
+      "merge_methods": [
+        "squash",
+        "merge",
+        "rebase"
+      ],
+      "fetched_at": 1793673221.111789,
+      "folder_id": "2a6bbefca278"
+    },
+    {
+      "id": "dd8a061283b6",
+      "brain": "D:\\MYBIS\\brains\\Brain Default",
+      "added_at": 1793673142.568544,
+      "full_name": "nhnmybmedia2025-pixel/javis-os",
+      "path": "D:\\MYBIS\\server\\repos\\Brain_Default\\nhnmybmedia2025-pixel\\javis-os",
+      "default_branch": "main",
+      "clone_url": "https://github.com/nhnmybmedia2025-pixel/javis-os.git",
+      "private": true,
+      "can_push": true,
+      "merge_methods": [
+        "squash",
+        "merge",
+        "rebase"
+      ],
+      "fetched_at": 1793673142.568544,
+      "folder_id": "2a6bbefca278",
+      "auto_merge": false
+    }
+  ],
+  "bases": {
+    "221339eb25bd4e75ae47d13a003f76af": {
+      "nhnmybmedia2025-pixel/javis-os": "mybis"
+    }
+  }
+}

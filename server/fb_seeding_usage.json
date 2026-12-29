@@ -1,0 +1,124 @@
+{
+  "by_page": {
+    "1479193278605387": {
+      "date": "2026-11-16",
+      "daily_count": 0,
+      "last_used_ts": 0.0,
+      "cooldown_until_ts": 1794846017.8917544
+    },
+    "1443267498861859": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794836350.4366865,
+      "cooldown_until_ts": 0.0
+    },
+    "227810633742741": {
+      "date": "2026-11-16",
+      "daily_count": 0,
+      "last_used_ts": 1794226671.686992,
+      "cooldown_until_ts": 1794846685.6759527
+    },
+    "1466187283237091": {
+      "date": "2026-11-16",
+      "daily_count": 0,
+      "last_used_ts": 0.0,
+      "cooldown_until_ts": 1794846033.879234
+    },
+    "1320080531198850": {
+      "date": "2026-11-16",
+      "daily_count": 5,
+      "last_used_ts": 1794835966.8575335,
+      "cooldown_until_ts": 0.0
+    },
+    "106725492520884": {
+      "date": "2026-11-16",
+      "daily_count": 5,
+      "last_used_ts": 1794835756.1789253,
+      "cooldown_until_ts": 0.0
+    },
+    "123823940807023": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794840540.3116796,
+      "cooldown_until_ts": 0.0
+    },
+    "411129689682303": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794837949.6059415,
+      "cooldown_until_ts": 0.0
+    },
+    "108997101726022": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794840556.6478274,
+      "cooldown_until_ts": 0.0
+    },
+    "433494479843496": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794840571.0882554,
+      "cooldown_until_ts": 0.0
+    },
+    "400732219784492": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794838029.4222946,
+      "cooldown_until_ts": 0.0
+    },
+    "194142017123706": {
+      "date": "2026-11-16",
+      "daily_count": 7,
+      "last_used_ts": 1794839397.6591256,
+      "cooldown_until_ts": 0.0
+    },
+    "501168186413004": {
+      "date": "2026-11-16",
+      "daily_count": 5,
+      "last_used_ts": 1794835777.3654664,
+      "cooldown_until_ts": 0.0
+    },
+    "179910805205123": {
+      "date": "2026-11-16",
+      "daily_count": 5,
+      "last_used_ts": 1794835946.8716385,
+      "cooldown_until_ts": 0.0
+    },
+    "1406935819166967": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794837967.2081778,
+      "cooldown_until_ts": 0.0
+    },
+    "1481435955052024": {
+      "date": "2026-11-16",
+      "daily_count": 7,
+      "last_used_ts": 1794839411.0081308,
+      "cooldown_until_ts": 0.0
+    },
+    "1334065646464388": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794838108.032537,
+      "cooldown_until_ts": 0.0
+    },
+    "1410795692114366": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794838044.370072,
+      "cooldown_until_ts": 0.0
+    },
+    "1525852743935753": {
+      "date": "2026-11-16",
+      "daily_count": 6,
+      "last_used_ts": 1794838122.9690762,
+      "cooldown_until_ts": 0.0
+    },
+    "668839076903535": {
+      "date": "2026-10-29",
+      "daily_count": 3,
+      "last_used_ts": 1793282713.276802,
+      "cooldown_until_ts": 0.0
+    }
+  }
+}

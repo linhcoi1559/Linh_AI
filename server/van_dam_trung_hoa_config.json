@@ -1,0 +1,175 @@
+{
+  "enabled": true,
+  "auto_publish": true,
+  "require_zalo_approval": false,
+  "approval_lead_time_minutes": 60,
+  "zalo_approvers": [
+    {
+      "uid": "2954935136687315712",
+      "name": "Nguyễn Tá Thuật",
+      "role": "client_owner"
+    },
+    {
+      "uid": "5955152847992456870",
+      "name": "Lê Thanh Du Lịch",
+      "role": "content_reviewer"
+    },
+    {
+      "uid": "366383712856596503",
+      "name": "Phan Anh",
+      "role": "project_director"
+    }
+  ],
+  "video_source_mode": "google_drive_only",
+  "google_drive_folders": [
+    "19bvSGfl6PJUT3HgIcpQKn_diK-VoKVlu",
+    "1flI0uZ4NkSxytO0c_kIB1X7m5DvxcB4r",
+    "1afBvDAxR9Ya4SdFk-BWuXCLfwHTetI5b",
+    "18V7lIzdO6OwrNgBm105BfIsAM_Y98Xpl",
+    "10CpUt_vijA-hrg9q4Q8n9HMAYD7HmVzI"
+  ],
+  "brand_intro_seconds": 5.0,
+  "clean_video_after_intro": true,
+  "outro_enabled": true,
+  "outro_video_path": "C:/Users/Admin/Desktop/Nova\\data\\vandam_media\\vandam_outro_cta_official.mp4",
+  "zalo_report_enabled": true,
+  "zalo_report_group_id": "6175096079345653680",
+  "zalo_report_group_name": "[Xây Page] Du Lịch - Mr Thuật",
+  "zalo_client_uid": "2954935136687315712",
+  "zalo_client_name": "Nguyễn Tá Thuật",
+  "zalo_le_thanh_uid": "5955152847992456870",
+  "zalo_le_thanh_name": "Lê Thanh Du Lịch",
+  "zalo_connection_id": "420e5f8958cc",
+  "telegram_report_chat_id": "1864243614",
+  "pause_reason": "",
+  "daily_kpi": 3,
+  "daily_quota_by_pillar": {
+    "scenic_destination": 2,
+    "tour_itinerary": 1
+  },
+  "schedule_slots": [
+    {
+      "slot": 1,
+      "pre_produce_hour": 8,
+      "pre_produce_minute": 0,
+      "pre_produce_time_str": "08:00",
+      "hour": 9,
+      "minute": 0,
+      "time_str": "09:00",
+      "pillar": "scenic_destination",
+      "label": "Bài Cảnh điểm 1 (Gửi Zalo duyệt 08:00 - Đăng 09:00 Sáng)"
+    },
+    {
+      "slot": 2,
+      "pre_produce_hour": 13,
+      "pre_produce_minute": 30,
+      "pre_produce_time_str": "13:30",
+      "hour": 14,
+      "minute": 30,
+      "time_str": "14:30",
+      "pillar": "tour_itinerary",
+      "label": "Bài Tour tuyến (Gửi Zalo duyệt 13:30 - Đăng 14:30 Chiều)"
+    },
+    {
+      "slot": 3,
+      "pre_produce_hour": 19,
+      "pre_produce_minute": 0,
+      "pre_produce_time_str": "19:00",
+      "hour": 20,
+      "minute": 0,
+      "time_str": "20:00",
+      "pillar": "scenic_destination",
+      "label": "Bài Cảnh điểm 2 (Gửi Zalo duyệt 19:00 - Đăng 20:00 Tối)"
+    }
+  ],
+  "content_pillars": {
+    "scenic_destination": {
+      "name": "Cảnh điểm & Kỳ quan Trung Hoa",
+      "daily_quota": 2,
+      "ratio_percent": 67,
+      "highlight_tags": [
+        "KỲ QUAN ĐÊM TRUNG HOA :",
+        "KỲ QUAN TRUNG HOA :",
+        "VĂN HÓA & CẢNH ĐIỂM :",
+        "TUYỆT TÁC THIÊN NHIÊN :"
+      ],
+      "description": "Video Reels cảnh đêm rực rỡ, kỳ quan thiên nhiên, cổ trấn và điểm check-in triệu view tại Trung Quốc"
+    },
+    "tour_itinerary": {
+      "name": "Tour tuyến & Lịch trình Khám phá",
+      "daily_quota": 1,
+      "ratio_percent": 33,
+      "highlight_tags": [
+        "LỊCH TRÌNH TOUR TUYẾN :",
+        "CẨM NANG TOUR TRUNG HOA :",
+        "HÀNH TRÌNH ĐẶC SẮC :",
+        "KINH NGHIỆM ĐI TOUR :"
+      ],
+      "description": "Video giới thiệu tuyến điểm kết hợp (Bắc Kinh - Thượng Hải, Trùng Khánh - Cửu Trại Câu, Lệ Giang - Shangrila...), lịch trình tour trọn gói và kinh nghiệm di chuyển"
+    }
+  },
+  "deduplicate_across_ecosystem": true,
+  "pages_ecosystem": [
+    {
+      "page_id": "668839076903535",
+      "page_name": "Vạn Dặm Trung Hoa - Tour Trung Quốc Uy Tín",
+      "page_slug": "vandamtrunghoa2024",
+      "role": "primary_flagship",
+      "active": true,
+      "daily_kpi": 3,
+      "daily_quota_by_pillar": {
+        "scenic_destination": 2,
+        "tour_itinerary": 1
+      },
+      "brand_theme": {
+        "name": "Smooth Emerald Green Gradient",
+        "grad_top_rgb": [
+          27,
+          127,
+          61
+        ],
+        "grad_mid_rgb": [
+          17,
+          90,
+          42
+        ],
+        "grad_bot_rgb": [
+          8,
+          44,
+          20
+        ],
+        "tag_bg_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tag_text_rgba": [
+          15,
+          92,
+          42,
+          255
+        ],
+        "hook_condense_ratio": 0.74
+      }
+    }
+  ],
+  "updated_at": "2026-11-12T06:43:38+07:00",
+  "owner_training_notes": [
+    {
+      "note": "QUY TẮC CHỌN CẢNH VIDEO REELS (THEO GÓP Ý CHỊ LÊ THANH 04/11/2026): Tuyệt đối không chọn các đoạn cắt cảnh sinh hoạt ăn uống, bóc bát đũa ở cuối video; ưu tiên 100% cảnh đẹp thiên nhiên, cổ trấn, kỳ quan Trung Hoa hùng vĩ và hành trình trải nghiệm của đoàn khách.",
+      "added_by": "Mỹ Linh & Tracky (Auto-Learn)",
+      "time": "2026-11-04 21:30"
+    },
+    {
+      "note": "[Chỉ thị từ chị Lê Thanh Du Lịch 06/11/2026]: 1) Lọc chỉ chọn những video quay cảnh điểm (thiên nhiên, cổ trấn, kỳ quan) thuần túy, loại bỏ các đoạn video có con người quay lung tung hoặc cảnh sinh hoạt không khớp cảnh. 2) Bám sát các kiểu quay và danh sách link video mẫu trong file Google Sheet chị Lê Thanh gửi: https://docs.google.com/spreadsheets/d/1t-eV_qVbHzHI25T0OJD6jfGwDFaNi-KJc0mj5JcOOWs/edit?usp=drive_link",
+      "added_by": "Mỹ Linh & Tracky (Auto-Learn)",
+      "time": "2026-11-06 09:05"
+    },
+    {
+      "note": "[Quy chuẩn Hook mở đầu từ anh Nguyễn Tá Thuật 08/11/2026]: 1) Đoạn Hook 2-3 giây đầu tiên bắt buộc phải chọn cảnh cực kỳ hấp dẫn, visual mãn nhãn nhất (Best-Shot: cảnh đêm rực rỡ, kỳ quan hùng vĩ, góc quay chuyển động cuốn hút) để giữ chân người xem lướt Reels. 2) Tiêu đề và lời mở đầu caption áp dụng công thức con số giật gân, nghịch lý hoặc câu hỏi khơi gợi tò mò theo video mẫu Triệu Hảo Tourist (https://www.facebook.com/share/r/1CV9tLMUaT/).",
+      "added_by": "Mỹ Linh & Tracky (Auto-Learn)",
+      "time": "2026-11-08 09:30"
+    }
+  ]
+}

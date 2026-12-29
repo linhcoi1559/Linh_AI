@@ -1,0 +1,29 @@
+{
+  "brandName": "MYB SPORT",
+  "hookTitle": "ÁO ĐẤU ARGENTINA",
+  "hookSubtitle": "Phiên bản Vô Địch World Cup • Chuẩn Form Đẹp",
+  "ctaText": "ĐẶT NGAY - FREESHIP",
+  "accentColor": "#38BDF8",
+  "bgColor": "#0B1120",
+  "audioSrc": "media/arg_voice.mp3",
+  "scenes": [
+    {
+      "badge": "HÀNG HOT 2026",
+      "title": "Logo 3 Sao Sắc Nét",
+      "subtitle": "Chuẩn form thể thao, mặc đi đá bóng hay dạo phố đều chất",
+      "imageSrc": "media/arg_1.jpg"
+    },
+    {
+      "badge": "VẢI THUN LẠNH",
+      "title": "Thoáng Mát Co Giãn",
+      "subtitle": "Thấm hút mồ hôi cực tốt, thoải mái vận động cả ngày",
+      "imageSrc": "media/arg_1.jpg"
+    },
+    {
+      "badge": "ƯU ĐÃI HÔM NAY",
+      "title": "Đủ Size S - XXL",
+      "subtitle": "Kiểm tra hàng trước khi thanh toán, giao nhanh toàn quốc",
+      "imageSrc": "media/arg_1.jpg"
+    }
+  ]
+}

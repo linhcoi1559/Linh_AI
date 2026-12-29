@@ -1,0 +1,29 @@
+{
+  "brandName": "MYB STUDIO",
+  "hookTitle": "CHẢ CÁ THƯỢNG HẠNG",
+  "hookSubtitle": "Giòn rụm bên ngoài • Thơm ngọt từng thớ cá",
+  "ctaText": "ĐẶT NGAY HÔM NAY",
+  "accentColor": "#F59E0B",
+  "bgColor": "#0B1020",
+  "audioSrc": "media/cha_ca_voice.mp3",
+  "scenes": [
+    {
+      "badge": "100% CÁ TƯƠI",
+      "title": "Nguyên liệu tuyển chọn",
+      "subtitle": "Chế biến sạch mỗi ngày, giữ trọn vị ngọt tự nhiên",
+      "imageSrc": "media/3d_chef.jpg"
+    },
+    {
+      "badge": "CHIÊN VÀNG GIÒN",
+      "title": "Nóng hổi thơm lừng",
+      "subtitle": "Chấm tương ớt hoặc cuốn bánh tráng đều xuất sắc",
+      "imageSrc": "media/cha_ca_2.jpg"
+    },
+    {
+      "badge": "GIAO NHANH 30P",
+      "title": "Đóng gói hút chân không",
+      "subtitle": "Tiện lợi bảo quản, giao tận tay vẫn còn nóng",
+      "imageSrc": "media/cha_ca_3.jpg"
+    }
+  ]
+}
