@@ -3,7 +3,6 @@
 Workspace: E:/Nova. Owner: anh Nguyễn Văn Linh.
 C:/Users/Admin/Desktop/Nova is a compatibility junction to E:/Nova; keep it for existing data references.
 Use Vietnamese. Verify changes before reporting success. Protect credentials and personal data.
-Never connect, synchronize, deploy or publish to any previous company's servers, repos or accounts.
 Do not automatically commit/push or enable listeners. Preserve personal conversations, files and logins.
 Publishing requires an explicit personal account/page; no inherited target fallback.
 Keep SQLite backups and verify health before any runtime cutover.
